@@ -7,6 +7,7 @@ import { fetchRepo } from "../src/fetchers/repo.js";
 const data_repo = {
   repository: {
     name: "convoychat",
+    isPrivate: false,
     stargazers: { totalCount: 38000 },
     description: "Help us take over the world! React + TS + GraphQL Chat App",
     primaryLanguage: {
@@ -20,15 +21,7 @@ const data_repo = {
 
 const data_user = {
   data: {
-    user: { repository: data_repo.repository },
-    organization: null,
-  },
-};
-
-const data_org = {
-  data: {
-    user: null,
-    organization: { repository: data_repo.repository },
+    repository: data_repo.repository,
   },
 };
 
@@ -39,67 +32,34 @@ afterEach(() => {
 });
 
 describe("Prueba de fetchRepo", () => {
-  it("debe obtener correct user repo", async () => {
-    mock.onPost("https://api.github.com/graphql").reply(200, data_user);
+  it.each(["dev", "org"])(
+    "recupera un repositorio público de %s",
+    async (owner) => {
+      mock.onPost("https://api.github.com/graphql").reply(200, data_user);
+      const repo = await fetchRepo(owner, "convoychat");
+      expect(JSON.parse(mock.history.post[0].data).variables.login).toBe(owner);
+      expect(repo).toStrictEqual({ ...data_repo.repository, starCount: 38000 });
+    },
+  );
 
-    let repo = await fetchRepo("alvar3zjos3", "convoychat");
+  it.each([
+    null,
+    { ...data_repo.repository, isPrivate: true },
+    { ...data_repo.repository, isPrivate: undefined },
+  ])(
+    "rechaza datos sin visibilidad pública confirmada (%j)",
+    async (repository) => {
+      mock.onPost().reply(200, { data: { repository } });
+      await expect(fetchRepo("dev", "repo")).rejects.toThrow(
+        "Repositorio no encontrado",
+      );
+    },
+  );
 
-    expect(repo).toStrictEqual({
-      ...data_repo.repository,
-      starCount: data_repo.repository.stargazers.totalCount,
-    });
-  });
-
-  it("debe obtener correct org repo", async () => {
-    mock.onPost("https://api.github.com/graphql").reply(200, data_org);
-
-    let repo = await fetchRepo("alvar3zjos3", "convoychat");
-    expect(repo).toStrictEqual({
-      ...data_repo.repository,
-      starCount: data_repo.repository.stargazers.totalCount,
-    });
-  });
-
-  it("debe lanzar un error if user is found but repo is null", async () => {
-    mock
-      .onPost("https://api.github.com/graphql")
-      .reply(200, { data: { user: { repository: null }, organization: null } });
-
-    await expect(fetchRepo("alvar3zjos3", "convoychat")).rejects.toThrow(
-      "Repositorio de usuario no encontrado",
-    );
-  });
-
-  it("debe lanzar un error if org is found but repo is null", async () => {
-    mock
-      .onPost("https://api.github.com/graphql")
-      .reply(200, { data: { user: null, organization: { repository: null } } });
-
-    await expect(fetchRepo("alvar3zjos3", "convoychat")).rejects.toThrow(
-      "Repositorio de organización no encontrado",
-    );
-  });
-
-  it("debe lanzar un error if both user & org data not found", async () => {
-    mock
-      .onPost("https://api.github.com/graphql")
-      .reply(200, { data: { user: null, organization: null } });
-
-    await expect(fetchRepo("alvar3zjos3", "convoychat")).rejects.toThrow(
-      "No encontrado",
-    );
-  });
-
-  it("debe lanzar un error if repository is private", async () => {
-    mock.onPost("https://api.github.com/graphql").reply(200, {
-      data: {
-        user: { repository: { ...data_repo, isPrivate: true } },
-        organization: null,
-      },
-    });
-
-    await expect(fetchRepo("alvar3zjos3", "convoychat")).rejects.toThrow(
-      "Repositorio de usuario no encontrado",
+  it("rechaza una respuesta parcial con errores", async () => {
+    mock.onPost().reply(200, { ...data_user, errors: [{ type: "FORBIDDEN" }] });
+    await expect(fetchRepo("dev", "repo")).rejects.toThrow(
+      "Repositorio no encontrado",
     );
   });
 });

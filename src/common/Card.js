@@ -36,7 +36,8 @@ class Card {
     this.hideBorder = false;
     this.hideTitle = false;
 
-    this.border_radius = border_radius;
+    const radius = Number(border_radius);
+    this.border_radius = Number.isFinite(radius) && radius >= 0 ? radius : 4.5;
 
     // retorna colores basados en tema con sobrecargas adecuadas y predeterminados
     this.colors = colors;
@@ -105,7 +106,7 @@ class Card {
    * @returns {void}
    */
   setTitle(text) {
-    this.title = text;
+    this.title = encodeHTML(text);
   }
 
   /**

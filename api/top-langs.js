@@ -1,4 +1,5 @@
 // @ts-check
+import { loadCardData } from "../src/common/card-data.js";
 
 import { renderTopLanguages } from "../src/cards/top-languages.js";
 import { guardAccess } from "../src/common/access.js";
@@ -118,7 +119,9 @@ export default async (req, res) => {
   }
 
   try {
-    const topLangs = await fetchTopLanguages(
+    const topLangs = await loadCardData(
+      req,
+      fetchTopLanguages,
       username,
       parseArray(exclude_repo),
       size_weight,

@@ -1,15 +1,13 @@
 // @ts-check
 
 import { CustomError } from "./error.js";
-import { logger } from "./log.js";
+import "./envs.js";
 
-// Variables de script.
-
-// Cuenta la cantidad de tokens disponibles de la API de GitHub.
-const PATs = Object.keys(process.env).filter((key) =>
-  /PAT_\d*$/.exec(key),
-).length;
-const RETRIES = process.env.NODE_ENV === "test" ? 7 : PATs;
+// Las claves pueden no ser consecutivas. Nunca enviar "bearer undefined".
+const tokenKeys = Object.keys(process.env)
+  .filter((key) => /^PAT_[1-9]\d*$/.test(key) && process.env[key]?.trim())
+  .sort((a, b) => Number(a.slice(4)) - Number(b.slice(4)));
+const RETRIES = process.env.NODE_ENV === "test" ? 7 : tokenKeys.length;
 
 /**
  * @typedef {import("axios").AxiosResponse} AxiosResponse Axios response.
@@ -32,7 +30,7 @@ const retryer = async (fetcher, variables, retries = 0) => {
     );
   }
 
-  if (retries > RETRIES) {
+  if (retries >= RETRIES) {
     throw new CustomError(
       "Tiempo de inactividad por límite de tasa de la API de GitHub",
       CustomError.MAX_RETRY,
@@ -40,11 +38,12 @@ const retryer = async (fetcher, variables, retries = 0) => {
   }
 
   try {
-    // intenta traer con el primer token desde RETRIES es 0 index estoy agregando +1
-    let response = await fetcher(
+    // Las pruebas usan tokens ficticios.
+    const response = await fetcher(
       variables,
-      // @ts-ignore
-      process.env[`PAT_${retries + 1}`],
+      process.env.NODE_ENV === "test"
+        ? "test"
+        : process.env[tokenKeys[retries]],
       // utilizado en pruebas para simular limitación de tasa
       retries,
     );
@@ -60,7 +59,6 @@ const retryer = async (fetcher, variables, retries = 0) => {
     // si se alcanza el límite de tasa, aumenta los REINTENTOS y llama recursivamente al retryer
     // con nombre de usuario y REINTENTOS actuales
     if (isRateLimited) {
-      logger.log(`PAT_${retries + 1} Failed`);
       retries++;
       // devuelve directamente de la función
       return retryer(fetcher, variables, retries);
@@ -74,7 +72,10 @@ const retryer = async (fetcher, variables, retries = 0) => {
 
     // error de red/inesperado → dejar que la persona que llama lo trate como un fracaso
     if (!e?.response) {
-      throw e;
+      throw new CustomError(
+        "No se pudo consultar GitHub",
+        CustomError.GRAPHQL_ERROR,
+      );
     }
 
     // prettier-ignore
@@ -85,14 +86,15 @@ const retryer = async (fetcher, variables, retries = 0) => {
       e?.response?.data?.message === "Sorry. Your account was suspended.";
 
     if (isBadCredential || isAccountSuspended) {
-      logger.log(`PAT_${retries + 1} Failed`);
       retries++;
       // devuelve directamente de la función
       return retryer(fetcher, variables, retries);
     }
 
-    // Error HTTP con una respuesta → devuélvelo para que la persona que llama lo maneje
-    return e.response;
+    throw new CustomError(
+      `Error HTTP de GitHub (${e.response.status})`,
+      CustomError.GITHUB_REST_API_ERROR,
+    );
   }
 };
 

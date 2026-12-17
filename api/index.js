@@ -1,4 +1,5 @@
 // @ts-check
+import { loadCardData } from "../src/common/card-data.js";
 
 import { renderStatsCard } from "../src/cards/stats.js";
 import { guardAccess } from "../src/common/access.js";
@@ -85,7 +86,9 @@ export default async (req, res) => {
 
   try {
     const showStats = parseArray(show);
-    const stats = await fetchStats(
+    const stats = await loadCardData(
+      req,
+      fetchStats,
       username,
       parseBoolean(include_all_commits),
       parseArray(exclude_repo),

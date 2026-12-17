@@ -3,7 +3,6 @@
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
 import { kFormatter, wrapTextMultiline } from "../common/fmt.js";
-import { encodeHTML } from "../common/html.js";
 import { I18n } from "../common/I18n.js";
 import { icons } from "../common/icons.js";
 import { clampValue, parseEmojis } from "../common/ops.js";
@@ -98,7 +97,7 @@ const renderRepoCard = (repo, options = {}) => {
     : multiLineDescription.length;
 
   const descriptionSvg = multiLineDescription
-    .map((line) => `<tspan dy="1.2em" x="25">${encodeHTML(line)}</tspan>`)
+    .map((line) => `<tspan dy="1.2em" x="25">${line}</tspan>`)
     .join("");
 
   const height =

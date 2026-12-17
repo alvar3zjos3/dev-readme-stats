@@ -1,4 +1,5 @@
 // @ts-check
+import { loadCardData } from "../src/common/card-data.js";
 
 import { renderError } from "../src/common/render.js";
 import { isLocaleAvailable } from "../src/translations.js";
@@ -69,7 +70,7 @@ export default async (req, res) => {
   }
 
   try {
-    const gistData = await fetchGist(id);
+    const gistData = await loadCardData(req, fetchGist, id);
     const cacheSeconds = resolveCacheSeconds({
       requested: parseInt(cache_seconds, 10),
       def: CACHE_TTL.GIST_CARD.DEFAULT,

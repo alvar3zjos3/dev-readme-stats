@@ -5,13 +5,12 @@ import * as dotenv from "dotenv";
 dotenv.config();
 
 import { debug, setFailed } from "@actions/core";
-import github from "@actions/github";
+import * as github from "@actions/github";
 import ColorContrastChecker from "color-contrast-checker";
 import { info } from "console";
 import Hjson from "hjson";
 import snakeCase from "lodash.snakecase";
 import parse from "parse-diff";
-import { inspect } from "util";
 import { isValidHexColor, isValidGradient } from "../src/common/color.js";
 import { themes } from "../themes/index.js";
 import { getGithubToken, getRepoInfo } from "./helpers.js";
@@ -79,7 +78,7 @@ class IncorrectJsonFormatError extends Error {
  */
 const getPrNumber = () => {
   if (process.env.MOCK_PR_NUMBER) {
-    return process.env.MOCK_PR_NUMBER; // For testing purposes.
+    return Number(process.env.MOCK_PR_NUMBER);
   }
 
   const pullRequest = github.context.payload.pull_request;
@@ -145,7 +144,6 @@ const findComment = async (octokit, issueNumber, owner, repo, commenter) => {
       isPreviewComment(inputs, comment),
     );
     if (comment) {
-      debug(`Found theme preview comment: ${inspect(comment)}`);
       return comment;
     } else {
       debug(`No theme preview comment found.`);
@@ -385,14 +383,12 @@ const DRY_RUN = process.env.DRY_RUN === "true" || false;
 export const run = async () => {
   try {
     debug("Retrieve action information from context...");
-    debug(`Context: ${inspect(github.context)}`);
     let commentBody = `
       \r# ${COMMENT_TITLE}
       \r${THEME_CONTRIB_GUIDELINES}
     `;
     const ccc = new ColorContrastChecker();
     OCTOKIT = github.getOctokit(getGithubToken());
-    PULL_REQUEST_ID = getPrNumber();
     const { owner, repo } = getRepoInfo(github.context);
     OWNER = owner;
     REPO = repo;
@@ -438,6 +434,14 @@ export const run = async () => {
       .join("");
     const themeObject = parseJSON(content);
     if (
+      !themeObject ||
+      !Object.keys(themeObject).every((key) =>
+        /^[a-zA-Z0-9_-]{1,80}$/.test(key),
+      )
+    ) {
+      throw new Error("Nombre de tema no válido");
+    }
+    if (
       Object.keys(themeObject).every(
         (key) => typeof themeObject[key] !== "object",
       )
@@ -451,7 +455,7 @@ export const run = async () => {
       Object.keys(themeObject).map((name) => [name, true]),
     );
     let previewBody = "";
-    for (const theme in themeObject) {
+    for (const theme of Object.keys(themeObject)) {
       debug(`Create theme preview for ${theme}...`);
       const themeName = theme;
       const colors = themeObject[theme];
@@ -486,15 +490,15 @@ export const run = async () => {
             );
           }
 
-          for (const extraKey of extraKeys) {
-            warnings.push(
-              `La propiedad de color del tema \`${extraKey}\` no está soportada`,
-            );
+          if (extraKeys.length) {
+            warnings.push("El tema incluye propiedades de color no admitidas");
           }
           invalidColors = true;
         } else {
           for (const [colorKey, colorValue] of Object.entries(colors)) {
-            if (colorValue[0] === "#") {
+            if (typeof colorValue !== "string") {
+              invalidColors = true;
+            } else if (colorValue[0] === "#") {
               errors.push(
                 `La propiedad de color \`${colorKey}\` no debe empezar con '#'`,
               );
@@ -510,7 +514,7 @@ export const run = async () => {
                 : isValidHexColor(colorValue))
             ) {
               errors.push(
-                `La propiedad de color \`${colorKey}\` no es un color hex válido: <code>${colorValue}</code>`,
+                `La propiedad de color \`${colorKey}\` no es un color hexadecimal válido`,
               );
               invalidColors = true;
             }
@@ -632,9 +636,9 @@ export const run = async () => {
       "Change review state and add/remove `invalid` label based on whether all themes passed...",
     );
     const themesValid = Object.values(themeValid).every((value) => value);
-    const reviewState = themesValid ? "APPROVE" : "REQUEST_CHANGES";
+    const reviewState = "COMMENT";
     const reviewReason = themesValid
-      ? undefined
+      ? "Las comprobaciones de color han pasado. Requiere revisión humana."
       : INVALID_REVIEW_COMMENT(comment_url);
     if (DRY_RUN) {
       info(`DRY_RUN: Review state: ${reviewState}`);
@@ -657,32 +661,8 @@ export const run = async () => {
         !themesValid,
       );
     }
-  } catch (error) {
-    debug("Set review state to `REQUEST_CHANGES` and add `invalid` label...");
-    if (DRY_RUN) {
-      info(`DRY_RUN: Review state: REQUEST_CHANGES`);
-      info(`DRY_RUN: Review reason: ${error.message}`);
-    } else {
-      await addReview(
-        OCTOKIT,
-        PULL_REQUEST_ID,
-        OWNER,
-        REPO,
-        "REQUEST_CHANGES",
-        "**Algo salió mal en la acción de vista previa del tema:** `" +
-          error.message +
-          "`",
-      );
-      await addRemoveLabel(
-        OCTOKIT,
-        PULL_REQUEST_ID,
-        OWNER,
-        REPO,
-        "invalid",
-        true,
-      );
-    }
-    setFailed(error.message);
+  } catch {
+    setFailed("No se pudo validar la vista previa del tema.");
   }
 };
 

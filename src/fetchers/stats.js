@@ -1,7 +1,5 @@
 // @ts-check
 
-import axios from "axios";
-import * as dotenv from "dotenv";
 import githubUsernameRegex from "github-username-regex";
 import { calculateRank } from "../calculateRank.js";
 import { retryer } from "../common/retryer.js";
@@ -9,9 +7,13 @@ import { logger } from "../common/log.js";
 import { excludeRepositories } from "../common/envs.js";
 import { CustomError, MissingParamError } from "../common/error.js";
 import { wrapTextMultiline } from "../common/fmt.js";
-import { request } from "../common/http.js";
+import { readJson, request } from "../common/http.js";
 
-dotenv.config();
+/**
+ * @param {number} value Total devuelto por GitHub.
+ * @returns {boolean} El valor es un entero no negativo.
+ */
+const isCount = (value) => Number.isSafeInteger(value) && value >= 0;
 
 // Consultas GraphQL.
 const GRAPHQL_REPOS_FIELD = `
@@ -121,6 +123,7 @@ const statsFetcher = async ({
   let stats;
   let hasNextPage = true;
   let endCursor = null;
+  const cursors = new Set();
   while (hasNextPage) {
     const variables = {
       login: username,
@@ -137,7 +140,14 @@ const statsFetcher = async ({
     }
 
     // Almacenar datos de estadísticas.
-    const repoNodes = res.data.data.user.repositories.nodes;
+    const { nodes: repoNodes, pageInfo } = res.data.data.user.repositories;
+    if (
+      !Array.isArray(repoNodes) ||
+      typeof pageInfo?.hasNextPage !== "boolean" ||
+      repoNodes.some((node) => !isCount(node?.stargazers?.totalCount))
+    ) {
+      throw new Error("Página de repositorios no válida");
+    }
     if (stats) {
       stats.data.data.user.repositories.nodes.push(...repoNodes);
     } else {
@@ -152,7 +162,19 @@ const statsFetcher = async ({
       process.env.FETCH_MULTI_PAGE_STARS === "true" &&
       repoNodes.length === repoNodesWithStars.length &&
       res.data.data.user.repositories.pageInfo.hasNextPage;
-    endCursor = res.data.data.user.repositories.pageInfo.endCursor;
+    endCursor = pageInfo.endCursor;
+    if (hasNextPage) {
+      if (
+        !repoNodes.length ||
+        typeof endCursor !== "string" ||
+        !endCursor ||
+        cursors.has(endCursor) ||
+        cursors.size >= 99
+      ) {
+        throw new Error("Paginación incompleta o repetida");
+      }
+      cursors.add(endCursor);
+    }
   }
 
   return stats;
@@ -168,7 +190,7 @@ const statsFetcher = async ({
  * @see https://developer.github.com/v3/search/#search-commits
  */
 const fetchTotalCommits = (variables, token) => {
-  return axios({
+  return readJson({
     method: "get",
     url: `https://api.github.com/search/commits?q=author:${variables.login}`,
     headers: {
@@ -194,16 +216,9 @@ const totalCommitsFetcher = async (username) => {
     throw new Error("Nombre de usuario no válido proporcionado.");
   }
 
-  let res;
-  try {
-    res = await retryer(fetchTotalCommits, { login: username });
-  } catch (err) {
-    logger.log(err);
-    throw new Error(err);
-  }
-
+  const res = await retryer(fetchTotalCommits, { login: username });
   const totalCount = res.data.total_count;
-  if (!totalCount || isNaN(totalCount)) {
+  if (!isCount(totalCount) || res.data.incomplete_results === true) {
     throw new CustomError(
       "No se pudo obtener el total de confirmaciones.",
       CustomError.GITHUB_REST_API_ERROR,
@@ -262,7 +277,6 @@ const fetchStats = async (
 
   // Capturar errores de GraphQL.
   if (res.data.errors) {
-    logger.error(res.data.errors);
     if (res.data.errors[0].type === "NOT_FOUND") {
       throw new CustomError(
         res.data.errors[0].message || "No se pudo obtener el usuario.",
@@ -322,6 +336,26 @@ const fetchStats = async (
       return prev + curr.stargazers.totalCount;
     }, 0);
 
+  if (
+    typeof stats.name !== "string" ||
+    !stats.name ||
+    ![
+      stats.totalCommits,
+      stats.totalPRs,
+      stats.totalPRsMerged,
+      stats.totalReviews,
+      user.openIssues.totalCount,
+      user.closedIssues.totalCount,
+      stats.totalStars,
+      stats.totalDiscussionsStarted,
+      stats.totalDiscussionsAnswered,
+      stats.contributedTo,
+      user.repositories.totalCount,
+      user.followers.totalCount,
+    ].every(isCount)
+  ) {
+    throw new Error("Métricas de GitHub no válidas");
+  }
   stats.rank = calculateRank({
     all_commits: include_all_commits,
     commits: stats.totalCommits,

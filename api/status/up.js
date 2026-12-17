@@ -115,10 +115,10 @@ export default async (req, res) => {
         res.send(PATsValid);
         break;
     }
-  } catch (err) {
+  } catch {
     // Return fail boolean if something went wrong.
-    logger.error(err);
+    logger.error("Error al consultar el estado de GitHub");
     res.setHeader("Cache-Control", "no-store");
-    res.send("Algo salió mal: " + err.message);
+    res.send("No se pudo consultar GitHub");
   }
 };

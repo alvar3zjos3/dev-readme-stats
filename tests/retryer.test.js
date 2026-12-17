@@ -75,7 +75,7 @@ describe("Prueba de Retryer", () => {
     try {
       await retryer(fetcherFail, {});
     } catch (err) {
-      expect(fetcherFail).toHaveBeenCalledTimes(RETRIES + 1);
+      expect(fetcherFail).toHaveBeenCalledTimes(RETRIES);
       // @ts-ignore
       expect(err.message).toBe(
         "Tiempo de inactividad por límite de tasa de la API de GitHub",

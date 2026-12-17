@@ -8,3 +8,4 @@ import topLangs from "../api/top-langs.js";
 import wakatime from "../api/wakatime.js";
 
 export { api, gist, pin, topLangs, wakatime };
+export { themes } from "../themes/index.js";
