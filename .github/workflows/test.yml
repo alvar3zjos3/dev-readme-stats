@@ -38,6 +38,7 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm test -- --maxWorkers=2
+          npm run test:e2e -- --runInBand
 
       - name: Auditoría de dependencias
         if: matrix.node-version == '26.x'

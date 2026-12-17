@@ -957,13 +957,13 @@ Dado que el endpoint público [no es fiable](#-avisos-importantes), recomendamos
 
 ## GitHub Actions
 
-El flujo manual [Generar todas las tarjetas y temas](.github/workflows/update-stats.yml) se ejecuta en la rama predeterminada. Genera `stats`, `top-langs`, `pin` y `wakatime` en cuatro trabajos de lectura con la [Action fijada por SHA](https://github.com/alvar3zjos3/dev-readme-stats-action/tree/84233510cabbfbdd58e88551a28728c4ce2d97c2). Cada uno usa `all_themes: "true"` y reutiliza los datos entre temas. La Action toma `username` del propietario del repositorio. Para el pin de otro proyecto cambia `repo=dev-readme-stats` en las opciones.
+El flujo manual [Generar todas las tarjetas y temas](.github/workflows/update-stats.yml) se ejecuta en la rama predeterminada. Genera `stats`, `top-langs`, `pin` y `wakatime` en cuatro trabajos de lectura con la [Action fijada por SHA](https://github.com/alvar3zjos3/dev-readme-stats-action/tree/c1122d81b050a1f92c8dd45bbba7b32d1d55ad9d). Cada uno usa `all_themes: "true"` y reutiliza los datos entre temas. La Action toma `username` del propietario del repositorio. Para el pin de otro proyecto cambia `repo=dev-readme-stats` en las opciones.
 
 El resultado `path` apunta a `profile/themes`. Solo cuando todos los trabajos tienen éxito se descargan los artefactos en un directorio temporal, se comprueban los archivos esperados por tema y se propone un PR con los SVG. El trabajo `create_pr` requiere `contents: write` y `pull-requests: write`. Verifica en **Settings → Actions → General → Workflow permissions** que GitHub Actions pueda crear PRs. La generación de tarjetas no edita este README.
 
 Usa el token de lectura del trabajo. Si la consulta de contribuciones devuelve `Resource not accessible by integration`, define `STATS_TOKEN` con el acceso mínimo necesario para leer los datos públicos. Solo la tarjeta de estadísticas utiliza este secreto opcional. Para WakaTime habilita un perfil público con el mismo usuario. Una respuesta de error cancela la publicación y conserva los SVG de la rama. Las tarjetas recuperadas del 25 de junio de 2026 son una referencia histórica hasta la siguiente actualización correcta.
 
-Para publicar solo una tarjeta en un perfil, sigue el [ejemplo mínimo](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/84233510cabbfbdd58e88551a28728c4ce2d97c2/README.md). Para el catálogo completo, conserva también `scripts/stage-cards.js` y `themes/index.js`. Referencia las imágenes guardadas mediante enlaces relativos.
+Para publicar solo una tarjeta en un perfil, sigue el [ejemplo mínimo](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/c1122d81b050a1f92c8dd45bbba7b32d1d55ad9d/README.md). Para el catálogo completo, conserva también `scripts/stage-cards.js` y `themes/index.js`. Referencia las imágenes guardadas mediante enlaces relativos.
 
 ```md
 ![Estadísticas](./profile/themes/default/stats.svg)
