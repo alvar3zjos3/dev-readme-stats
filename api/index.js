@@ -1,4 +1,5 @@
 // @ts-check
+import { validOptions } from "../src/common/options.js";
 import { loadCardData } from "../src/common/card-data.js";
 
 import { renderStatsCard } from "../src/cards/stats.js";
@@ -20,6 +21,11 @@ import { isLocaleAvailable } from "../src/translations.js";
 
 // @ts-ignore
 export default async (req, res) => {
+  if (!validOptions("stats", req.query, false)) {
+    res.setHeader("Content-Type", "image/svg+xml");
+    res.setHeader("Cache-Control", "no-store");
+    return res.send(renderError({ message: "Opciones de tarjeta no válidas" }));
+  }
   const {
     username,
     hide,
@@ -96,7 +102,7 @@ export default async (req, res) => {
         showStats.includes("prs_merged_percentage"),
       showStats.includes("discussions_started"),
       showStats.includes("discussions_answered"),
-      parseInt(commits_year, 10),
+      commits_year === undefined ? undefined : Number(commits_year),
     );
     const cacheSeconds = resolveCacheSeconds({
       requested: parseInt(cache_seconds, 10),
@@ -116,7 +122,8 @@ export default async (req, res) => {
         card_width: parseInt(card_width, 10),
         hide_rank: parseBoolean(hide_rank),
         include_all_commits: parseBoolean(include_all_commits),
-        commits_year: parseInt(commits_year, 10),
+        commits_year:
+          commits_year === undefined ? undefined : Number(commits_year),
         line_height,
         title_color,
         ring_color,

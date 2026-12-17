@@ -21,8 +21,7 @@ const sanitizeApiDomain = (domain) => {
 
   // Solo se permiten dominios en la lista blanca
   if (!ALLOWED_DOMAINS.includes(cleanDomain)) {
-    // Si el dominio no está permitido, usamos el predeterminado
-    return "wakatime.com";
+    throw new Error("Dominio de WakaTime no permitido");
   }
 
   return cleanDomain;
@@ -32,7 +31,7 @@ const sanitizeApiDomain = (domain) => {
  * Recuperador de datos de WakaTime.
  *
  * @param {{username: string, api_domain: string }} props Props del recuperador.
- * @returns {Promise<import("./types").WakaTimeData>} Respuesta de datos de WakaTime.
+ * @returns {Promise<import("./types.js").WakaTimeData>} Respuesta de datos de WakaTime.
  */
 const fetchWakatimeStats = async ({ username, api_domain }) => {
   if (!username) {

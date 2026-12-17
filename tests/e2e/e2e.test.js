@@ -158,6 +158,7 @@ describe("Express y motor SVG por HTTP", () => {
         data = {
           viewer: {
             gist: {
+              isPublic: true,
               owner: { login: GIST_DATA.nameWithOwner.split("/")[0] },
               description: GIST_DATA.description,
               stargazerCount: GIST_DATA.starsCount,
@@ -223,6 +224,27 @@ describe("Express y motor SVG por HTTP", () => {
     mock.restore();
     await new Promise((resolve) => server.close(resolve));
   });
+  test("rechaza entradas duplicadas o incompatibles antes de enviar peticiones externas", async () => {
+    const before = mock.history.post.length;
+    for (const params of [
+      "username=x&username=y",
+      "username=x&commits_year=2020&include_all_commits=true",
+      "username=x&card_width=NaN",
+    ]) {
+      const res = await fetch(`${base}/api?${params}`);
+      expect(res.headers.get("cache-control")).toBe("no-store");
+      expect(await res.text()).toContain("data-card-error");
+    }
+    expect(mock.history.post).toHaveLength(before);
+  });
+  test("atiende 50 consultas simultáneas sin cruzar datos", async () => {
+    await Promise.all(
+      Array.from({ length: 50 }, async (_, i) => {
+        const [, route, expected] = cases[i % cases.length];
+        expect(await requestCard(base, route)).toEqual(expected());
+      }),
+    );
+  }, 20000);
   test.each(cases)(
     "%s devuelve el SVG esperado",
     async (_, route, expected) => {

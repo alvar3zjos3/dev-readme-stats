@@ -9,3 +9,5 @@ import wakatime from "../api/wakatime.js";
 
 export { api, gist, pin, topLangs, wakatime };
 export { themes } from "../themes/index.js";
+export { validateSvg } from "./common/svg.js";
+export { validOptions } from "./common/options.js";

@@ -242,8 +242,8 @@ const getTotalCommitsYearLabel = (include_all_commits, commits_year, i18n) =>
       : ` (${i18n.t("wakatimecard.lastyear")})`;
 
 /**
- * @typedef {import('../fetchers/types').StatsData} StatsData
- * @typedef {import('./types').StatCardOptions} StatCardOptions
+ * @typedef {import('../fetchers/types.js').StatsData} StatsData
+ * @typedef {import('./types.js').StatCardOptions} StatCardOptions
  */
 
 /**
@@ -275,7 +275,7 @@ const renderStatsCard = (stats, options = {}) => {
     hide_border = false,
     card_width,
     hide_rank = false,
-    include_all_commits = true,
+    include_all_commits = false,
     commits_year,
     line_height = 25,
     title_color,

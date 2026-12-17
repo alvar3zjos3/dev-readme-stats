@@ -1,21 +1,27 @@
-// @ts-check
-
+// Cada invocación por lotes mantiene su propio Map. No hay caché global.
 /**
- * La Action comparte un Map en memoria durante un único lote. La API web
- * no comparte datos entre solicitudes. Los renderizadores pueden mutar los datos.
- * @param {{cardCache?: Map<string, unknown>}} req Solicitud interna.
- * @param {(...args: any[]) => Promise<any>} fetcher Función de lectura.
+ * Deduplica lecturas simultáneas y clona el resultado antes de renderizar.
+ * @param {{cardCache?: Map<Function, Map<string, Promise<unknown>>>}} req Solicitud interna.
+ * @param {(...args: any[]) => Promise<any>} fetcher Operación de lectura.
  * @param {...any} args Argumentos independientes del tema.
- * @returns {Promise<any>} Datos de la tarjeta.
+ * @returns {Promise<any>} Copia independiente de los datos de la tarjeta.
  */
 export async function loadCardData(req, fetcher, ...args) {
   const cache = req.cardCache;
   if (!(cache instanceof Map)) {
     return fetcher(...args);
   }
-  const key = JSON.stringify([fetcher.name, ...args]);
-  if (!cache.has(key)) {
-    cache.set(key, await fetcher(...args));
+  if (!cache.has(fetcher)) {
+    cache.set(fetcher, new Map());
   }
-  return structuredClone(cache.get(key));
+  const requests = cache.get(fetcher);
+  const key = JSON.stringify(args);
+  if (!requests.has(key)) {
+    const pending = fetcher(...args).catch((error) => {
+      requests.delete(key);
+      throw error;
+    });
+    requests.set(key, pending);
+  }
+  return structuredClone(await requests.get(key));
 }

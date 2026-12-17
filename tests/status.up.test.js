@@ -10,8 +10,10 @@ import up, { RATE_LIMIT_SECONDS } from "../api/status/up.js";
 const mock = new MockAdapter(axios);
 
 const successData = {
-  rateLimit: {
-    remaining: 4986,
+  data: {
+    rateLimit: {
+      remaining: 4986,
+    },
   },
 };
 
@@ -42,7 +44,7 @@ const bad_credentials_error = {
 const shields_up = {
   schemaVersion: 1,
   label: "Instancia pública",
-  isError: true,
+  isError: false,
   message: "up",
   color: "brightgreen",
 };
@@ -222,4 +224,17 @@ describe("Prueba de /api/status/up", () => {
       ["Cache-Control", "no-store"],
     ]);
   });
+});
+
+it.each([
+  {},
+  { data: { rateLimit: { remaining: 0 } } },
+  { data: { rateLimit: { remaining: "10" } } },
+  { errors: [{ message: "canario-privado" }], ...successData },
+])("rechaza datos incompletos sin revelar detalles (%j)", async (data) => {
+  mock.onPost().reply(200, data);
+  const { req, res } = faker({ type: ["json", "shields"] });
+  await up(req, res);
+  expect(res.send.mock.calls).toEqual([[false]]);
+  expect(res.setHeader).toHaveBeenCalledWith("Cache-Control", "no-store");
 });

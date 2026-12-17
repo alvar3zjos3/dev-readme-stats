@@ -135,7 +135,7 @@ describe("Prueba de /api/", () => {
     expect(res.setHeader).toHaveBeenCalledWith("Content-Type", "image/svg+xml");
     expect(res.send).toHaveBeenCalledWith(
       renderError({
-        message: error.errors[0].message,
+        message: "Usuario no encontrado",
         secondaryMessage:
           "Asegúrate de que el nombre de usuario proporcionado no sea una organización",
       }),
@@ -150,7 +150,7 @@ describe("Prueba de /api/", () => {
     expect(res.setHeader).toHaveBeenCalledWith("Content-Type", "image/svg+xml");
     expect(res.send).toHaveBeenCalledWith(
       renderError({
-        message: error.errors[0].message,
+        message: "Usuario no encontrado",
         secondaryMessage:
           "Asegúrate de que el nombre de usuario proporcionado no sea una organización",
         renderOptions: { theme: "merko" },

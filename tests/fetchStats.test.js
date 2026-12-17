@@ -197,7 +197,7 @@ describe("Prueba de fetchStats", () => {
     mock.onPost("https://api.github.com/graphql").reply(200, error);
 
     await expect(fetchStats("alvar3zjos3")).rejects.toThrow(
-      "No se pudo resolver el usuario con el login de 'noname'.",
+      "Usuario no encontrado",
     );
   });
 
@@ -542,4 +542,25 @@ describe("Integridad de las estadísticas", () => {
       "cursor",
     );
   });
+});
+
+it("acota ambos extremos del año UTC, también en años bisiestos", async () => {
+  await fetchStats("dev", false, [], false, false, false, 2024);
+  const { query, variables } = JSON.parse(mock.history.post[0].data);
+  expect(query).toContain("from: $startTime, to: $endTime");
+  expect(variables).toMatchObject({
+    startTime: "2024-01-01T00:00:00Z",
+    endTime: "2024-12-31T23:59:59Z",
+  });
+});
+it.each([
+  [false, 0],
+  [false, 2020.5],
+  [false, 9999],
+  [true, 2020],
+])("rechaza opciones de commits incompatibles %s %s", async (all, year) => {
+  await expect(
+    fetchStats("dev", all, [], false, false, false, year),
+  ).rejects.toThrow("Año");
+  expect(mock.history.post).toHaveLength(0);
 });

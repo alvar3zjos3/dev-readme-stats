@@ -145,17 +145,17 @@ describe("FetchTopLanguages", () => {
     mock.onPost("https://api.github.com/graphql").reply(200, error);
 
     await expect(fetchTopLanguages("alvar3zjos3")).rejects.toThrow(
-      "No se pudo resolver el usuario con el login de 'noname'.",
+      "Usuario no encontrado",
     );
   });
 
-  it("debe lanzar other errors with their message", async () => {
+  it("oculta mensajes internos de GraphQL", async () => {
     mock.onPost("https://api.github.com/graphql").reply(200, {
       errors: [{ message: "Some test GraphQL error" }],
     });
 
     await expect(fetchTopLanguages("alvar3zjos3")).rejects.toThrow(
-      "Some test GraphQL error",
+      "No se pudo consultar GitHub",
     );
   });
 
@@ -165,7 +165,7 @@ describe("FetchTopLanguages", () => {
     });
 
     await expect(fetchTopLanguages("alvar3zjos3")).rejects.toThrow(
-      "Algo salió mal al intentar recuperar los datos de lenguaje usando la API de GraphQL.",
+      "No se pudo consultar GitHub",
     );
   });
 });

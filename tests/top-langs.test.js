@@ -143,7 +143,7 @@ describe("Prueba de /api/top-langs", () => {
     expect(res.setHeader).toHaveBeenCalledWith("Content-Type", "image/svg+xml");
     expect(res.send).toHaveBeenCalledWith(
       renderError({
-        message: error.errors[0].message,
+        message: "Usuario no encontrado",
         secondaryMessage:
           "Asegúrate de que el nombre de usuario proporcionado no sea una organización",
       }),
@@ -168,8 +168,7 @@ describe("Prueba de /api/top-langs", () => {
     expect(res.setHeader).toHaveBeenCalledWith("Content-Type", "image/svg+xml");
     expect(res.send).toHaveBeenCalledWith(
       renderError({
-        message: "Algo salió mal",
-        secondaryMessage: "Entrada de layout incorrecta",
+        message: "Opciones de tarjeta no válidas",
       }),
     );
   });
