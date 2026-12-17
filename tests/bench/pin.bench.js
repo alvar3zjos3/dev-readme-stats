@@ -8,6 +8,7 @@ const data_repo = {
   repository: {
     username: "alvar3zjos3",
     name: "convoychat",
+    isPrivate: false,
     stargazers: {
       totalCount: 38000,
     },
@@ -24,8 +25,7 @@ const data_repo = {
 
 const data_user = {
   data: {
-    user: { repository: data_repo.repository },
-    organization: null,
+    repository: data_repo.repository,
   },
 };
 

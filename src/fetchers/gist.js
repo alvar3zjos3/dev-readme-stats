@@ -54,7 +54,7 @@ const fetcher = async (variables, token) => {
  */
 const calculatePrimaryLanguage = (files) => {
   /** @type {Record<string, number>} */
-  const languages = {};
+  const languages = Object.create(null);
 
   for (const file of files) {
     if (file.language) {
@@ -98,6 +98,20 @@ const fetchGist = async (id) => {
     throw new Error("Gist no encontrado");
   }
   const data = res.data.data.viewer.gist;
+  if (
+    typeof data.owner?.login !== "string" ||
+    !Array.isArray(data.files) ||
+    !data.files.length ||
+    data.files.some(
+      (file) =>
+        !file?.name || !Number.isSafeInteger(file.size) || file.size < 0,
+    ) ||
+    ![data.stargazerCount, data.forks?.totalCount].every(
+      (n) => Number.isSafeInteger(n) && n >= 0,
+    )
+  ) {
+    throw new Error("Datos de gist no válidos");
+  }
   return {
     name: data.files[Object.keys(data.files)[0]].name,
     nameWithOwner: `${data.owner.login}/${

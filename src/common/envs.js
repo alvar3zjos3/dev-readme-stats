@@ -1,4 +1,9 @@
 // @ts-check
+import * as dotenv from "dotenv";
+
+if (!process.env.GITHUB_ACTIONS) {
+  dotenv.config({ quiet: true });
+}
 
 const whitelist = process.env.WHITELIST
   ? process.env.WHITELIST.split(",")

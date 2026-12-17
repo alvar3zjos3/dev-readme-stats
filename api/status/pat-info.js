@@ -39,7 +39,7 @@ const uptimeFetcher = (variables, token) => {
 };
 
 const getAllPATs = () => {
-  return Object.keys(process.env).filter((key) => /PAT_\d*$/.exec(key));
+  return Object.keys(process.env).filter((key) => /^PAT_[1-9]\d*$/.test(key));
 };
 
 /**
@@ -150,10 +150,10 @@ export default async (_, res) => {
       );
     }
     res.send(JSON.stringify(PATsInfo, null, 2));
-  } catch (err) {
+  } catch {
     // Throw error if something went wrong.
-    logger.error(err);
+    logger.error("Error al consultar el estado de GitHub");
     res.setHeader("Cache-Control", "no-store");
-    res.send("Algo salió mal: " + err.message);
+    res.send("No se pudo consultar GitHub");
   }
 };

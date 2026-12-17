@@ -234,7 +234,7 @@ describe("Prueba de /api/status/pat-info", () => {
       "Content-Type",
       "application/json",
     );
-    expect(res.send).toHaveBeenCalledWith("Algo salió mal: Network Error");
+    expect(res.send).toHaveBeenCalledWith("No se pudo consultar GitHub");
   });
 
   it("debe tener proper cache when no error is thrown", async () => {

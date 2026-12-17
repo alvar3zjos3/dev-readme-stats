@@ -1,4 +1,5 @@
 // @ts-check
+import { loadCardData } from "../src/common/card-data.js";
 
 import { renderRepoCard } from "../src/cards/repo.js";
 import { guardAccess } from "../src/common/access.js";
@@ -71,7 +72,7 @@ export default async (req, res) => {
   }
 
   try {
-    const repoData = await fetchRepo(username, repo);
+    const repoData = await loadCardData(req, fetchRepo, username, repo);
     const cacheSeconds = resolveCacheSeconds({
       requested: parseInt(cache_seconds, 10),
       def: CACHE_TTL.PIN_CARD.DEFAULT,

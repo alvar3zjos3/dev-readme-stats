@@ -1,4 +1,5 @@
 // @ts-check
+import { loadCardData } from "../src/common/card-data.js";
 
 import { renderWakatimeCard } from "../src/cards/wakatime.js";
 import { renderError } from "../src/common/render.js";
@@ -46,11 +47,9 @@ export default async (req, res) => {
 
   res.setHeader("Content-Type", "image/svg+xml");
 
-  //CORRECCIÓN: sanitizar username y custom_title antes de usarlos
+  // Card codifica el título una sola vez al renderizarlo.
   const safeUsername = username ? encodeHTML(String(username)) : undefined;
-  const safeCustomTitle = custom_title
-    ? encodeHTML(String(custom_title))
-    : undefined;
+  const safeCustomTitle = custom_title ? String(custom_title) : undefined;
   const safeLocale = locale ? encodeHTML(String(locale).toLowerCase()) : null;
 
   /**
@@ -129,7 +128,7 @@ export default async (req, res) => {
 
   try {
     //pasar safeUsername al fetcher, no el valor crudo
-    const stats = await fetchWakatimeStats({
+    const stats = await loadCardData(req, fetchWakatimeStats, {
       username: safeUsername ?? "",
       api_domain,
     });

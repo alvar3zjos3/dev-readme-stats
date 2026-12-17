@@ -9,7 +9,6 @@ import {
 import Card from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
 import { kFormatter, wrapTextMultiline } from "../common/fmt.js";
-import { encodeHTML } from "../common/html.js";
 import { icons } from "../common/icons.js";
 import { parseEmojis } from "../common/ops.js";
 
@@ -72,7 +71,7 @@ const renderGistCard = (gistData, options = {}) => {
   const multiLineDescription = wrapTextMultiline(desc, lineWidth, linesLimit);
   const descriptionLines = multiLineDescription.length;
   const descriptionSvg = multiLineDescription
-    .map((line) => `<tspan dy="1.2em" x="25">${encodeHTML(line)}</tspan>`)
+    .map((line) => `<tspan dy="1.2em" x="25">${line}</tspan>`)
     .join("");
 
   const lineHeight = descriptionLines > 3 ? 12 : 10;

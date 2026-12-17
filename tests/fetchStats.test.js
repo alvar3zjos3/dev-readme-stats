@@ -505,3 +505,41 @@ describe("Prueba de fetchStats", () => {
     });
   });
 });
+
+describe("Integridad de las estadísticas", () => {
+  it("acepta cero commits REST y usa login si el nombre es nulo", async () => {
+    const payload = JSON.parse(JSON.stringify(data_stats));
+    Object.assign(payload.data.user, { name: null, login: "dev" });
+    mock.reset();
+    mock.onPost().reply(200, payload);
+    mock.onGet().reply(200, { total_count: 0 });
+    await expect(fetchStats("dev", true)).resolves.toMatchObject({
+      name: "dev",
+      totalCommits: 0,
+    });
+  });
+
+  it.each([null, -1, "10", undefined])(
+    "rechaza un contador no válido (%s)",
+    async (count) => {
+      mock.reset();
+      const user = {
+        ...data_stats.data.user,
+        openIssues: { totalCount: count },
+      };
+      mock.onPost().reply(200, { data: { user } });
+      await expect(fetchStats("dev")).rejects.toThrow("Métricas");
+    },
+  );
+
+  it("detiene una paginación con cursor repetido", async () => {
+    process.env.FETCH_MULTI_PAGE_STARS = "true";
+    mock.reset();
+    mock.onPost().reply(200, data_stats);
+    await expect(fetchStats("dev")).rejects.toThrow("Paginación");
+    expect(mock.history.post).toHaveLength(2);
+    expect(JSON.parse(mock.history.post[1].data).variables.after).toBe(
+      "cursor",
+    );
+  });
+});

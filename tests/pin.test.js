@@ -13,6 +13,7 @@ const data_repo = {
   repository: {
     username: "alvar3zjos3",
     name: "convoychat",
+    isPrivate: false,
     stargazers: {
       totalCount: 38000,
     },
@@ -29,8 +30,7 @@ const data_repo = {
 
 const data_user = {
   data: {
-    user: { repository: data_repo.repository },
-    organization: null,
+    repository: data_repo.repository,
   },
 };
 
@@ -112,13 +112,13 @@ describe("Prueba de /api/pin", () => {
     };
     mock
       .onPost("https://api.github.com/graphql")
-      .reply(200, { data: { user: { repository: null }, organization: null } });
+      .reply(200, { data: { repository: null } });
 
     await pin(req, res);
 
     expect(res.setHeader).toHaveBeenCalledWith("Content-Type", "image/svg+xml");
     expect(res.send).toHaveBeenCalledWith(
-      renderError({ message: "Repositorio de usuario no encontrado" }),
+      renderError({ message: "Repositorio no encontrado" }),
     );
   });
 
@@ -135,13 +135,13 @@ describe("Prueba de /api/pin", () => {
     };
     mock
       .onPost("https://api.github.com/graphql")
-      .reply(200, { data: { user: null, organization: { repository: null } } });
+      .reply(200, { data: { repository: null } });
 
     await pin(req, res);
 
     expect(res.setHeader).toHaveBeenCalledWith("Content-Type", "image/svg+xml");
     expect(res.send).toHaveBeenCalledWith(
-      renderError({ message: "Repositorio de organización no encontrado" }),
+      renderError({ message: "Repositorio no encontrado" }),
     );
   });
 
