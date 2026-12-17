@@ -9,7 +9,9 @@ permissions:
 
 jobs:
   config:
-    if: github.repository == 'alvar3zjos3/dev-readme-stats'
+    if:
+      github.repository == 'alvar3zjos3/dev-readme-stats' && github.ref ==
+      'refs/heads/master'
     runs-on: ubuntu-latest
 
     permissions:
@@ -17,15 +19,18 @@ jobs:
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - name: Preparación de despliegue
         run: python ./.github/workflows/deploy-prep.py
-      - uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+      - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
+          file_pattern: vercel.json
           branch: vercel
           create_branch: true
-          push_options: "--force"
+          push_options: "--force-with-lease"

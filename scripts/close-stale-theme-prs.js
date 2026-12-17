@@ -5,8 +5,7 @@ import * as dotenv from "dotenv";
 dotenv.config();
 
 import { debug, setFailed } from "@actions/core";
-import github from "@actions/github";
-import { RequestError } from "@octokit/request-error";
+import * as github from "@actions/github";
 import { getGithubToken, getRepoInfo } from "./helpers.js";
 
 const CLOSING_COMMENT = `
@@ -35,23 +34,21 @@ const getReviewer = () => {
 export const fetchOpenPRs = async (octokit, user, repo, reviewer) => {
   const openPRs = [];
   let hasNextPage = true;
-  let endCursor;
+  let endCursor = null;
+  const cursors = new Set();
   while (hasNextPage) {
-    try {
-      const { repository } = await octokit.graphql(
-        `
-            {
-              repository(owner: "${user}", name: "${repo}") {
-                open_prs: pullRequests(${
-                  endCursor ? `after: "${endCursor}", ` : ""
-                }
+    const { repository } = await octokit.graphql(
+      `
+            query($owner: String!, $repo: String!, $after: String, $reviewer: String!) {
+              repository(owner: $owner, name: $repo) {
+                open_prs: pullRequests(after: $after,
                   first: 100, states: OPEN, orderBy: {field: CREATED_AT, direction: DESC}) {
                   nodes {
                     number
 										commits(last:1){
 											nodes{
 												commit{
-													pushedDate
+													committedDate
 												}
 											}
 										}
@@ -60,7 +57,7 @@ export const fetchOpenPRs = async (octokit, user, repo, reviewer) => {
 												name
                       }
                     }
-                    reviews(first: 100, states: CHANGES_REQUESTED, author: "${reviewer}") {
+                    reviews(first: 100, states: CHANGES_REQUESTED, author: $reviewer) {
 											nodes {
                         submittedAt
 											}
@@ -74,18 +71,15 @@ export const fetchOpenPRs = async (octokit, user, repo, reviewer) => {
               }
             }
           `,
-      );
-      openPRs.push(...repository.open_prs.nodes);
-      hasNextPage = repository.open_prs.pageInfo.hasNextPage;
-      endCursor = repository.open_prs.pageInfo.endCursor;
-    } catch (error) {
-      if (error instanceof RequestError) {
-        setFailed(
-          `No se pudieron recuperar los PRs con GraphQL: ${error.message}`,
-        );
-      }
-      throw error;
+      { owner: user, repo, after: endCursor, reviewer },
+    );
+    openPRs.push(...repository.open_prs.nodes);
+    hasNextPage = repository.open_prs.pageInfo.hasNextPage;
+    endCursor = repository.open_prs.pageInfo.endCursor;
+    if (hasNextPage && (!endCursor || cursors.has(endCursor))) {
+      throw new Error("Paginación incompleta de PRs");
     }
+    cursors.add(endCursor);
   }
   return openPRs;
 };
@@ -112,11 +106,13 @@ export const pullsWithLabel = (pulls, label) => {
  */
 const isStale = (pullRequest, staleDays) => {
   const lastCommitDate = new Date(
-    pullRequest.commits.nodes[0].commit.pushedDate,
+    pullRequest.commits.nodes[0].commit.committedDate,
   );
   if (pullRequest.reviews.nodes[0]) {
     const lastReviewDate = new Date(
-      pullRequest.reviews.nodes.sort((a, b) => (a < b ? 1 : -1))[0].submittedAt,
+      pullRequest.reviews.nodes.sort((a, b) =>
+        b.submittedAt.localeCompare(a.submittedAt),
+      )[0].submittedAt,
     );
     const lastUpdateDate =
       lastCommitDate >= lastReviewDate ? lastCommitDate : lastReviewDate;
@@ -174,8 +170,8 @@ const run = async () => {
         });
       }
     }
-  } catch (error) {
-    setFailed(error.message);
+  } catch {
+    setFailed("No se pudieron comprobar los PRs obsoletos.");
   }
 };
 

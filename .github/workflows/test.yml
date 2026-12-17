@@ -7,7 +7,8 @@ on:
     branches:
       - master
 
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -15,38 +16,79 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [22.x]
+        node-version: [22.x, 24.x, 26.x]
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Configurar Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
 
       - name: Instalar y probar
         run: |
-          npm ci
-          npm run test
+          npm ci --ignore-scripts
+          npm test -- --maxWorkers=2
+
+      - name: Auditoría de dependencias
+        if: matrix.node-version == '26.x'
+        run: npm audit
 
       - name: Ejecutar ESLint
+        if: matrix.node-version == '26.x'
         run: |
           npm run lint
 
       - name: Ejecutar pruebas de rendimiento
+        if: matrix.node-version == '26.x'
         run: |
           npm run bench
 
       - name: Ejecutar Prettier
+        if: matrix.node-version == '26.x'
         run: |
           npm run format:check
 
       - name: Cobertura de código
+        if: matrix.node-version == '26.x'
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+
+  contract:
+    name: Contrato con la Action fijada
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - id: action
+        run: node scripts/check-action.js --ref >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: alvar3zjos3/dev-readme-stats-action
+          ref: ${{ steps.action.outputs.sha }}
+          persist-credentials: false
+          path: .action
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: .action/package.json
+      - run: pnpm install --frozen-lockfile --prod --ignore-scripts
+        working-directory: .action
+      - run: node scripts/check-action.js .action

@@ -2,7 +2,7 @@
     "name": "Dev Readme Stats",
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "features": {
-        "ghcr.io/devcontainers/features/node:2": { "version": "22" }
+        "ghcr.io/devcontainers/features/node:2": { "version": "26" }
     },
     "forwardPorts": [3000],
     "portsAttributes": {
@@ -10,8 +10,7 @@
     },
     "appPort": [],
 
-    "postCreateCommand": "npm install -g vercel",
-    "postStartCommand": "hostname dev && npm install",
+    "postCreateCommand": "npm ci --ignore-scripts && npm install -g vercel@69.4.0",
 
     "customizations": {
         "vscode": {
@@ -24,6 +23,5 @@
         }
     },
 
-    "remoteUser": "root",
-    "privileged": true
+    "remoteUser": "vscode"
 }

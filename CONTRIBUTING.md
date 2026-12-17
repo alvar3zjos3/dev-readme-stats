@@ -26,7 +26,7 @@ Para ejecutar y probar **dev-readme-stats**, sigue estos pasos (asegúrate de te
 
 1. Instala [Vercel CLI](https://vercel.com/download).
 2. Haz fork del repositorio y clona el código en tu máquina local.
-3. Ejecuta `npm install` en la raíz del repositorio.
+3. Ejecuta `npm ci` en la raíz del repositorio.
 4. Ejecuta `vercel` en la raíz y sigue los pasos del asistente.
 5. Ejecuta `vercel dev` para iniciar el servidor de desarrollo en <http://localhost:9000>.
 6. Crea un archivo `.env` en la raíz con `NODE_ENV=development` para desactivar la caché en local.
@@ -35,7 +35,7 @@ Para ejecutar y probar **dev-readme-stats**, sigue estos pasos (asegúrate de te
 **Alternativa con Express:**
 
 ```bash
-npm install
+npm ci
 node express.js
 ```
 
@@ -43,6 +43,16 @@ Las tarjetas estarán en `http://localhost:9000/api?username=alvar3zjos3`.
 
 > [!NOTE]
 > Puedes depurar el código en [VS Code](https://code.visualstudio.com/) con [Node.js: Attach to process](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_setting-up-an-attach-configuration) o depurar pruebas con la [extensión Jest para VS Code](https://marketplace.visualstudio.com/items?itemName=Orta.vscode-jest).
+
+## Verificar la integración
+
+Usa Node.js 26 LTS (`.nvmrc`). CI también prueba las ramas compatibles de Node 22 y 24. Ejecuta `npm ci --ignore-scripts`, `npm test`, `npm run lint`, `npm run format:check`, `npm run bench` y `npm audit`. Los overrides de desarrollo para glob, minimatch y jsdom evitan versiones vulnerables o deprecadas. Retíralos cuando Jest y sus dependencias admitan las versiones corregidas sin ellos.
+
+El motor de este repositorio se fija en `dev-readme-stats-action` por commit y SHA-512. Para actualizarlo, integra primero los cambios del motor preservando el commit fijado, revisa el lockfile de la Action y verifica su CI. Después actualiza el SHA de la Action en `update-stats.yml` y los enlaces de documentación. Revisa las propuestas de Dependabot antes de fusionarlas.
+
+Para repetir la prueba de contrato, extrae el SHA con `node scripts/check-action.js --ref`. En un checkout independiente de ese commit del productor ejecuta `pnpm install --frozen-lockfile --prod --ignore-scripts`. Vuelve aquí y ejecuta `node scripts/check-action.js ../dev-readme-stats-action`. El arnés usa datos sintéticos, comprueba los cuatro tipos y valida el catálogo completo en un espacio temporal. La prueba manual de un despliegue necesita la variable de repositorio `VERCEL_PREVIEW_URL`.
+
+`npm run theme-readme-gen` solo regenera el bloque delimitado por `<!-- THEMES:START -->` y `<!-- THEMES:END -->` de `themes/README.md`. Conserva ambos marcadores al editar el documento. Si faltan en un archivo existente, recupera los delimitadores desde el historial y revisa el diff.
 
 ## Contribución de temas
 

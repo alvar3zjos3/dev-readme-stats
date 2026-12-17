@@ -1,3 +1,4 @@
+<!-- THEMES:START -->
 ## Temas Disponibles
 
 <!-- NO EDITE ESTE ARCHIVO DIRECTAMENTE -->
@@ -1517,3 +1518,4 @@ Usa los parámetros `?theme=NOMBRE_DEL_TEMA` de esta forma:
 [retro_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_silver
 [twilight_ruby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_ruby
 [ocean_titanium_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_titanium
+<!-- THEMES:END -->
