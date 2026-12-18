@@ -18,6 +18,8 @@ npm run check:docs
 npm audit
 ```
 
+El [contenedor de desarrollo](.devcontainer/devcontainer.json) instala la CLI nativa de Vercel para Ubuntu con una versión fija y los scripts de instalación desactivados. El flujo de pruebas compara esa versión con la estable de npm los lunes y en ejecuciones manuales. Si aparece un aviso, comprueba la nueva CLI con `vercel --version` antes de actualizar la configuración del contenedor.
+
 El chequeo de tipos usa `checkJs` sin emitir archivos para `api`, `src` y `express.js`. Se usa TypeScript 6.0.3 por el intervalo admitido por las herramientas de ESLint. Revisa las versiones forzadas de `glob`, `minimatch` y `jsdom` cuando sus dependientes acepten las versiones corregidas sin ellas.
 
 Para probar tarjetas en Express, ejecuta `node express.js` con las variables de [despliegue](readme.md#despliegue) adecuadas. Usa `NODE_ENV=development` para desactivar la caché. El [flujo manual de despliegue](.github/workflows/e2e-test.yml) solo ejecuta las comprobaciones HTTPS si la variable de repositorio `VERCEL_PREVIEW_URL` apunta a un origen accesible sin credenciales.

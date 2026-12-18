@@ -11,7 +11,7 @@
     },
     "appPort": [],
 
-    "postCreateCommand": "npm ci --ignore-scripts && npm install -g vercel@69.4.0",
+    "postCreateCommand": "npm ci --ignore-scripts && npm install -g --ignore-scripts vercel@69.5.0",
 
     "customizations": {
         "vscode": {

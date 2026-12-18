@@ -101,6 +101,17 @@ jobs:
       - run: pnpm install --frozen-lockfile --prod --ignore-scripts
         working-directory: .action
       - run: node scripts/check-action.js .action
+      - name: Comprobar la versión de la CLI de Vercel del contenedor
+        if:
+          github.event_name == 'schedule' || github.event_name ==
+          'workflow_dispatch'
+        run: |
+          pinned=$(jq -er '.postCreateCommand | capture("vercel@(?<version>[0-9]+[.][0-9]+[.][0-9]+)$").version' .devcontainer/devcontainer.json)
+          latest=$(npm view vercel@latest version)
+          [[ "$latest" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          if [[ "$pinned" != "$latest" ]]; then
+            echo "::warning file=.devcontainer/devcontainer.json::Revisar Vercel CLI $pinned frente a $latest."
+          fi
       - name: Comprobar desfases del motor y sus dependencias
         if:
           github.event_name == 'schedule' || github.event_name ==
