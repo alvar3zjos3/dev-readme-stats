@@ -21,9 +21,7 @@ const GRAPHQL_REPOS_FIELD = `
     totalCount
     nodes {
       name
-      stargazers {
-        totalCount
-      }
+      stargazerCount
     }
     pageInfo {
       hasNextPage
@@ -147,7 +145,7 @@ const statsFetcher = async ({
     if (
       !Array.isArray(repoNodes) ||
       typeof pageInfo?.hasNextPage !== "boolean" ||
-      repoNodes.some((node) => !isCount(node?.stargazers?.totalCount))
+      repoNodes.some((node) => !isCount(node?.stargazerCount))
     ) {
       throw new Error("Página de repositorios no válida");
     }
@@ -161,7 +159,7 @@ const statsFetcher = async ({
 
     hasNextPage =
       process.env.FETCH_MULTI_PAGE_STARS === "true" &&
-      repoNodes.every((node) => node.stargazers.totalCount > 0) &&
+      repoNodes.every((node) => node.stargazerCount > 0) &&
       res.data.data.user.repositories.pageInfo.hasNextPage;
     endCursor = pageInfo.endCursor;
     if (hasNextPage) {
@@ -326,7 +324,7 @@ const fetchStats = async (
       return !repoToHide.has(data.name);
     })
     .reduce((prev, curr) => {
-      return prev + curr.stargazers.totalCount;
+      return prev + curr.stargazerCount;
     }, 0);
 
   if (

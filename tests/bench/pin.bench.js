@@ -9,9 +9,7 @@ const data_repo = {
     username: "alvar3zjos3",
     name: "convoychat",
     isPrivate: false,
-    stargazers: {
-      totalCount: 38000,
-    },
+    stargazerCount: 38000,
     description: "Help us take over the world! React + TS + GraphQL Chat App",
     primaryLanguage: {
       color: "#2b7489",

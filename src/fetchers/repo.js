@@ -21,9 +21,7 @@ const fetcher = (variables, token) => {
         isPrivate
         isArchived
         isTemplate
-        stargazers {
-          totalCount
-        }
+        stargazerCount
         description
         primaryLanguage {
           color
@@ -78,13 +76,13 @@ const fetchRepo = async (username, reponame) => {
   if (
     typeof repo.name !== "string" ||
     !repo.name ||
-    ![repo.stargazers?.totalCount, repo.forkCount].every(
+    ![repo.stargazerCount, repo.forkCount].every(
       (n) => Number.isSafeInteger(n) && n >= 0,
     )
   ) {
     throw new Error("Datos de repositorio no válidos");
   }
-  return { ...repo, starCount: repo.stargazers.totalCount };
+  return { ...repo, starCount: repo.stargazerCount };
 };
 
 export { fetchRepo };
