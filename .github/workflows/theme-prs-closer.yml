@@ -1,4 +1,4 @@
-name: Cerrar pull requests de temas obsoletos
+name: Cerrar propuestas de temas mientras estén pausadas
 
 on:
   pull_request_target:

@@ -1,4 +1,5 @@
-// Se ejecuta en el job de publicación, sin instalar dependencias del artefacto.
+// Verifica los artefactos en el trabajo de lectura. Solo usa dependencias del lockfile local.
+import { validateSvg, MAX_SVG_BYTES } from "../src/common/svg.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -20,17 +21,11 @@ for (const name of names) {
   for (const card of cards) {
     const file = path.join(dir, card);
     const stat = fs.lstatSync(file);
-    assert(stat.isFile() && stat.size <= 2_000_000);
-    const svg = fs.readFileSync(file, "utf8");
-    assert(
-      /^\s*<svg\b[\s\S]*<\/svg>\s*$/.test(svg) &&
-        svg.includes('data-testid="main-card-body"'),
+    assert(stat.isFile() && stat.nlink === 1 && stat.size <= MAX_SVG_BYTES);
+    const svg = new TextDecoder("utf-8", { fatal: true }).decode(
+      fs.readFileSync(file),
     );
-    assert(
-      !/data-card-error|data-testid="message"|<script\b|<foreignObject\b|\son\w+\s*=|<!DOCTYPE/i.test(
-        svg,
-      ),
-    );
+    validateSvg(svg);
     files.set(path.join(target, name, card), svg);
   }
 }
@@ -46,13 +41,36 @@ for (const dir of [
   }
   assert(fs.lstatSync(dir).isDirectory());
 }
-for (const [dest, svg] of files) {
-  const tmp = `${dest}.${randomUUID()}.tmp`;
-  try {
+const pending = new Map();
+try {
+  for (const [dest, svg] of files) {
+    let existing;
+    try {
+      existing = fs.lstatSync(dest);
+    } catch (error) {
+      if (error.code !== "ENOENT") {
+        throw error;
+      }
+    }
+    if (existing) {
+      assert(existing.isFile() && existing.nlink === 1);
+      if (
+        existing.size === Buffer.byteLength(svg) &&
+        fs.readFileSync(dest, "utf8") === svg
+      ) {
+        continue;
+      }
+    }
+    const tmp = `${dest}.${randomUUID()}.tmp`;
+    pending.set(tmp, dest);
     fs.writeFileSync(tmp, svg, { flag: "wx" });
+  }
+  for (const [tmp, dest] of pending) {
     fs.renameSync(tmp, dest);
-  } finally {
+  }
+} finally {
+  for (const tmp of pending.keys()) {
     fs.rmSync(tmp, { force: true });
   }
 }
-console.log(`${files.size} tarjetas verificadas y preparadas.`);
+console.log(`${files.size} tarjetas verificadas. ${pending.size} cambios.`);

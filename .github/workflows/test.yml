@@ -1,11 +1,11 @@
 name: Pruebas
 on:
   push:
-    branches:
-      - master
+    branches: ["**"]
   pull_request:
-    branches:
-      - master
+  workflow_dispatch:
+  schedule:
+    - cron: "37 4 * * 1"
 
 permissions:
   contents: read
@@ -43,6 +43,14 @@ jobs:
       - name: Auditoría de dependencias
         if: matrix.node-version == '26.x'
         run: npm audit
+
+      - name: Comprobar tipos y documentación
+        if: matrix.node-version == '26.x'
+        run: |
+          npm run typecheck
+          npm run check:docs
+          npm run theme-readme-gen
+          git diff --exit-code -- themes/README.md
 
       - name: Ejecutar ESLint
         if: matrix.node-version == '26.x'
@@ -93,3 +101,13 @@ jobs:
       - run: pnpm install --frozen-lockfile --prod --ignore-scripts
         working-directory: .action
       - run: node scripts/check-action.js .action
+      - name: Comprobar desfases del motor y sus dependencias
+        if:
+          github.event_name == 'schedule' || github.event_name ==
+          'workflow_dispatch'
+        run: |
+          core=.action/node_modules/dev-readme-stats
+          diff -qr src "$core/src"
+          diff -qr api "$core/api"
+          diff -q themes/index.js "$core/themes/index.js"
+          diff -u <(jq -S '.dependencies' package.json) <(jq -S '.dependencies' "$core/package.json")

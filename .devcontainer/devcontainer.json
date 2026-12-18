@@ -4,9 +4,10 @@
     "features": {
         "ghcr.io/devcontainers/features/node:2": { "version": "26" }
     },
-    "forwardPorts": [3000],
+    "forwardPorts": [3000, 9000],
     "portsAttributes": {
-        "3000": { "label": "HTTP" }
+        "3000": { "label": "Vercel" },
+        "9000": { "label": "Express" }
     },
     "appPort": [],
 

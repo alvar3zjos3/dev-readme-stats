@@ -30,7 +30,8 @@
     "prepare": "husky",
     "lint": "eslint --max-warnings 0 express.js \"./src/**/*.js\" \"./scripts/**/*.js\" \"./tests/**/*.js\" \"./api/**/*.js\" \"./themes/**/*.js\"",
     "bench": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.bench.config.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:docs": "node scripts/check-docs.js"
   },
   "author": "Jose Alvarez",
   "license": "MIT",

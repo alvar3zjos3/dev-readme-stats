@@ -27,7 +27,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Preparación de despliegue
-        run: python ./.github/workflows/deploy-prep.py
+        run: node scripts/prepare-vercel.js
       - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           file_pattern: vercel.json

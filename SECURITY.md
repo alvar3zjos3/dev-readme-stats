@@ -26,3 +26,9 @@ Cuando el equipo de seguridad recibe un reporte de vulnerabilidad, asigna un res
 - Confirmar el problema detectado.
 - Revisar el código en busca de problemas similares.
 - Preparar parches de corrección para publicarlos lo antes posible en el repositorio oficial y en los canales de distribución asociados.
+
+## Información para el diagnóstico
+
+Indica el repositorio afectado, el commit, la tarjeta y unos pasos reproducibles con datos ficticios. Omite tokens, cabeceras de autorización, archivos de entorno y datos privados. Si una credencial quedó expuesta, revócala y revisa su uso antes de reemplazarla.
+
+La [Action](https://github.com/alvar3zjos3/dev-readme-stats-action) y el motor de este proyecto se actualizan por separado. Incluye ambas revisiones cuando el fallo esté relacionado con la publicación de tarjetas. La ruta de estado de Vercel ofrece disponibilidad agregada. Consulta la [guía de despliegue](readme.md#despliegue) para restringir el acceso y elegir los permisos.
