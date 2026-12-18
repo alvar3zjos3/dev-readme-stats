@@ -884,3 +884,18 @@ describe("Prueba de renderTopLanguages", () => {
     );
   });
 });
+
+it("describe solo los lenguajes y métricas visibles", () => {
+  document.body.innerHTML = renderTopLanguages(langs, {
+    hide: ["css"],
+    custom_title: "Código & datos",
+    hide_title: true,
+  });
+  const image = document.querySelector("svg");
+  expect(image).toHaveAccessibleName("Código & datos");
+  expect(image).toHaveAccessibleDescription(/HTML 50\.00%/);
+  expect(image.querySelector("desc").textContent).not.toContain("css");
+
+  document.body.innerHTML = renderTopLanguages(langs, { hide_progress: true });
+  expect(document.querySelector("desc").textContent).not.toContain("%");
+});

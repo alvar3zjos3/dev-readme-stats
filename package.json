@@ -44,6 +44,7 @@
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-jsdoc": "^65.8.6",
+    "github-slugger": "2.0.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "jest": "^30.5.2",

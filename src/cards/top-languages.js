@@ -890,6 +890,15 @@ const renderTopLanguages = (topLangs, options = {}) => {
     colors,
   });
 
+  card.setAccessibilityDescription(
+    langs
+      .map(({ name, size }) =>
+        hide_progress || !totalLanguageSize
+          ? name
+          : `${name} ${getDisplayValue(size, (size / totalLanguageSize) * 100, stats_format)}`,
+      )
+      .join(", "),
+  );
   if (disable_animations) {
     card.disableAnimations();
   }

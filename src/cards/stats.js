@@ -16,39 +16,11 @@ const RANK_CARD_MIN_WIDTH = 420;
 const RANK_CARD_DEFAULT_WIDTH = 450;
 const RANK_ONLY_CARD_MIN_WIDTH = 290;
 
-/**
- * Localizadores largos que necesitan más espacio para el texto. Manténgase ordenado alfabéticamente.
- *
- * @type {(keyof typeof wakatimeCardLocales["wakatimecard.title"])[]}
- */
-const LONG_LOCALES = [
-  "az",
-  "bg",
-  "cs",
-  "de",
-  "el",
-  "es",
-  "fil",
-  "fi",
-  "fr",
-  "hu",
-  "id",
-  "ja",
-  "ml",
-  "my",
-  "nl",
-  "pl",
-  "pt-br",
-  "pt-pt",
-  "ru",
-  "sr",
-  "sr-latn",
-  "sw",
-  "ta",
-  "uk-ua",
-  "uz",
-  "zh-tw",
-];
+const ROW_PADDING = 25;
+const ICON_GAP = 25;
+const RANK_RADIUS = 40;
+const RANK_RIGHT_MARGIN = 35;
+const RANK_GAP = 20;
 
 /**
  * Crea un elemento de texto de tarjeta de estadísticas.
@@ -61,7 +33,7 @@ const LONG_LOCALES = [
  * @param {string=} params.unitSymbol El símbolo de unidad de la estadística.
  * @param {number} params.index El índice de la estadística.
  * @param {boolean} params.showIcons Si mostrar iconos.
- * @param {number} params.shiftValuePos Cantidad de píxeles que el valor debe desplazarse hacia la derecha.
+ * @param {number} params.valueX Extremo derecho de la columna de valores.
  * @param {boolean} params.bold Si debe engrosar la etiqueta.
  * @param {string} params.numberFormat El formato de números en la tarjeta.
  * @param {number=} params.numberPrecision La precisión de números en la tarjeta.
@@ -75,7 +47,7 @@ const createTextNode = ({
   unitSymbol,
   index,
   showIcons,
-  shiftValuePos,
+  valueX,
   bold,
   numberFormat,
   numberPrecision,
@@ -90,7 +62,7 @@ const createTextNode = ({
       : kFormatter(value, precision);
   const staggerDelay = (index + 3) * 150;
 
-  const labelOffset = showIcons ? `x="25"` : "";
+  const labelOffset = showIcons ? `x="${ICON_GAP}"` : "";
   const iconSvg = showIcons
     ? `
     <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
@@ -99,14 +71,14 @@ const createTextNode = ({
   `
     : "";
   return `
-    <g class="stagger" style="animation-delay: ${staggerDelay}ms" transform="translate(25, 0)">
+    <g class="stagger" style="animation-delay: ${staggerDelay}ms" transform="translate(${ROW_PADDING}, 0)">
       ${iconSvg}
       <text class="stat ${
         bold ? " bold" : "not_bold"
       }" ${labelOffset} y="12.5">${label}:</text>
       <text
         class="stat ${bold ? " bold" : "not_bold"}"
-        x="${(showIcons ? 200 : 180) + shiftValuePos}"
+        x="${valueX}" text-anchor="end"
         y="12.5"
         data-testid="${id}"
       >${kValue}${unitSymbol ? ` ${unitSymbol}` : ""}</text>
@@ -408,33 +380,11 @@ const renderStatsCard = (stats, options = {}) => {
     id: "contribs",
   };
 
-  // @ts-ignore
-  const isLongLocale = locale ? LONG_LOCALES.includes(locale) : false;
+  const visible = Object.entries(STATS)
+    .filter(([key]) => !hide.includes(key))
+    .map(([, stat]) => stat);
 
-  // filter out hidden stats defined by user & create the text nodes
-  const statItems = Object.keys(STATS)
-    .filter((key) => !hide.includes(key))
-    .map((key, index) => {
-      // @ts-ignore
-      const stats = STATS[key];
-
-      // create the text nodes, and pass index so that we can calculate the line spacing
-      return createTextNode({
-        icon: stats.icon,
-        label: stats.label,
-        value: stats.value,
-        id: stats.id,
-        unitSymbol: stats.unitSymbol,
-        index,
-        showIcons: show_icons,
-        shiftValuePos: 79.01 + (isLongLocale ? 50 : 0),
-        bold: text_bold,
-        numberFormat: number_format,
-        numberPrecision: number_precision,
-      });
-    });
-
-  if (statItems.length === 0 && hide_rank) {
+  if (visible.length === 0 && hide_rank) {
     throw new CustomError(
       "No se pudo renderizar la tarjeta de estadísticas.",
       "Se requiere estadísticas o rango.",
@@ -444,8 +394,8 @@ const renderStatsCard = (stats, options = {}) => {
   // Calcula la altura de la tarjeta dependiendo de cuántos elementos hay
   // pero si el círculo de rango es visible fija la altura mínima a `150`
   let height = Math.max(
-    45 + (statItems.length + 1) * lheight,
-    hide_rank ? 0 : statItems.length ? 150 : 180,
+    45 + (visible.length + 1) * lheight,
+    hide_rank ? 0 : visible.length ? 150 : 180,
   );
 
   // cuanto menor sea el percentil del usuario, mejor
@@ -463,7 +413,7 @@ const renderStatsCard = (stats, options = {}) => {
     return measureText(
       custom_title
         ? custom_title
-        : statItems.length
+        : visible.length
           ? i18n.t("statcard.title")
           : i18n.t("statcard.ranktitle"),
     );
@@ -474,7 +424,7 @@ const renderStatsCard = (stats, options = {}) => {
     Cuando hide_rank=false, el ancho mínimo de card_width es 340 px + ancho del icono (si show_icons=true).
     Los números se seleccionan mirando las dimensiones existentes en la producción.
   */
-  const iconWidth = show_icons && statItems.length ? 16 + /* padding */ 1 : 0;
+  const iconWidth = show_icons && visible.length ? 16 + /* padding */ 1 : 0;
 
   // Si solo se muestra el rank, el ancho debe adaptarse al título
   const rankOnlyWidth = clampValue(
@@ -486,14 +436,14 @@ const renderStatsCard = (stats, options = {}) => {
   const minCardWidth =
     (hide_rank
       ? clampValue(50 + calculateTextWidth() * 2, CARD_MIN_WIDTH, Infinity)
-      : statItems.length
+      : visible.length
         ? RANK_CARD_MIN_WIDTH
         : rankOnlyWidth) + iconWidth;
 
   const defaultCardWidth =
     (hide_rank
       ? CARD_DEFAULT_WIDTH
-      : statItems.length
+      : visible.length
         ? RANK_CARD_DEFAULT_WIDTH
         : rankOnlyWidth) + iconWidth;
   let width = card_width
@@ -506,9 +456,44 @@ const renderStatsCard = (stats, options = {}) => {
     width = minCardWidth;
   }
 
+  // Reservar el espacio del anillo antes de alinear los números a la derecha.
+  // Se mide el texto que se muestra, también cuando el idioma es implícito.
+  const rightMargin = hide_rank
+    ? ROW_PADDING
+    : RANK_RIGHT_MARGIN + 2 * RANK_RADIUS + RANK_GAP;
+  const labelStart = ROW_PADDING + (show_icons ? ICON_GAP : 0);
+  const columnGap = 14;
+  for (const stat of visible) {
+    // La tabla de measureText solo cubre ASCII. Aproximamos los glifos
+    // de Asia oriental con el ancho de W y el resto de letras no latinas
+    // con el de M. El texto enviado al SVG conserva sus caracteres.
+    const metricsLabel = stat.label
+      .replace(
+        /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu,
+        "W",
+      )
+      .replace(/(?!\p{Script=Latin})[\p{Letter}\p{Mark}]/gu, "M");
+    const rowWidth =
+      measureText(`${metricsLabel}:`, 14.5) +
+      columnGap +
+      measureText(`${stat.value}${stat.unitSymbol ?? ""}`, 15);
+    width = Math.max(width, Math.ceil(labelStart + rowWidth + rightMargin));
+  }
+  const statItems = visible.map((stat, index) =>
+    createTextNode({
+      ...stat,
+      index,
+      showIcons: show_icons,
+      valueX: width - rightMargin - ROW_PADDING,
+      bold: text_bold,
+      numberFormat: number_format,
+      numberPrecision: number_precision,
+    }),
+  );
+
   const card = new Card({
     customTitle: custom_title,
-    defaultTitle: statItems.length
+    defaultTitle: visible.length
       ? i18n.t("statcard.title")
       : i18n.t("statcard.ranktitle"),
     width,
@@ -531,65 +516,30 @@ const renderStatsCard = (stats, options = {}) => {
     card.disableAnimations();
   }
 
-  /**
-   * Calcula los valores correctos de traducción del círculo de rango de modo que el círculo de rango
-   * continúe respetando el relleno siguiente:
-   *
-   * ancho > RANK_CARD_DEFAULT_WIDTH: Se usará el relleno derecho predeterminado de 70 px.
-   * ancho < RANK_CARD_DEFAULT_WIDTH: El relleno izquierdo y derecho se ampliarán
-   *   igualmente desde un mínimo determinado en RANK_CARD_MIN_WIDTH.
-   *
-   * @returns {number} - Valor de traducción del círculo de rango.
-   */
-  const calculateRankXTranslation = () => {
-    if (statItems.length) {
-      const minXTranslation = RANK_CARD_MIN_WIDTH + iconWidth - 70;
-      if (width > RANK_CARD_DEFAULT_WIDTH) {
-        const xMaxExpansion = minXTranslation + (450 - minCardWidth) / 2;
-        return xMaxExpansion + width - RANK_CARD_DEFAULT_WIDTH;
-      } else {
-        return minXTranslation + (width - minCardWidth) / 2;
-      }
-    } else {
-      return width / 2 + 20 - 10;
-    }
-  };
+  const rankCenter = visible.length
+    ? width - RANK_RIGHT_MARGIN - RANK_RADIUS
+    : width / 2;
 
   // Elementos renderizados condicionalmente
   const rankCircle = hide_rank
     ? ""
     : `<g data-testid="rank-circle"
-          transform="translate(${calculateRankXTranslation()}, ${
-            height / 2 - 50
-          })">
-        <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
-        <circle class="rank-circle" cx="-10" cy="8" r="40" />
+          transform="translate(${rankCenter + 10}, ${height / 2 - 50})">
+        <circle class="rank-circle-rim" cx="-10" cy="8" r="${RANK_RADIUS}" />
+        <circle class="rank-circle" cx="-10" cy="8" r="${RANK_RADIUS}" />
         <g class="rank-text">
           ${rankIcon(rank_icon, rank?.level, rank?.percentile)}
         </g>
       </g>`;
 
-  // Etiquetas de accesibilidad
-  const labels = Object.keys(STATS)
-    .filter((key) => !hide.includes(key))
-    .map((key) => {
-      // @ts-ignore
-      const stats = STATS[key];
-      if (key === "commits") {
-        return `${i18n.t("statcard.commits")} ${getTotalCommitsYearLabel(
-          include_all_commits,
-          commits_year,
-          i18n,
-        )} : ${stats.value}`;
-      }
-      return `${stats.label}: ${stats.value}`;
-    })
-    .join(", ");
-
-  card.setAccessibilityLabel({
-    title: `${card.title}, Rank: ${rank.level}`,
-    desc: labels,
-  });
+  // La descripción comparte las etiquetas y la visibilidad de las filas.
+  const labels = visible.map(
+    (stat) => `${stat.label}: ${stat.value}${stat.unitSymbol ?? ""}`,
+  );
+  if (!hide_rank) {
+    labels.push(rank.level);
+  }
+  card.setAccessibilityDescription(labels.join(", "));
 
   return card.render(`
     ${rankCircle}

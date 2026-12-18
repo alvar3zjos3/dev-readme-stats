@@ -1,6 +1,12 @@
 import { describe, expect, it } from "@jest/globals";
 import { I18n } from "../src/common/I18n.js";
-import { statCardLocales } from "../src/translations.js";
+import {
+  statCardLocales,
+  availableLocales,
+  repoCardLocales,
+  langCardLocales,
+  wakatimeCardLocales,
+} from "../src/translations.js";
 
 describe("I18n", () => {
   it("debe devolver translated string", () => {
@@ -32,4 +38,19 @@ describe("I18n", () => {
       "'statcard.title' traducción no encontrada para el locale 'chema'",
     );
   });
+});
+
+it("incluye todas las métricas de las tarjetas en cada idioma anunciado", () => {
+  const messages = {
+    ...statCardLocales({ name: "José", apostrophe: "s" }),
+    ...repoCardLocales,
+    ...langCardLocales,
+    ...wakatimeCardLocales,
+  };
+  for (const [key, translations] of Object.entries(messages)) {
+    const missing = availableLocales.filter(
+      (code) => !translations[code]?.trim(),
+    );
+    expect({ key, missing }).toEqual({ key, missing: [] });
+  }
 });

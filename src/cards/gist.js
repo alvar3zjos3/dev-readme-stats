@@ -134,6 +134,9 @@ const renderGistCard = (gistData, options = {}) => {
     .gray { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor} }
     .icon { fill: ${iconColor} }
   `);
+  card.setAccessibilityDescription(
+    `${languageName}, ${starsCount} ${options.locale && options.locale !== "es" ? "stars" : "estrellas"}, ${forksCount} forks`,
+  );
   card.setHideBorder(hide_border);
 
   return card.render(`

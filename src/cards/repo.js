@@ -158,6 +158,9 @@ const renderRepoCard = (repo, options = {}) => {
   });
 
   card.disableAnimations();
+  card.setAccessibilityDescription(
+    `${langName}, ${starCount} ${locale && locale !== "es" ? "stars" : "estrellas"}, ${forkCount} forks`,
+  );
   card.setHideBorder(hide_border);
   card.setHideTitle(false);
   card.setCSS(`
