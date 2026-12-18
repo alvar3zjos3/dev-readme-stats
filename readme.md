@@ -438,14 +438,14 @@ Si prefieres que el perfil muestre archivos guardados en Git, usa [Dev Readme St
 ```yaml
 - name: Generar mis estadísticas
   id: tarjeta
-  uses: alvar3zjos3/dev-readme-stats-action@283e10e76fd2c690dc3d1d54fff173f750fc081a
+  uses: alvar3zjos3/dev-readme-stats-action@c0c7e316e7aa23716f9de1cbecc02bbf7233fce6
   with:
     card: stats
     options: theme=radical
     path: profile/stats.svg
 ```
 
-El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/283e10e76fd2c690dc3d1d54fff173f750fc081a/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
+El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/c0c7e316e7aa23716f9de1cbecc02bbf7233fce6/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
 
 <details>
 <summary>⚙️ Cómo se generan las 1.104 tarjetas de esta galería</summary>

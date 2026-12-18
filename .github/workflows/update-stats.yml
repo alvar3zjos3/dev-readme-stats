@@ -34,7 +34,7 @@ jobs:
         with:
           egress-policy: audit
       - id: cards
-        uses: alvar3zjos3/dev-readme-stats-action@283e10e76fd2c690dc3d1d54fff173f750fc081a
+        uses: alvar3zjos3/dev-readme-stats-action@c0c7e316e7aa23716f9de1cbecc02bbf7233fce6
         with:
           card: ${{ matrix.card }}
           all_themes: "true"
