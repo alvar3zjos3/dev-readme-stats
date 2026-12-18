@@ -88,7 +88,7 @@
 Copia esta línea en el `README.md` de tu perfil y cambia `alvar3zjos3` por tu usuario de GitHub. Cambia `radical` por el [tema que prefieras](themes/README.md).
 
 ```md
-![Mis estadísticas de GitHub](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=radical&locale=es)
+![Mis estadísticas de GitHub](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=radical)
 ```
 
 > [!TIP]
@@ -305,7 +305,7 @@ Añade opciones a la URL con `&`. Si el título lleva espacios o símbolos, codi
 | Opción | Uso |
 | --- | --- |
 | `theme` | [Tema integrado](themes/README.md), por ejemplo `tokyonight`. |
-| `locale` | [Idioma de las etiquetas](#idiomas-disponibles), por ejemplo `es`. |
+| `locale` | [Idioma de las etiquetas](#idiomas-disponibles). Si lo omites, se usa español. |
 | `title_color`, `text_color` | Colores del título y el texto en hexadecimal sin `#`. |
 | `bg_color` | Fondo liso, transparente o con degradado. |
 | `border_color`, `border_radius`, `hide_border` | Color, radio y visibilidad del borde. |
@@ -370,7 +370,13 @@ El primer valor de `bg_color` es el ángulo en grados. Después, indica los colo
 
 ### Idiomas disponibles
 
-El idioma predeterminado es `es`. Los códigos de [traducción](src/translations.js) disponibles son
+Las tarjetas se muestran en **español por defecto**. Puedes omitir `locale` o indicar `locale=es` explícitamente. Para cambiar el idioma de las etiquetas, añade el código que prefieras. Este ejemplo las muestra en inglés.
+
+```md
+![Mis estadísticas en inglés](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=radical&locale=en)
+```
+
+Códigos de [idioma disponibles](src/translations.js)
 
 `en, ar, az, bg, bn, ca, cn, zh-tw, cs, de, sw, ur, es, fa, fi, fr, hi, sa, hu, it, ja, kr, nl, pt-pt, pt-br, np, el, ro, ru, uk-ua, id, ml, my, ta, sk, tr, pl, uz, vi, se, he, fil, th, sr, sr-latn, no`.
 
@@ -432,14 +438,14 @@ Si prefieres que el perfil muestre archivos guardados en Git, usa [Dev Readme St
 ```yaml
 - name: Generar mis estadísticas
   id: tarjeta
-  uses: alvar3zjos3/dev-readme-stats-action@f9de6ae09ae6d7a450fff90a4f016748aeffa280
+  uses: alvar3zjos3/dev-readme-stats-action@283e10e76fd2c690dc3d1d54fff173f750fc081a
   with:
     card: stats
-    options: theme=radical&locale=es
+    options: theme=radical
     path: profile/stats.svg
 ```
 
-El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/f9de6ae09ae6d7a450fff90a4f016748aeffa280/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
+El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/283e10e76fd2c690dc3d1d54fff173f750fc081a/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
 
 <details>
 <summary>⚙️ Cómo se generan las 1.104 tarjetas de esta galería</summary>

@@ -249,6 +249,20 @@ describe("Express y motor SVG por HTTP", () => {
     );
   }, 20000);
   test.each(cases)(
+    "%s mantiene el mismo SVG con español implícito y explícito",
+    async (_, route) => {
+      const implicit = await requestCard(base, route);
+      expect(await requestCard(base, route + "&locale=es")).toBe(implicit);
+    },
+  );
+  test("permite cambiar a inglés sin modificar el idioma por defecto", async () => {
+    const route = `/api?username=${STATS_CARD_USER}&theme=radical`;
+    const english = await requestCard(base, route + "&locale=en");
+    expect(english).toContain("GitHub Stats");
+    const spanish = await requestCard(base, route);
+    expect(spanish).toContain("de GitHub de CodeNinja");
+  });
+  test.each(cases)(
     "%s devuelve el SVG esperado",
     async (_, route, expected) => {
       expect(await requestCard(base, route)).toEqual(expected());
