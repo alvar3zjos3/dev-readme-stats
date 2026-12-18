@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
+import GithubSlugger from "github-slugger";
 import { load } from "js-yaml";
 import { validOptions } from "../src/common/options.js";
 import { availableLocales } from "../src/translations.js";
@@ -15,6 +16,25 @@ const tracked = new Set(
 );
 const docs = [...tracked].filter((file) => file.endsWith(".md"));
 const scripts = JSON.parse(read("package.json")).scripts;
+// GitHub conserva tildes y elimina los emojis de los títulos al crear anclas.
+const anchors = new Map(
+  docs.map((file) => {
+    const slugger = new GithubSlugger();
+    const text = read(file).replace(/```[^\n]*\n[\s\S]*?```/g, "");
+    return [
+      file,
+      new Set([
+        ...Array.from(text.matchAll(/^#+ (.+)$/gm), ([, title]) =>
+          slugger.slug(title),
+        ),
+        ...Array.from(
+          text.matchAll(/<a (?:id|name)="([^"]+)"/g),
+          ([, id]) => id,
+        ),
+      ]),
+    ];
+  }),
+);
 let linkCount = 0;
 for (const file of docs) {
   const text = read(file);
@@ -24,9 +44,9 @@ for (const file of docs) {
       `${file} invoca un script desconocido: ${command}`,
     );
   }
-  for (const [, markdown, html] of text.matchAll(
-    /\]\(([^)\s]+)\)|\b(?:src|srcset)="([^"]+)"/g,
-  )) {
+  for (const [, markdown, html] of text
+    .replace(/`[^`\n]+`/g, "")
+    .matchAll(/\]\(([^)\s]+)\)|\b(?:src|srcset|href)="([^"]+)"/g)) {
     const url = markdown ?? html;
     if (!url || url.startsWith("https://")) {
       continue;
@@ -37,15 +57,24 @@ for (const file of docs) {
       : file;
     assert(tracked.has(target), `Enlace roto en ${file}: ${url}`);
     if (anchor) {
-      const headings = [...read(target).matchAll(/^#+ (.+)$/gm)].map(
-        ([, heading]) => heading.toLowerCase().replaceAll(" ", "-"),
+      assert(
+        anchors.get(target)?.has(decodeURIComponent(anchor)),
+        `Ancla obsoleta en ${file}: ${url}`,
       );
-      assert(headings.includes(anchor), `Ancla obsoleta en ${file}: ${anchor}`);
     }
     linkCount++;
   }
 }
 const readme = read("readme.md");
+for (const [, snippet] of readme.matchAll(/^```md\n([\s\S]*?)^```$/gm)) {
+  for (const line of snippet.trim().split("\n")) {
+    assert.match(
+      line,
+      /^\[?!\[[^\]]+\]\(https:\/\/dev-readme-stats\.vercel\.app\/api/,
+      "El ejemplo debe insertar una imagen Markdown",
+    );
+  }
+}
 const names = Object.keys(themes);
 assert(readme.includes(availableLocales.join(", ")));
 assert(readme.includes(`${names.length} temas`));
@@ -56,28 +85,54 @@ const links = [
 const cards = ["stats", "pin", "top-langs", "wakatime"];
 assert.deepEqual(
   links,
-  names.flatMap((name) =>
-    cards.map((card) => `../profile/themes/${name}/${card}.svg`),
+  cards.flatMap((card) =>
+    names.map((name) => `../profile/themes/${name}/${card}.svg`),
   ),
 );
 const examples = new Set();
-for (const [link] of readme.matchAll(
-  /https:\/\/dev-readme-stats\.vercel\.app\/api[^\s)]+/g,
-)) {
-  const { pathname, searchParams } = new URL(link);
-  const card = pathname.split("/")[2] || "stats";
-  assert(
-    validOptions(card, Object.fromEntries(searchParams)),
-    `Ejemplo no válido: ${link}`,
-  );
-  assert(searchParams.has(card === "gist" ? "id" : "username"));
-  if (card === "pin") {
-    assert(searchParams.has("repo"));
+const routes = new Map([
+  ["/api", "stats"],
+  ["/api/top-langs", "top-langs"],
+  ["/api/pin", "pin"],
+  ["/api/gist", "gist"],
+  ["/api/wakatime", "wakatime"],
+]);
+let queries = 0;
+for (const [link] of [readme, gallery]
+  .join("\n")
+  .matchAll(
+    /https:\/\/dev-readme-stats\.vercel\.app\/api(?:\/[\w-]+)*\?[^\s)"'<>`]+/g,
+  )) {
+  const { pathname, searchParams } = new URL(link.replaceAll("&amp;", "&"));
+  if (pathname === "/api/status/up") {
+    assert.equal(searchParams.get("type"), "json");
+    continue;
   }
-  if (searchParams.has("theme")) {
-    assert(Object.hasOwn(themes, searchParams.get("theme")));
+  const card = routes.get(pathname);
+  assert(card, `Ruta no válida: ${link}`);
+  const query = Object.fromEntries(searchParams);
+  assert.equal(
+    Object.keys(query).length,
+    searchParams.size,
+    `Parámetro duplicado: ${link}`,
+  );
+  assert(validOptions(card, query), `Ejemplo no válido: ${link}`);
+  if (card === "gist") {
+    assert.match(query.id, /^[a-f0-9]+$/i);
+  } else {
+    assert(query.username);
+  }
+  if (card === "pin") {
+    assert(query.repo);
+  }
+  if (query.theme !== undefined) {
+    assert(Object.hasOwn(themes, query.theme), link);
+  }
+  if (query.locale !== undefined) {
+    assert(availableLocales.includes(query.locale), link);
   }
   examples.add(card);
+  queries++;
 }
 assert.deepEqual(examples, new Set([...cards, "gist"]));
 for (const file of readdirSync(".github/workflows").filter((file) =>
@@ -108,5 +163,5 @@ for (const file of readdirSync(".github/workflows").filter((file) =>
   }
 }
 console.log(
-  `${docs.length} documentos, ${linkCount} enlaces internos, ${links.length} tarjetas y ${examples.size} rutas verificadas.`,
+  `${docs.length} documentos, ${linkCount} enlaces internos, ${links.length} tarjetas y ${queries} ejemplos de ${examples.size} rutas verificados.`,
 );

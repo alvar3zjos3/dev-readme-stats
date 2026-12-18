@@ -77,10 +77,28 @@ if (process.argv[2] === "--ref") {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "integration-"));
   const stage = path.resolve("scripts/stage-cards.js");
   const readme = fs.readFileSync("readme.md");
-  assert(
-    readme.includes(ref),
-    "El SHA documentado no coincide con update-stats.yml.",
+  const markdown = readme.toString("utf8");
+  const [sampleStep] = load(markdown.split("```yaml\n")[1].split("```")[0]);
+  assert.equal(
+    sampleStep.uses,
+    step.uses,
+    "El ejemplo y update-stats.yml deben invocar el mismo SHA.",
   );
+  assert.equal(sampleStep.id, "tarjeta");
+  assert.equal(sampleStep.with.path, "profile/stats.svg");
+  for (const key of Object.keys(sampleStep.with)) {
+    assert(Object.hasOwn(manifest.inputs, key));
+  }
+  const previews = Array.from(
+    markdown.matchAll(
+      /(?:src="|!\[[^\]]*\]\()\.\/profile\/themes\/([\w-]+)\/([\w-]+)\.svg/g,
+    ),
+    ([, theme, card]) => ({ theme, card }),
+  );
+  assert.deepEqual(new Set(previews.map(({ card }) => card)), new Set(cards));
+  for (const { theme } of previews) {
+    assert(Object.hasOwn(themes, theme));
+  }
   const workspace = path.join(tmp, "render");
   const artifact = path.join(workspace, "profile/themes");
   const output = path.join(tmp, "output");
@@ -98,7 +116,7 @@ if (process.argv[2] === "--ref") {
     for (const dir of [tmp, workspace]) {
       fs.writeFileSync(path.join(dir, "readme.md"), readme);
     }
-    for (const card of cards) {
+    const invoke = (inputs) => {
       fs.writeFileSync(output, "");
       run(
         [
@@ -114,17 +132,25 @@ if (process.argv[2] === "--ref") {
           GITHUB_OUTPUT: output,
           MOCK_LOG: requests,
           PAT_1: "fixture",
-          INPUT_CARD: card,
-          INPUT_ALL_THEMES: step.with.all_themes,
-          INPUT_OPTIONS:
-            card === "pin" ? "repo=dev-readme-stats&show_owner=true" : "",
+          ...Object.fromEntries(
+            Object.entries(inputs).map(([key, value]) => [
+              `INPUT_${key.toUpperCase()}`,
+              value,
+            ]),
+          ),
         },
       );
+    };
+    for (const card of cards) {
+      invoke({
+        card,
+        all_themes: step.with.all_themes,
+        options: card === "pin" ? "repo=dev-readme-stats&show_owner=true" : "",
+      });
       assert.match(
         fs.readFileSync(output, "utf8"),
         /^path<<.*\nprofile\/themes\n/,
       );
-      assert(readme.includes(`./profile/themes/default/${card}.svg`));
     }
     assert.equal(
       fs.readFileSync(requests, "utf8"),
@@ -133,6 +159,20 @@ if (process.argv[2] === "--ref") {
     assert.deepEqual(
       fs.readdirSync(artifact).sort(),
       Object.keys(themes).sort(),
+    );
+    invoke(sampleStep.with);
+    assert.match(
+      fs.readFileSync(output, "utf8"),
+      /^path<<.*\nprofile\/stats\.svg\n/,
+    );
+    const single = fs.readFileSync(
+      path.join(workspace, sampleStep.with.path),
+      "utf8",
+    );
+    assert.match(single, /<title id="titleId">[^<]+<\/title>/);
+    assert.equal(
+      single,
+      fs.readFileSync(path.join(artifact, "radical/stats.svg"), "utf8"),
     );
     const report = run([stage, artifact], tmp);
     assert(
@@ -160,7 +200,7 @@ if (process.argv[2] === "--ref") {
       assert.deepEqual(fs.readFileSync(path.join(dir, "readme.md")), readme);
     }
     console.log(
-      `${ref} · ${report.trim()} ${cards.length} consultas simuladas.`,
+      `${ref} · ${report.trim()} ${cards.length} lotes y un ejemplo individual con datos simulados.`,
     );
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });

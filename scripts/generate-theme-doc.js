@@ -14,28 +14,57 @@ if (!names.length || !names.every((name) => /^[\w-]+$/.test(name))) {
 // Las vistas previas son los mismos artefactos revisados que publica el flujo.
 const cards = [
   ["Estadísticas", "stats"],
-  ["Repositorio", "pin"],
-  ["Lenguajes", "top-langs"],
+  ["Tarjeta de Repositorio", "pin"],
+  ["Lenguajes Principales", "top-langs"],
   ["WakaTime", "wakatime"],
 ];
-const rows = names.map((name) => {
-  const images = cards.map(
-    ([label, card]) =>
-      `![${label} con ${name}](../profile/themes/${name}/${card}.svg)`,
-  );
-  return ["| `" + name + "`", ...images, ""].join(" | ").trimEnd();
-});
+const columns = 3;
+/**
+ * Genera las filas de vistas previas sin duplicar la lista de temas.
+ * @param {string} label Título de la sección.
+ * @param {string} card Nombre de archivo sin extensión.
+ * @returns {string[]} Líneas Markdown de una tarjeta.
+ */
+function gallery(label, card) {
+  const rows = [];
+  for (let i = 0; i < names.length; i += columns) {
+    const cells = names
+      .slice(i, i + columns)
+      .map(
+        (name) =>
+          `\`${name}\`<br>![${label} con ${name}](../profile/themes/${name}/${card}.svg)`,
+      );
+    while (cells.length < columns) {
+      cells.push("");
+    }
+    rows.push(`| ${cells.join(" | ")} |`);
+  }
+  return [
+    `## ${label}`,
+    "",
+    "| | | |",
+    "| :---: | :---: | :---: |",
+    ...rows,
+    "",
+    "[↑ Volver a los temas](#temas-disponibles)",
+    "",
+  ];
+}
+
 const generated = [
   "## Temas disponibles",
   "",
-  "Esta [galería](../readme.md#temas) usa las tarjetas guardadas en el repositorio. Los datos corresponden a la última actualización aceptada.",
+  `Elige entre ${names.length} temas. Copia el nombre que aparece sobre cada tarjeta y añádelo a tu URL, por ejemplo \`&theme=shadow_red\`.`,
   "",
-  "Usa por ejemplo `theme=shadow_red`. Los gists también admiten temas, aunque el catálogo estático solo incluye los cuatro tipos de la tabla.",
+  "[Estadísticas](#estadísticas) · [Repositorios](#tarjeta-de-repositorio) · [Lenguajes](#lenguajes-principales) · [WakaTime](#wakatime) · [Personalización](../readme.md#temas)",
   "",
-  `| Tema | ${cards.map(([label]) => label).join(" | ")} |`,
-  "| --- | --- | --- | --- | --- |",
-  ...rows,
+  "```md",
+  "![Mis estadísticas](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=shadow_red)",
+  "```",
   "",
+  "Las vistas previas son SVG guardados en el repositorio. Los mismos temas funcionan con [gists públicos](../readme.md#pin-de-gist).",
+  "",
+  ...cards.flatMap(([label, card]) => gallery(label, card)),
 ].join("\n");
 const dir = new URL("./", TARGET_FILE);
 if (!fs.lstatSync(dir).isDirectory()) {

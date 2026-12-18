@@ -1,38 +1,448 @@
-# Dev Readme Stats
+<div align="center">
+  <br />
+  <p>
+    <a href="https://github.com/alvar3zjos3/dev-readme-stats"><img src="./icono%20dev%20readme%20stats.svg" width="150" alt="Logotipo de Dev Readme Stats" /></a>
+  </p>
+  <br />
+  <h1>Dev Readme Stats</h1>
+  <p>Genera tarjetas SVG dinámicas con métricas de commits, repositorios, lenguajes y WakaTime para tu README de GitHub.</p>
+</div>
 
-[![Pruebas](https://github.com/alvar3zjos3/dev-readme-stats/actions/workflows/test.yml/badge.svg)](https://github.com/alvar3zjos3/dev-readme-stats/actions/workflows/test.yml)
-[![Licencia MIT](https://img.shields.io/github/license/alvar3zjos3/dev-readme-stats)](LICENSE)
+<p align="center">
+  <a href="https://github.com/alvar3zjos3/dev-readme-stats/actions/workflows/test.yml"><img alt="Pruebas" src="https://github.com/alvar3zjos3/dev-readme-stats/actions/workflows/test.yml/badge.svg" /></a>
+  <a href="https://github.com/alvar3zjos3/dev-readme-stats/graphs/contributors"><img alt="Colaboradores" src="https://img.shields.io/github/contributors/alvar3zjos3/dev-readme-stats" /></a>
+  <a href="https://codecov.io/gh/alvar3zjos3/dev-readme-stats"><img alt="Cobertura de Tests" src="https://codecov.io/gh/alvar3zjos3/dev-readme-stats/branch/master/graph/badge.svg" /></a>
+  <a href="https://github.com/alvar3zjos3/dev-readme-stats/issues"><img alt="Issues" src="https://img.shields.io/github/issues/alvar3zjos3/dev-readme-stats?color=0088ff" /></a>
+  <a href="https://github.com/alvar3zjos3/dev-readme-stats/pulls"><img alt="Pull Requests" src="https://img.shields.io/github/issues-pr/alvar3zjos3/dev-readme-stats?color=0088ff" /></a>
+  <a href="https://securityscorecards.dev/viewer/?uri=github.com/alvar3zjos3/dev-readme-stats"><img alt="OpenSSF Scorecard" src="https://api.securityscorecards.dev/projects/github.com/alvar3zjos3/dev-readme-stats/badge" /></a>
+  <img alt="Licencia MIT" src="https://img.shields.io/github/license/alvar3zjos3/dev-readme-stats" />
+  <img alt="Último commit" src="https://img.shields.io/github/last-commit/alvar3zjos3/dev-readme-stats" />
+</p>
 
-Muestra estadísticas de GitHub y WakaTime en tu perfil. Puedes usar imágenes estáticas revisadas en Git o pedir una tarjeta a la API. Los datos de los ejemplos guardados corresponden a actualizaciones históricas. Las tarjetas de estadísticas restauradas proceden del [25 de junio de 2026](https://github.com/alvar3zjos3/dev-readme-stats/commit/3ef89f16fb729235f5ee55a8272fc815f706e60c).
+<p align="center">
+  <a href="#-inicio-rápido">Inicio rápido</a> ·
+  <a href="#-tarjeta-de-estadísticas-de-github">Estadísticas</a> ·
+  <a href="#-tarjeta-de-lenguajes-principales">Lenguajes</a> ·
+  <a href="#-tarjeta-wakatime">WakaTime</a> ·
+  <a href="#-pins-de-repositorios-y-gists">Pins</a> ·
+  <a href="#-personalización-general">Personalización</a> ·
+  <a href="#-todas-las-demos">Demos</a> ·
+  <a href="#-desplegar-tu-propia-instancia">Despliegue</a>
+</p>
 
-| Estadísticas | Lenguajes |
-| --- | --- |
-| ![Estadísticas de GitHub](./profile/themes/default/stats.svg) | ![Lenguajes principales](./profile/themes/default/top-langs.svg) |
-| ![Repositorio del proyecto](./profile/themes/default/pin.svg) | ![Actividad en WakaTime](./profile/themes/default/wakatime.svg) |
+<p align="center">
+  <a href="#-tarjeta-de-estadísticas-de-github"><img width="414" alt="Estadísticas de Jose Alvarez con el tema radical" src="./profile/themes/radical/stats.svg" /></a>
+  <a href="#-tarjeta-de-lenguajes-principales"><img width="314" alt="Lenguajes principales con el tema radical" src="./profile/themes/radical/top-langs.svg" /></a>
+</p>
 
-[Inicio rápido](#inicio-rápido) · [GitHub Actions](#github-actions) · [Opciones](#opciones) · [Temas](#temas) · [Despliegue](#despliegue) · [Contribuir](CONTRIBUTING.md)
+<p align="center">
+  <a href="themes/README.md"><b>Explorar los 276 temas</b></a> ·
+  <a href="https://github.com/alvar3zjos3/dev-readme-stats/issues/new?template=bug_report.yml">Reportar un error</a> ·
+  <a href="https://github.com/alvar3zjos3/dev-readme-stats/discussions">Hacer una pregunta</a>
+</p>
 
-## Inicio rápido
+<details>
+<summary>📋 Tabla de contenidos</summary>
 
-Pega esta línea en tu README y sustituye el usuario por el tuyo. La instancia pública depende de las cuotas de GitHub y de la caché del servicio de imágenes de GitHub.
+- [🧩 ¿Qué es Dev Readme Stats?](#-qué-es-dev-readme-stats)
+- [⚡ Inicio rápido](#-inicio-rápido)
+- [📊 Estadísticas de GitHub](#-tarjeta-de-estadísticas-de-github)
+  - [Mostrar y ocultar métricas](#ocultar-estadísticas-individuales)
+  - [Commits por año](#mostrar-commits-de-un-año-específico)
+  - [Sistema de rangos](#sistema-de-rangos)
+- [🗣 Lenguajes principales](#-tarjeta-de-lenguajes-principales)
+  - [Cálculo de los porcentajes](#algoritmo-de-estadísticas-de-lenguajes)
+  - [Diseños disponibles](#diseños-disponibles)
+- [⏱ WakaTime](#-tarjeta-wakatime)
+- [📌 Repositorios](#pin-de-repositorio) y [gists](#pin-de-gist)
+- [🎨 Personalización](#-personalización-general)
+  - [Opciones comunes](#opciones)
+  - [Temas](#temas) y [modo claro y oscuro](#tema-responsivo)
+  - [Degradados](#degradados) e [idiomas](#idiomas-disponibles)
+- [🖼 Todas las demos](#-todas-las-demos)
+- [🚀 Despliegue](#-desplegar-tu-propia-instancia)
+  - [GitHub Actions](#github-actions)
+  - [Vercel y Express](#despliegue)
+  - [Variables de entorno](#variables-de-entorno-disponibles)
+- [Contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Licencia](#-licencia)
+
+</details>
+
+---
+
+## 🧩 ¿Qué es Dev Readme Stats?
+
+**Dev Readme Stats** convierte tus contribuciones, lenguajes y proyectos en tarjetas SVG para el README de tu perfil. Elige qué quieres destacar, combina colores y comparte una imagen que enlaza a tu trabajo.
+
+### Características principales
+
+- 🃏 **Cinco tarjetas** para estadísticas, lenguajes, WakaTime, repositorios y gists públicos.
+- 🎨 **276 temas** con colores, degradados y opciones para modo claro y oscuro.
+- 🌍 **Español de forma predeterminada** y una [lista de idiomas](#idiomas-disponibles) para adaptar los títulos.
+- ⚙️ **Dos formas de mostrar tus datos**. Enlaza la API para recibir imágenes al renovarse la caché o guarda los SVG en tu repositorio con [GitHub Actions](#github-actions).
+
+<a id="inicio-rápido"></a>
+
+## ⚡ Inicio Rápido
+
+Copia esta línea en el `README.md` de tu perfil y cambia `alvar3zjos3` por tu usuario de GitHub. Cambia `radical` por el [tema que prefieras](themes/README.md).
 
 ```md
-![Mi actividad](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=radical&locale=es)
+![Mis estadísticas de GitHub](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=radical&locale=es)
 ```
 
-| Tarjeta | Ejemplo de consulta | Datos |
-| --- | --- | --- |
-| `stats` | [Estadísticas](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&show=reviews,prs_merged) | Contribuciones, PR, incidencias, estrellas y rango calculado |
-| `top-langs` | [Lenguajes](https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&layout=compact) | Lenguajes de repositorios propios que no son forks |
-| `pin` | [Repositorio](https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&repo=dev-readme-stats&show_owner=true) | Repositorio público de una persona u organización |
-| `gist` | [Gist](https://dev-readme-stats.vercel.app/api/gist?id=372cef55fd897b31909fdeb3a7262758) | Gist público identificado por su ID hexadecimal |
-| `wakatime` | [Tiempo de programación](https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&display_format=time) | Estadísticas del perfil público de WakaTime |
+> [!TIP]
+> Para combinar dos tarjetas en una fila, copia la [demo de estadísticas y lenguajes](#alinear-tarjetas-lado-a-lado). Si quieres guardar los SVG en Git, empieza por la [Action](#github-actions).
 
-## GitHub Actions
+<details>
+<summary>⚠️ Disponibilidad de la API y fecha de las imágenes</summary>
 
-Para generar una sola tarjeta en otro repositorio, consulta el [ejemplo mínimo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/a2c4f61e15e2de48ab23bf95659b1b97c31da656/README.md). Debes guardar el SVG como archivo o artefacto antes de enlazarlo. Si eliges `path: profile/stats.svg` y lo incorporas a tu rama, enlaza el archivo `./profile/stats.svg` desde el README de tu perfil.
+La instancia pública comparte la cuota de GitHub. GitHub también almacena las imágenes en caché, por lo que un cambio puede tardar en verse. Puedes consultar el [estado del servicio](https://dev-readme-stats.vercel.app/api/status/up?type=json) o [desplegar tu instancia](#despliegue).
 
-### Cómo se actualiza esta galería
+Las vistas previas con rutas locales corresponden a archivos guardados en el repositorio. Parte de las estadísticas se recuperó de la [captura del 25 de junio de 2026](https://github.com/alvar3zjos3/dev-readme-stats/commit/3ef89f16fb729235f5ee55a8272fc815f706e60c). Los enlaces a la API consultan los datos disponibles al renovarse la caché.
+
+</details>
+
+---
+
+## 📊 Tarjeta de Estadísticas de GitHub
+
+Muestra tus estrellas, commits, pull requests, incidencias, repositorios a los que has contribuido y rango. Pulsa en una vista previa para abrir la consulta correspondiente.
+
+<table>
+<tr>
+<td align="center" width="50%"><b>default</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=default"><img alt="stats · default" src="./profile/themes/default/stats.svg" /></a></td>
+<td align="center" width="50%"><b>radical</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical"><img alt="stats · radical" src="./profile/themes/radical/stats.svg" /></a></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>tokyonight</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight"><img alt="stats · tokyonight" src="./profile/themes/tokyonight/stats.svg" /></a></td>
+<td align="center" width="50%"><b>dracula</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dracula"><img alt="stats · dracula" src="./profile/themes/dracula/stats.svg" /></a></td>
+</tr>
+</table>
+
+### Ocultar estadísticas individuales
+
+Con `hide` puedes ocultar `stars`, `commits`, `prs`, `issues` y `contribs`. Separa los nombres con comas.
+
+```md
+![Actividad de GitHub](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,contribs&theme=tokyonight)
+```
+
+### Mostrar estadísticas adicionales
+
+Añade `reviews`, `discussions_started`, `discussions_answered`, `prs_merged` o `prs_merged_percentage` con `show`.
+
+```md
+![Revisiones y PR aceptados](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&show=reviews,prs_merged,prs_merged_percentage&theme=dracula)
+```
+
+### Mostrar commits de un año específico
+
+Por defecto se cuentan los commits de los **últimos doce meses**. Para consultar un año natural en UTC, añade `commits_year`. Las demás métricas mantienen sus propios periodos.
+
+```md
+![Commits de 2025](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&commits_year=2025&theme=radical)
+```
+
+Para consultar el histórico, usa `include_all_commits=true` sin `commits_year`. El motor consulta la búsqueda REST de GitHub y rechaza recuentos incompletos.
+
+### Sistema de rangos
+
+El [cálculo del rango](src/calculateRank.js) pondera estrellas, PR, commits, revisiones, incidencias y seguidores. Los niveles van de **S** a **C**. Son estimaciones del proyecto y no representan una clasificación oficial de GitHub.
+
+<details>
+<summary>🏅 Ver niveles, pesos y opciones de estadísticas</summary>
+
+| Nivel | S | A+ | A | A− | B+ | B | B− | C+ | C |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Percentil máximo estimado | 1 | 12,5 | 25 | 37,5 | 50 | 62,5 | 75 | 87,5 | 100 |
+
+Las estrellas tienen peso 4, los PR peso 3 y los commits peso 2. Revisiones, incidencias y seguidores tienen peso 1 cada uno.
+
+### Opciones exclusivas de la tarjeta de estadísticas
+
+| Opción | Uso |
+| --- | --- |
+| `username` | Usuario de GitHub. |
+| `show_icons`, `text_bold` | Iconos y negrita activados por defecto. |
+| `hide`, `show` | Listas de métricas separadas por comas. |
+| `commits_year`, `include_all_commits` | Año natural o búsqueda histórica. |
+| `exclude_repo` | Excluye repositorios del total de estrellas. La consulta inicial incluye hasta 100 repositorios propios ordenados por estrellas. |
+| `hide_rank`, `rank_icon` | Oculta el rango o elige `default`, `github` o `percentile` para el círculo. |
+| `ring_color`, `icon_color` | Colores del anillo y de los iconos. |
+| `number_format`, `number_precision` | Formato `short` o `long` y precisión decimal. |
+| `custom_title`, `hide_title` | Personaliza u oculta el título. |
+| `card_width`, `line_height`, `disable_animations` | Ajusta el ancho, el interlineado y las animaciones. |
+
+</details>
+
+---
+
+## 🗣 Tarjeta de Lenguajes Principales
+
+Muestra los lenguajes detectados por GitHub Linguist en tus repositorios propios. La distribución refleja el código analizado y no mide tu dominio de cada lenguaje.
+
+```md
+![Mis lenguajes](https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&layout=compact&theme=tokyonight)
+```
+
+### Diseños disponibles
+
+<table>
+<tr>
+<td align="center" width="50%"><b>compact</b><br><a href="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=compact&amp;theme=tokyonight"><img alt="top-langs · compact" src="./profile/themes/tokyonight/top-langs.svg" /></a></td>
+<td align="center" width="50%"><b>normal</b><br><a href="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=normal&amp;theme=tokyonight"><img alt="top-langs · normal" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=normal&amp;theme=tokyonight" /></a></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>donut</b><br><a href="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=donut&amp;theme=tokyonight"><img alt="top-langs · donut" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=donut&amp;theme=tokyonight" /></a></td>
+<td align="center" width="50%"><b>donut-vertical</b><br><a href="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=donut-vertical&amp;theme=tokyonight"><img alt="top-langs · donut-vertical" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=donut-vertical&amp;theme=tokyonight" /></a></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>pie</b><br><a href="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=pie&amp;theme=tokyonight"><img alt="top-langs · pie" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=pie&amp;theme=tokyonight" /></a></td>
+<td align="center" width="50%"><b>Sin barras</b><br><a href="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=compact&amp;hide_progress=true&amp;theme=tokyonight"><img alt="top-langs · Sin barras" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=compact&amp;hide_progress=true&amp;theme=tokyonight" /></a></td>
+</tr>
+</table>
+
+### Algoritmo de estadísticas de lenguajes
+
+Se toman hasta 100 repositorios propios que no sean forks y los diez lenguajes con más bytes de cada repositorio. La puntuación de cada lenguaje se calcula como `bytes ^ size_weight × repositorios ^ count_weight`. Los pesos iniciales son 1 y 0.
+
+Para dar el mismo peso al volumen y al número de repositorios, prueba esta combinación.
+
+```md
+![Lenguajes por volumen y presencia](https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&size_weight=0.5&count_weight=0.5&layout=donut)
+```
+
+<details>
+<summary>🗣 Opciones y ejemplos de lenguajes</summary>
+
+| Opción | Uso |
+| --- | --- |
+| `username`, `exclude_repo` | Usuario y nombres de repositorios que se omiten. |
+| `hide`, `langs_count` | Oculta lenguajes por nombre o muestra hasta 20. |
+| `layout` | `compact` por defecto, `normal`, `donut`, `donut-vertical` o `pie`. |
+| `stats_format` | `percentages` o `bytes`. |
+| `size_weight`, `count_weight` | Peso del volumen en bytes y de la presencia en repositorios. |
+| `custom_title`, `hide_title`, `hide_progress` | Título y barras de progreso. |
+| `card_width`, `disable_animations` | Ancho y animación de la tarjeta. |
+
+```md
+![Sin HTML ni CSS](https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&hide=html,css&langs_count=6)
+![Volumen en bytes](https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&stats_format=bytes&layout=normal)
+```
+
+</details>
+
+---
+
+## ⏱ Tarjeta WakaTime
+
+Comparte el tiempo que dedicas a cada lenguaje. Usa tu nombre de usuario de [WakaTime](https://wakatime.com/) y activa la visibilidad pública de los tiempos y lenguajes en tu cuenta.
+
+```md
+![Mi actividad en WakaTime](https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&theme=cobalt&display_format=time)
+```
+
+<table>
+<tr>
+<td align="center" width="50%"><b>cobalt</b><br><a href="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=cobalt"><img alt="wakatime · cobalt" src="./profile/themes/cobalt/wakatime.svg" /></a></td>
+<td align="center" width="50%"><b>dracula</b><br><a href="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=dracula"><img alt="wakatime · dracula" src="./profile/themes/dracula/wakatime.svg" /></a></td>
+</tr>
+</table>
+
+<details>
+<summary>⏱ Opciones de WakaTime</summary>
+
+| Opción | Uso |
+| --- | --- |
+| `username`, `api_domain` | Usuario del servicio. Los dominios admitidos son `wakatime.com` y `wakapi.dev`. |
+| `layout` | `normal` o `compact`. |
+| `display_format` | `time` para horas y minutos o `percent` para porcentajes. |
+| `hide`, `langs_count`, `hide_progress` | Oculta lenguajes, limita la lista o retira las barras. |
+| `hide_title`, `custom_title`, `icon_color` | Título e iconos. |
+| `card_width`, `line_height`, `disable_animations` | Ancho, interlineado y animación. |
+
+```md
+![Tiempo por lenguaje](https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&layout=compact&display_format=percent&theme=dracula)
+```
+
+</details>
+
+---
+
+## 📌 Pins de Repositorios y Gists
+
+### Pin de repositorio
+
+Enlaza un proyecto público de un usuario o una organización. Sustituye el propietario y el repositorio tanto en la imagen como en el enlace de destino.
+
+```md
+[![Dev Readme Stats](https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&repo=dev-readme-stats&show_owner=true&theme=radical)](https://github.com/alvar3zjos3/dev-readme-stats)
+```
+
+[![Vista previa del repositorio](./profile/themes/radical/pin.svg)](https://github.com/alvar3zjos3/dev-readme-stats)
+
+`description_lines_count` permite mostrar hasta tres líneas de descripción. Con `show_owner=true` se incluye el propietario.
+
+### Pin de gist
+
+Para mostrar un gist público, copia el ID hexadecimal del final de su URL. También puedes añadir `show_owner=true` para identificar al autor.
+
+```md
+![Gist público](https://dev-readme-stats.vercel.app/api/gist?id=372cef55fd897b31909fdeb3a7262758&theme=synthwave)
+```
+
+![Vista previa de un gist público](https://dev-readme-stats.vercel.app/api/gist?id=372cef55fd897b31909fdeb3a7262758&theme=synthwave)
+
+---
+
+## 🎨 Personalización General
+
+### Opciones
+
+Añade opciones a la URL con `&`. Si el título lleva espacios o símbolos, codifica el valor con `URLSearchParams`. Define una vez cada parámetro y separa los elementos de una lista con comas. Usa `true` o `false` para los campos booleanos.
+
+| Opción | Uso |
+| --- | --- |
+| `theme` | [Tema integrado](themes/README.md), por ejemplo `tokyonight`. |
+| `locale` | [Idioma de las etiquetas](#idiomas-disponibles), por ejemplo `es`. |
+| `title_color`, `text_color` | Colores del título y el texto en hexadecimal sin `#`. |
+| `bg_color` | Fondo liso, transparente o con degradado. |
+| `border_color`, `border_radius`, `hide_border` | Color, radio y visibilidad del borde. |
+| `cache_seconds` | Duración de la caché dentro de los límites de la tarjeta y del servidor. |
+
+`icon_color` se aplica a estadísticas, repositorios, gists y WakaTime. Al usar la Action, pasa las opciones como query string u objeto JSON serializado. La Action rechaza las claves desconocidas. La API tolera parámetros extra simples.
+
+### Temas
+
+Prueba uno de estos temas en tu perfil. Pulsa en la imagen para abrir su URL o explora la [galería completa](themes/README.md).
+
+<table>
+<tr>
+<td align="center" width="33%"><b>default</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=default"><img alt="stats · default" src="./profile/themes/default/stats.svg" /></a></td>
+<td align="center" width="33%"><b>white</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=white"><img alt="stats · white" src="./profile/themes/white/stats.svg" /></a></td>
+<td align="center" width="33%"><b>dark</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dark"><img alt="stats · dark" src="./profile/themes/dark/stats.svg" /></a></td>
+</tr>
+<tr>
+<td align="center" width="33%"><b>radical</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical"><img alt="stats · radical" src="./profile/themes/radical/stats.svg" /></a></td>
+<td align="center" width="33%"><b>merko</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=merko"><img alt="stats · merko" src="./profile/themes/merko/stats.svg" /></a></td>
+<td align="center" width="33%"><b>gruvbox</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=gruvbox"><img alt="stats · gruvbox" src="./profile/themes/gruvbox/stats.svg" /></a></td>
+</tr>
+<tr>
+<td align="center" width="33%"><b>tokyonight</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight"><img alt="stats · tokyonight" src="./profile/themes/tokyonight/stats.svg" /></a></td>
+<td align="center" width="33%"><b>onedark</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=onedark"><img alt="stats · onedark" src="./profile/themes/onedark/stats.svg" /></a></td>
+<td align="center" width="33%"><b>cobalt</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=cobalt"><img alt="stats · cobalt" src="./profile/themes/cobalt/stats.svg" /></a></td>
+</tr>
+<tr>
+<td align="center" width="33%"><b>synthwave</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=synthwave"><img alt="stats · synthwave" src="./profile/themes/synthwave/stats.svg" /></a></td>
+<td align="center" width="33%"><b>dracula</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dracula"><img alt="stats · dracula" src="./profile/themes/dracula/stats.svg" /></a></td>
+<td align="center" width="33%"><b>nord</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=nord"><img alt="stats · nord" src="./profile/themes/nord/stats.svg" /></a></td>
+</tr>
+</table>
+
+El tema `default` tiene fondo oscuro, `white` tiene fondo claro y `transparent` deja ver el fondo de tu perfil. WakaTime utiliza `dark` como tema de reserva.
+
+### Tema responsivo
+
+El elemento `<picture>` permite que GitHub elija la tarjeta adecuada según el modo claro u oscuro de quien visita tu perfil.
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=default">
+  <img alt="Mis estadísticas de GitHub" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=white">
+</picture>
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/themes/default/stats.svg">
+  <img alt="Estadísticas adaptadas al tema de GitHub" src="./profile/themes/white/stats.svg">
+</picture>
+
+### Degradados
+
+El primer valor de `bg_color` es el ángulo en grados. Después, indica los colores separados por comas. En este ejemplo, el fondo pasa de azul oscuro a violeta.
+
+```md
+![Mi perfil con degradado](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&bg_color=30,101b36,4b237a&title_color=ffffff&text_color=e6e9ff&icon_color=86efcd&ring_color=86efcd&hide_border=true)
+```
+
+![Estadísticas con degradado azul y violeta](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&bg_color=30,101b36,4b237a&title_color=ffffff&text_color=e6e9ff&icon_color=86efcd&ring_color=86efcd&hide_border=true)
+
+### Idiomas disponibles
+
+El idioma predeterminado es `es`. Los códigos de [traducción](src/translations.js) disponibles son
+
+`en, ar, az, bg, bn, ca, cn, zh-tw, cs, de, sw, ur, es, fa, fi, fr, hi, sa, hu, it, ja, kr, nl, pt-pt, pt-br, np, el, ro, ru, uk-ua, id, ml, my, ta, sk, tr, pl, uz, vi, se, he, fil, th, sr, sr-latn, no`.
+
+---
+
+## 🖼 Todas las Demos
+
+### Alinear tarjetas lado a lado
+
+Si el espacio es estrecho, la segunda imagen pasa a la línea siguiente. Cambia las dos apariciones de `alvar3zjos3` por tu usuario.
+
+```html
+<p align="center">
+  <img width="414" alt="Mi actividad en GitHub" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight">
+  <img width="314" alt="Mis lenguajes" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;theme=tokyonight&amp;layout=compact">
+</p>
+```
+
+<p align="center">
+  <img width="414" alt="Estadísticas con tokyonight" src="./profile/themes/tokyonight/stats.svg">
+  <img width="314" alt="Lenguajes con tokyonight" src="./profile/themes/tokyonight/top-langs.svg">
+</p>
+
+### Combinaciones de ejemplo
+
+<table>
+<tr>
+<td align="center" width="50%"><b>Icono de GitHub</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical&amp;rank_icon=github"><img alt="stats · Icono de GitHub" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical&amp;rank_icon=github" /></a></td>
+<td align="center" width="50%"><b>Borde redondeado</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight&amp;border_color=70a5fd&amp;border_radius=22"><img alt="stats · Borde redondeado" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight&amp;border_color=70a5fd&amp;border_radius=22" /></a></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>Proyecto destacado</b><br><a href="https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&amp;repo=dev-readme-stats&amp;show_owner=true&amp;theme=gruvbox"><img alt="pin · Proyecto destacado" src="./profile/themes/gruvbox/pin.svg" /></a></td>
+<td align="center" width="50%"><b>Tiempo por lenguaje</b><br><a href="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=dracula&amp;layout=compact&amp;display_format=percent"><img alt="wakatime · Tiempo por lenguaje" src="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=dracula&amp;layout=compact&amp;display_format=percent" /></a></td>
+</tr>
+</table>
+
+<details>
+<summary>📋 Copiar el código de las cuatro combinaciones</summary>
+
+```md
+![Icono de GitHub](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=radical&rank_icon=github)
+![Borde redondeado](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=tokyonight&border_color=70a5fd&border_radius=22)
+![Proyecto destacado](https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&repo=dev-readme-stats&show_owner=true&theme=gruvbox)
+![Tiempo por lenguaje](https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&theme=dracula&layout=compact&display_format=percent)
+```
+
+</details>
+
+[↑ Volver al inicio rápido](#-inicio-rápido)
+
+---
+
+## 🚀 Desplegar tu propia instancia
+
+### GitHub Actions
+
+Si prefieres que el perfil muestre archivos guardados en Git, usa [Dev Readme Stats Action](https://github.com/alvar3zjos3/dev-readme-stats-action#readme). Este paso genera una tarjeta en un trabajo de Linux con `contents: read`.
+
+```yaml
+- name: Generar mis estadísticas
+  id: tarjeta
+  uses: alvar3zjos3/dev-readme-stats-action@9d8e8ce973a33f63023613ef8a208de9bc9c1c26
+  with:
+    card: stats
+    options: theme=radical
+    path: profile/stats.svg
+```
+
+El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
+
+<details>
+<summary>⚙️ Cómo se generan las 1.104 tarjetas de esta galería</summary>
 
 [Generar todas las tarjetas y temas](.github/workflows/update-stats.yml) se ejecuta los lunes a las 05:23 UTC en este repositorio y admite ejecución manual desde la rama predeterminada. El horario es el programado, GitHub puede retrasar la ejecución. En los forks la programación está deshabilitada. Los PR que cambian el flujo, el catálogo o los validadores ejecutan la generación y la verificación de solo lectura sin usar el secreto del perfil ni abrir otro PR.
 
@@ -43,62 +453,22 @@ Para generar una sola tarjeta en otro repositorio, consulta el [ejemplo mínimo 
 
 Una respuesta HTTP 200 puede ser una tarjeta de error. Al consumir la API directamente, comprueba el marcador `data-card-error` además del estado HTTP. La Action verifica el XML, las referencias externas y el cuerpo de la tarjeta.
 
-## Opciones
+</details>
 
-En la API, codifica cada valor con `URLSearchParams`. Para la Action, pasa una query string o un objeto JSON serializado en `options`. En las listas usa comas. La Action rechaza claves desconocidas. La API admite parámetros extra simples y rechaza valores múltiples ambiguos.
+### Despliegue
 
-Todas las tarjetas admiten `theme`, `locale`, `title_color`, `text_color`, `bg_color`, `border_color`, `border_radius`, `hide_border` y `cache_seconds`. Usa `true` o `false` en las opciones booleanas. Los colores son hexadecimales sin `#`. Un degradado de fondo se expresa como `bg_color=30,151515,30385a`. `icon_color` se aplica a estadísticas, repositorios, gists y WakaTime.
+**En Vercel**, importa tu fork y añade `PAT_1` en los secretos del proyecto. Usa un token de lectura y evita darle acceso a datos que no quieras mostrar en público. Vuelve a desplegar cuando cambies las variables.
 
-### Estadísticas y rango
-
-- `username` identifica al usuario. `show_icons` y `text_bold` están activados de forma predeterminada. `hide_title`, `custom_title`, `card_width`, `line_height` y `disable_animations` controlan la presentación.
-- `hide` permite omitir `stars`, `commits`, `prs`, `issues` y `contribs`. `show` añade `reviews`, `discussions_started`, `discussions_answered`, `prs_merged` y `prs_merged_percentage`.
-- Los commits se calculan sobre los últimos doce meses. `commits_year=2024` delimita el año UTC. `include_all_commits=true` usa la búsqueda REST de GitHub y descarta recuentos incompletos. Estas dos opciones son incompatibles. El año solo afecta a los commits.
-- `exclude_repo` omite repositorios del total de estrellas. La primera consulta incluye hasta 100 repositorios propios ordenados por estrellas. Consulta `FETCH_MULTI_PAGE_STARS` para ampliar el recuento.
-- `number_format` admite `short` y `long`. `number_precision` regula los decimales. `hide_rank` oculta el rango, `rank_icon` admite `default`, `github` o `percentile` y `ring_color` cambia el color del anillo.
-- El [cálculo del rango](src/calculateRank.js) pondera commits, PR, incidencias, revisiones, estrellas y seguidores. Sus niveles de S a C se basan en una estimación estadística interna.
-
-### Lenguajes principales
-
-La consulta toma hasta 100 repositorios propios sin forks y los diez lenguajes con más bytes de cada repositorio. La clasificación usa `bytes ^ size_weight × repositorios ^ count_weight`. Los pesos iniciales son 1 y 0. La métrica describe código detectado por Linguist y no mide experiencia.
-
-Admite `username`, `exclude_repo`, `hide`, `langs_count` (hasta 20 visibles), `hide_progress`, `hide_title`, `custom_title`, `card_width` y `disable_animations`. Elige `layout` entre `normal`, `compact`, `donut`, `donut-vertical` y `pie`. Para `stats_format` usa `percentages` o `bytes`.
-
-### Repositorios y gists
-
-Para un repositorio público indica `username` y `repo`. `description_lines_count` ajusta la descripción a un máximo de tres líneas. Para un gist usa `id`. Ambos admiten `show_owner`. El motor descarta resultados sin confirmación de visibilidad pública.
-
-### WakaTime
-
-Usa `username` y activa el acceso público a los lenguajes y tiempos en tu perfil. `api_domain` solo admite `wakatime.com` y `wakapi.dev`. `layout` acepta `normal` o `compact`. Elige `time` o `percent` en `display_format`. Puedes ajustar `hide`, `langs_count`, `hide_progress`, `hide_title`, `custom_title`, `line_height`, `card_width` y `disable_animations`.
-
-## Temas
-
-Consulta la [galería de los 276 temas](themes/README.md). La galería usa archivos locales revisados y se genera desde [el catálogo](themes/index.js). La API de WakaTime usa `dark` como reserva. Para un perfil adaptable se pueden combinar dos temas.
-
-```html
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/themes/default/stats.svg">
-  <img alt="Estadísticas de GitHub" src="./profile/themes/white/stats.svg">
-</picture>
-```
-
-## Idiomas disponibles
-
-El idioma predeterminado es `es`. Los códigos de [traducción](src/translations.js) disponibles son
-
-`en, ar, az, bg, bn, ca, cn, zh-tw, cs, de, sw, ur, es, fa, fi, fr, hi, sa, hu, it, ja, kr, nl, pt-pt, pt-br, np, el, ro, ru, uk-ua, id, ml, my, ta, sk, tr, pl, uz, vi, se, he, fil, th, sr, sr-latn, no`.
-
-## Despliegue
-
-Para iniciar Express en Node.js 26 con un token configurado en el entorno o en un archivo `.env` local excluido de Git, ejecuta
+**En Express**, configura `PAT_1` en el entorno o en un archivo `.env` local excluido de Git. Inicia el servidor con Node.js 26.
 
 ```bash
 npm ci --omit=dev --ignore-scripts
 node express.js
 ```
 
-El servidor expone las cinco rutas de tarjetas en `http://localhost:9000/api` y sus subrutas. Puedes cambiar el puerto con `PORT`. Para Vercel importa el proyecto, configura las variables en el gestor de secretos y vuelve a desplegar tras modificarlas. [La preparación de despliegue](.github/workflows/deploy-prep.yml) ajusta el límite de las funciones de 10 a 15 segundos en la rama `vercel` del proyecto original.
+El servidor expone las cinco rutas de tarjetas en `http://localhost:9000/api` y sus subrutas. Puedes cambiar el puerto con `PORT`. [La preparación de despliegue](.github/workflows/deploy-prep.yml) ajusta el límite de las funciones de 10 a 15 segundos en la rama `vercel` del proyecto original.
+
+### Variables de entorno disponibles
 
 | Variable | Efecto |
 | --- | --- |
@@ -112,6 +482,19 @@ La [política de caché](src/common/cache.js) fija por defecto un día para esta
 
 Usa los permisos mínimos y revisa qué métricas pueden hacerse públicas, especialmente si una credencial lee repositorios privados. Consulta [Seguridad](SECURITY.md), [Contribución](CONTRIBUTING.md) y el [Código de conducta](CODE_OF_CONDUCT.md).
 
-## Licencia
+### Mantener tu fork actualizado
+
+Sincroniza la rama de tu fork desde GitHub y revisa los cambios en el catálogo, las credenciales y los workflows antes de integrarlos. La [guía de contribución](CONTRIBUTING.md) explica cómo probar cada cambio y sincronizar el motor con la Action.
+
+---
+
+## 📜 Licencia
 
 Este proyecto deriva de [github-readme-stats](https://github.com/anuraghazra/github-readme-stats). Se distribuye bajo la [licencia MIT](LICENSE).
+
+<p align="center">
+  <a href="CONTRIBUTING.md">Contribuir</a> ·
+  <a href="SECURITY.md">Seguridad</a> ·
+  <a href="CODE_OF_CONDUCT.md">Código de conducta</a> ·
+  <a href="#-inicio-rápido">Volver arriba ↑</a>
+</p>
