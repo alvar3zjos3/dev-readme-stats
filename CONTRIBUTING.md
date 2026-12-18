@@ -28,7 +28,7 @@ Para probar tarjetas en Express, ejecuta `node express.js` con las variables de 
 
 1. Si cambias `src/`, `api/`, `themes/index.js` o las dependencias de ejecución, prueba primero el motor. Publica el commit en una rama y conserva su historial durante el merge.
 2. En [el productor](https://github.com/alvar3zjos3/dev-readme-stats-action), fija el commit revisado del motor en `package.json`, actualiza el enlace de su README y regenera `pnpm-lock.yaml` con `pnpm install --ignore-scripts`. Revisa la integridad del archivo y los resultados de CI.
-3. En el consumidor fija el SHA de 40 caracteres de la Action en [update-stats.yml](.github/workflows/update-stats.yml) y en el enlace de [la guía de uso](readme.md#github-actions). Revisa las propuestas de Dependabot con el mismo criterio.
+3. En el consumidor fija el SHA de 40 caracteres de la Action en [update-stats.yml](.github/workflows/update-stats.yml) y en el ejemplo YAML y el enlace de [la guía de uso](readme.md#github-actions). Revisa las propuestas de Dependabot con el mismo criterio.
 4. Si se reescriben los commits durante el merge, vuelve a fijar los SHA y repite las pruebas. Comprueba en CI el despliegue y el PR de datos por separado.
 
 Ejecuta `node scripts/check-action.js --ref` desde esta raíz. En un checkout independiente del productor situado en ese commit instala con `pnpm install --frozen-lockfile --prod --ignore-scripts`. Vuelve aquí y ejecuta `node scripts/check-action.js ../dev-readme-stats-action`. El arnés verifica los cuatro lotes, la idempotencia, archivos ausentes o dañados y el README en un directorio temporal.

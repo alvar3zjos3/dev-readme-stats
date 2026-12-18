@@ -84,6 +84,11 @@ if (process.argv[2] === "--ref") {
     step.uses,
     "El ejemplo y update-stats.yml deben invocar el mismo SHA.",
   );
+  assert(
+    markdown.includes(
+      `dev-readme-stats-action/blob/${ref}/README.md#inicio-rápido`,
+    ),
+  );
   assert.equal(sampleStep.id, "tarjeta");
   assert.equal(sampleStep.with.path, "profile/stats.svg");
   for (const key of Object.keys(sampleStep.with)) {
