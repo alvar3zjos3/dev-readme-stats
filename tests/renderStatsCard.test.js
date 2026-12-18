@@ -148,6 +148,35 @@ describe("Prueba de renderStatsCard", () => {
     expect(queryByTestId(document.body, "rank-circle")).not.toBeInTheDocument();
   });
 
+  it("el español predeterminado y locale=es producen el mismo SVG", () => {
+    expect(renderStatsCard(stats)).toBe(
+      renderStatsCard(stats, { locale: "es" }),
+    );
+  });
+
+  it.each(["es", "en", "de", "fr", "ja"])(
+    "separa la columna de valores del rango en %s",
+    (locale) => {
+      document.body.innerHTML = renderStatsCard(stats, {
+        locale,
+        card_width: 1,
+      });
+      const number = getByTestId(document.body, "commits");
+      const rank = getByTestId(document.body, "rank-circle");
+      const x = (node) =>
+        Number(node.getAttribute("transform").match(/translate\(([\d.]+)/)[1]);
+      const circle = rank.querySelector("circle");
+      const rankLeft =
+        x(rank) +
+        Number(circle.getAttribute("cx")) -
+        Number(circle.getAttribute("r"));
+      const numberRight =
+        x(number.parentElement) + Number(number.getAttribute("x"));
+      expect(number).toHaveAttribute("text-anchor", "end");
+      expect(rankLeft - numberRight).toBeGreaterThanOrEqual(15);
+    },
+  );
+
   it("debe renderizar with custom width set", () => {
     document.body.innerHTML = renderStatsCard(stats);
     expect(document.querySelector("svg")).toHaveAttribute("width", "467");
