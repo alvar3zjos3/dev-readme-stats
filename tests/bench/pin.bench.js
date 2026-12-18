@@ -8,9 +8,8 @@ const data_repo = {
   repository: {
     username: "alvar3zjos3",
     name: "convoychat",
-    stargazers: {
-      totalCount: 38000,
-    },
+    isPrivate: false,
+    stargazerCount: 38000,
     description: "Help us take over the world! React + TS + GraphQL Chat App",
     primaryLanguage: {
       color: "#2b7489",
@@ -24,8 +23,7 @@ const data_repo = {
 
 const data_user = {
   data: {
-    user: { repository: data_repo.repository },
-    organization: null,
+    repository: data_repo.repository,
   },
 };
 

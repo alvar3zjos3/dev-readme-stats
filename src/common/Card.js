@@ -36,14 +36,14 @@ class Card {
     this.hideBorder = false;
     this.hideTitle = false;
 
-    this.border_radius = border_radius;
+    const radius = Number(border_radius);
+    this.border_radius = Number.isFinite(radius) && radius >= 0 ? radius : 4.5;
 
     // retorna colores basados en tema con sobrecargas adecuadas y predeterminados
     this.colors = colors;
+    this.defaultTitle = encodeHTML(defaultTitle);
     this.title =
-      customTitle === undefined
-        ? encodeHTML(defaultTitle)
-        : encodeHTML(customTitle);
+      customTitle === undefined ? this.defaultTitle : encodeHTML(customTitle);
 
     this.css = "";
 
@@ -51,7 +51,6 @@ class Card {
     this.paddingY = 35;
     this.titlePrefixIcon = titlePrefixIcon;
     this.animations = true;
-    this.a11yTitle = "";
     this.a11yDesc = "";
   }
 
@@ -63,14 +62,11 @@ class Card {
   }
 
   /**
-   * @param {Object} props El objeto de propiedades.
-   * @param {string} props.title Título de accesibilidad.
-   * @param {string} props.desc Descripción de accesibilidad.
+   * @param {string} description Resumen de los datos visibles, en texto plano.
    * @returns {void}
    */
-  setAccessibilityLabel({ title, desc }) {
-    this.a11yTitle = title;
-    this.a11yDesc = desc;
+  setAccessibilityDescription(description) {
+    this.a11yDesc = encodeHTML(description);
   }
 
   /**
@@ -105,7 +101,7 @@ class Card {
    * @returns {void}
    */
   setTitle(text) {
-    this.title = text;
+    this.title = encodeHTML(text);
   }
 
   /**
@@ -214,10 +210,10 @@ class Card {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
-        aria-labelledby="descId"
+        aria-labelledby="titleId"${this.a11yDesc ? ' aria-describedby="descId"' : ""}
       >
-        <title id="titleId">${this.a11yTitle}</title>
-        <desc id="descId">${this.a11yDesc}</desc>
+        <title id="titleId">${this.title.trim() ? this.title : this.defaultTitle}</title>
+        ${this.a11yDesc ? `<desc id="descId">${this.a11yDesc}</desc>` : ""}
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;

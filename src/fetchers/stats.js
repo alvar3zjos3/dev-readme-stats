@@ -1,17 +1,19 @@
 // @ts-check
 
-import axios from "axios";
-import * as dotenv from "dotenv";
 import githubUsernameRegex from "github-username-regex";
 import { calculateRank } from "../calculateRank.js";
 import { retryer } from "../common/retryer.js";
-import { logger } from "../common/log.js";
+
 import { excludeRepositories } from "../common/envs.js";
 import { CustomError, MissingParamError } from "../common/error.js";
-import { wrapTextMultiline } from "../common/fmt.js";
-import { request } from "../common/http.js";
+import { checkUserErrors } from "../common/error.js";
+import { readJson, request } from "../common/http.js";
 
-dotenv.config();
+/**
+ * @param {number} value Total devuelto por GitHub.
+ * @returns {boolean} El valor es un entero no negativo.
+ */
+const isCount = (value) => Number.isSafeInteger(value) && value >= 0;
 
 // Consultas GraphQL.
 const GRAPHQL_REPOS_FIELD = `
@@ -19,9 +21,7 @@ const GRAPHQL_REPOS_FIELD = `
     totalCount
     nodes {
       name
-      stargazers {
-        totalCount
-      }
+      stargazerCount
     }
     pageInfo {
       hasNextPage
@@ -39,11 +39,11 @@ const GRAPHQL_REPOS_QUERY = `
 `;
 
 const GRAPHQL_STATS_QUERY = `
-  query userInfo($login: String!, $after: String, $includeMergedPullRequests: Boolean!, $includeDiscussions: Boolean!, $includeDiscussionsAnswers: Boolean!, $startTime: DateTime = null) {
+  query userInfo($login: String!, $after: String, $includeMergedPullRequests: Boolean!, $includeDiscussions: Boolean!, $includeDiscussionsAnswers: Boolean!, $startTime: DateTime = null, $endTime: DateTime = null) {
     user(login: $login) {
       name
       login
-      commits: contributionsCollection (from: $startTime) {
+      commits: contributionsCollection (from: $startTime, to: $endTime) {
         totalCommitContributions,
       }
       reviews: contributionsCollection {
@@ -101,11 +101,12 @@ const fetcher = (variables, token) => {
 /**
  * Obtiene información de estadísticas para un usuario dado.
  *
- * @param {object} variables Variables del recuperador.
+ * @param {object} variables Parámetros de la consulta.
  * @param {string} variables.username Nombre de usuario de GitHub.
  * @param {boolean} variables.includeMergedPullRequests Incluir solicitudes de extracción fusionadas.
  * @param {boolean} variables.includeDiscussions Incluir discusiones.
  * @param {boolean} variables.includeDiscussionsAnswers Incluir respuestas de discusiones.
+ * @param {string|undefined} variables.endTime Último segundo del año UTC.
  * @param {string|undefined} variables.startTime Hora para comenzar el conteo de confirmaciones totales.
  * @returns {Promise<import('axios').AxiosResponse>} Respuesta de Axios.
  *
@@ -116,43 +117,63 @@ const statsFetcher = async ({
   includeMergedPullRequests,
   includeDiscussions,
   includeDiscussionsAnswers,
+  endTime,
   startTime,
 }) => {
   let stats;
   let hasNextPage = true;
   let endCursor = null;
+  const MAX_PAGES = 100;
+  const cursors = new Set();
   while (hasNextPage) {
     const variables = {
       login: username,
-      first: 100,
       after: endCursor,
       includeMergedPullRequests,
       includeDiscussions,
       includeDiscussionsAnswers,
+      endTime,
       startTime,
     };
-    let res = await retryer(fetcher, variables);
+    const res = await retryer(fetcher, variables);
     if (res.data.errors) {
       return res;
     }
 
     // Almacenar datos de estadísticas.
-    const repoNodes = res.data.data.user.repositories.nodes;
+    const { nodes: repoNodes, pageInfo } = res.data.data.user.repositories;
+    if (
+      !Array.isArray(repoNodes) ||
+      typeof pageInfo?.hasNextPage !== "boolean" ||
+      repoNodes.some((node) => !isCount(node?.stargazerCount))
+    ) {
+      throw new Error("Página de repositorios no válida");
+    }
     if (stats) {
       stats.data.data.user.repositories.nodes.push(...repoNodes);
     } else {
       stats = res;
     }
 
-    // Desactivar la obtención de múltiples páginas en la instancia pública de Vercel debido a límites de velocidad.
-    const repoNodesWithStars = repoNodes.filter(
-      (node) => node.stargazers.totalCount !== 0,
-    );
+    // La consulta ordena por estrellas. Al encontrar un cero ya no queda nada que sumar.
+
     hasNextPage =
       process.env.FETCH_MULTI_PAGE_STARS === "true" &&
-      repoNodes.length === repoNodesWithStars.length &&
+      repoNodes.every((node) => node.stargazerCount > 0) &&
       res.data.data.user.repositories.pageInfo.hasNextPage;
-    endCursor = res.data.data.user.repositories.pageInfo.endCursor;
+    endCursor = pageInfo.endCursor;
+    if (hasNextPage) {
+      if (
+        !repoNodes.length ||
+        typeof endCursor !== "string" ||
+        !endCursor ||
+        cursors.has(endCursor) ||
+        cursors.size + 1 >= MAX_PAGES
+      ) {
+        throw new Error("Paginación incompleta o repetida");
+      }
+      cursors.add(endCursor);
+    }
   }
 
   return stats;
@@ -161,14 +182,14 @@ const statsFetcher = async ({
 /**
  * Obtiene el total de confirmaciones usando la API REST.
  *
- * @param {object} variables Variables del recuperador.
+ * @param {{login: string}} variables Identidad de la consulta.
  * @param {string} token Token de GitHub.
  * @returns {Promise<import('axios').AxiosResponse>} Respuesta de Axios.
  *
  * @see https://developer.github.com/v3/search/#search-commits
  */
 const fetchTotalCommits = (variables, token) => {
-  return axios({
+  return readJson({
     method: "get",
     url: `https://api.github.com/search/commits?q=author:${variables.login}`,
     headers: {
@@ -190,20 +211,12 @@ const fetchTotalCommits = (variables, token) => {
  */
 const totalCommitsFetcher = async (username) => {
   if (!githubUsernameRegex.test(username)) {
-    logger.log("Nombre de usuario no válido proporcionado.");
     throw new Error("Nombre de usuario no válido proporcionado.");
   }
 
-  let res;
-  try {
-    res = await retryer(fetchTotalCommits, { login: username });
-  } catch (err) {
-    logger.log(err);
-    throw new Error(err);
-  }
-
+  const res = await retryer(fetchTotalCommits, { login: username });
   const totalCount = res.data.total_count;
-  if (!totalCount || isNaN(totalCount)) {
+  if (!isCount(totalCount) || res.data.incomplete_results === true) {
     throw new CustomError(
       "No se pudo obtener el total de confirmaciones.",
       CustomError.GITHUB_REST_API_ERROR,
@@ -222,7 +235,7 @@ const totalCommitsFetcher = async (username) => {
  * @param {boolean} include_discussions Incluir discusiones.
  * @param {boolean} include_discussions_answers Incluir respuestas de discusiones.
  * @param {number|undefined} commits_year Año para contar las confirmaciones totales
- * @returns {Promise<import("./types").StatsData>} Datos de estadísticas.
+ * @returns {Promise<import("./types.js").StatsData>} Datos de estadísticas.
  */
 const fetchStats = async (
   username,
@@ -237,6 +250,15 @@ const fetchStats = async (
     throw new MissingParamError(["username"]);
   }
 
+  if (
+    commits_year !== undefined &&
+    (!Number.isInteger(commits_year) ||
+      commits_year < 1970 ||
+      commits_year > new Date().getUTCFullYear() ||
+      include_all_commits)
+  ) {
+    throw new Error("Año de contribuciones no válido");
+  }
   const stats = {
     name: "",
     totalPRs: 0,
@@ -252,34 +274,17 @@ const fetchStats = async (
     rank: { level: "C", percentile: 100 },
   };
 
-  let res = await statsFetcher({
+  const res = await statsFetcher({
     username,
     includeMergedPullRequests: include_merged_pull_requests,
     includeDiscussions: include_discussions,
     includeDiscussionsAnswers: include_discussions_answers,
+    endTime: commits_year ? `${commits_year}-12-31T23:59:59Z` : undefined,
     startTime: commits_year ? `${commits_year}-01-01T00:00:00Z` : undefined,
   });
 
   // Capturar errores de GraphQL.
-  if (res.data.errors) {
-    logger.error(res.data.errors);
-    if (res.data.errors[0].type === "NOT_FOUND") {
-      throw new CustomError(
-        res.data.errors[0].message || "No se pudo obtener el usuario.",
-        CustomError.USER_NOT_FOUND,
-      );
-    }
-    if (res.data.errors[0].message) {
-      throw new CustomError(
-        wrapTextMultiline(res.data.errors[0].message, 90, 1)[0],
-        res.statusText,
-      );
-    }
-    throw new CustomError(
-      "Algo salió mal al intentar recuperar los datos de estadísticas usando la API de GraphQL.",
-      CustomError.GRAPHQL_ERROR,
-    );
-  }
+  checkUserErrors(res.data.errors);
 
   const user = res.data.data.user;
 
@@ -312,16 +317,36 @@ const fetchStats = async (
 
   // Obtener estrellas mientras se filtran los repositorios a ocultar.
   const allExcludedRepos = [...exclude_repo, ...excludeRepositories];
-  let repoToHide = new Set(allExcludedRepos);
+  const repoToHide = new Set(allExcludedRepos);
 
   stats.totalStars = user.repositories.nodes
     .filter((data) => {
       return !repoToHide.has(data.name);
     })
     .reduce((prev, curr) => {
-      return prev + curr.stargazers.totalCount;
+      return prev + curr.stargazerCount;
     }, 0);
 
+  if (
+    typeof stats.name !== "string" ||
+    !stats.name ||
+    ![
+      stats.totalCommits,
+      stats.totalPRs,
+      stats.totalPRsMerged,
+      stats.totalReviews,
+      user.openIssues.totalCount,
+      user.closedIssues.totalCount,
+      stats.totalStars,
+      stats.totalDiscussionsStarted,
+      stats.totalDiscussionsAnswered,
+      stats.contributedTo,
+      user.repositories.totalCount,
+      user.followers.totalCount,
+    ].every(isCount)
+  ) {
+    throw new Error("Métricas de GitHub no válidas");
+  }
   stats.rank = calculateRank({
     all_commits: include_all_commits,
     commits: stats.totalCommits,

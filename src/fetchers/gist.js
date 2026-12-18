@@ -8,6 +8,7 @@ const QUERY = `
 query gistInfo($gistName: String!) {
     viewer {
         gist(name: $gistName) {
+            isPublic
             description
             owner {
                 login
@@ -54,7 +55,7 @@ const fetcher = async (variables, token) => {
  */
 const calculatePrimaryLanguage = (files) => {
   /** @type {Record<string, number>} */
-  const languages = {};
+  const languages = Object.create(null);
 
   for (const file of files) {
     if (file.language) {
@@ -73,11 +74,11 @@ const calculatePrimaryLanguage = (files) => {
     }
   }
 
-  return primaryLanguage;
+  return primaryLanguage ?? null;
 };
 
 /**
- * @typedef {import('./types').GistData} GistData Gist data.
+ * @typedef {import('./types.js').GistData} GistData Gist data.
  */
 
 /**
@@ -92,17 +93,33 @@ const fetchGist = async (id) => {
   }
   const res = await retryer(fetcher, { gistName: id });
   if (res.data.errors) {
-    throw new Error(res.data.errors[0].message);
+    throw new Error("No se pudo consultar GitHub");
   }
-  if (!res.data.data.viewer.gist) {
+  if (res.data.data?.viewer?.gist?.isPublic !== true) {
     throw new Error("Gist no encontrado");
   }
   const data = res.data.data.viewer.gist;
+  if (
+    typeof data.owner?.login !== "string" ||
+    !Array.isArray(data.files) ||
+    !data.files.length ||
+    data.files.some(
+      (file) =>
+        typeof file?.name !== "string" ||
+        !file.name ||
+        (file.language != null && typeof file.language.name !== "string") ||
+        !Number.isSafeInteger(file.size) ||
+        file.size < 0,
+    ) ||
+    ![data.stargazerCount, data.forks?.totalCount].every(
+      (n) => Number.isSafeInteger(n) && n >= 0,
+    )
+  ) {
+    throw new Error("Datos de gist no válidos");
+  }
   return {
-    name: data.files[Object.keys(data.files)[0]].name,
-    nameWithOwner: `${data.owner.login}/${
-      data.files[Object.keys(data.files)[0]].name
-    }`,
+    name: data.files[0].name,
+    nameWithOwner: `${data.owner.login}/${data.files[0].name}`,
     description: data.description,
     language: calculatePrimaryLanguage(data.files),
     starsCount: data.stargazerCount,

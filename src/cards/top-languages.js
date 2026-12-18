@@ -1,7 +1,8 @@
 // @ts-check
 
 import { Card } from "../common/Card.js";
-import { getCardColors } from "../common/color.js";
+import { encodeHTML } from "../common/html.js";
+import { getCardColors, languageColor } from "../common/color.js";
 import { formatBytes } from "../common/fmt.js";
 import { I18n } from "../common/I18n.js";
 import { chunkArray, clampValue, lowercaseTrim } from "../common/ops.js";
@@ -26,7 +27,7 @@ const PIE_LAYOUT_DEFAULT_LANGS_COUNT = 6;
 const DONUT_VERTICAL_LAYOUT_DEFAULT_LANGS_COUNT = 6;
 
 /**
- * @typedef {import("../fetchers/types").Lang} Lang
+ * @typedef {import("../fetchers/types.js").Lang} Lang
  */
 
 /**
@@ -172,7 +173,7 @@ const donutCenterTranslation = (totalLangs) => {
  */
 const trimTopLanguages = (topLangs, langs_count, hide) => {
   let langs = Object.values(topLangs);
-  let langsToHide = {};
+  const langsToHide = Object.create(null);
   let langsCount = clampValue(langs_count, 1, MAXIMUM_LANGS_COUNT);
 
   // poblar mapa langsToHide para búsqueda rápida
@@ -189,7 +190,7 @@ const trimTopLanguages = (topLangs, langs_count, hide) => {
     .sort((a, b) => b.size - a.size)
     .filter((lang) => {
       // @ts-ignore
-      return !langsToHide[lowercaseTrim(lang.name)];
+      return lang.size > 0 && !langsToHide[lowercaseTrim(lang.name)];
     })
     .slice(0, langsCount);
 
@@ -242,7 +243,7 @@ const createProgressTextNode = ({
 
   return `
     <g class="stagger" style="animation-delay: ${staggerDelay}ms">
-      <text data-testid="lang-name" x="2" y="15" class="lang-name">${name}</text>
+      <text data-testid="lang-name" x="2" y="15" class="lang-name">${encodeHTML(name)}</text>
       <text x="${progressTextX}" y="34" class="lang-name">${displayValue}</text>
       ${createProgressNode({
         x: 0,
@@ -285,7 +286,7 @@ const createCompactLangNode = ({
     <g class="stagger" style="animation-delay: ${staggerDelay}ms">
       <circle cx="5" cy="6" r="5" fill="${color}" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        ${lang.name} ${hideProgress ? "" : displayValue}
+        ${encodeHTML(lang.name)} ${hideProgress ? "" : displayValue}
       </text>
     </g>
   `;
@@ -725,7 +726,7 @@ const renderDonutLayout = (langs, width, totalLanguageSize, statsFormat) => {
 };
 
 /**
- * @typedef {import("./types").TopLangOptions} TopLangOptions
+ * @typedef {import("./types.js").TopLangOptions} TopLangOptions
  * @typedef {TopLangOptions["layout"]} Layout
  */
 
@@ -769,7 +770,7 @@ const getDefaultLanguagesCountByLayout = ({ layout, hide_progress }) => {
 };
 
 /**
- * @typedef {import('../fetchers/types').TopLangData} TopLangData
+ * @typedef {import('../fetchers/types.js').TopLangData} TopLangData
  */
 
 /**
@@ -805,12 +806,16 @@ const renderTopLanguages = (topLangs, options = {}) => {
     translations: langCardLocales,
   });
 
-  const { langs, totalLanguageSize } = trimTopLanguages(
+  const { langs: trimmed, totalLanguageSize } = trimTopLanguages(
     topLangs,
     langs_count,
     hide,
   );
 
+  const langs = trimmed.map((lang) => ({
+    ...lang,
+    color: languageColor(lang.color),
+  }));
   let width = card_width
     ? isNaN(card_width)
       ? DEFAULT_CARD_WIDTH
@@ -885,6 +890,15 @@ const renderTopLanguages = (topLangs, options = {}) => {
     colors,
   });
 
+  card.setAccessibilityDescription(
+    langs
+      .map(({ name, size }) =>
+        hide_progress || !totalLanguageSize
+          ? name
+          : `${name} ${getDisplayValue(size, (size / totalLanguageSize) * 100, stats_format)}`,
+      )
+      .join(", "),
+  );
   if (disable_animations) {
     card.disableAnimations();
   }

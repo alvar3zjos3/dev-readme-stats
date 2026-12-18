@@ -9,7 +9,6 @@ import {
 import Card from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
 import { kFormatter, wrapTextMultiline } from "../common/fmt.js";
-import { encodeHTML } from "../common/html.js";
 import { icons } from "../common/icons.js";
 import { parseEmojis } from "../common/ops.js";
 
@@ -29,8 +28,8 @@ const CARD_DEFAULT_WIDTH = 400;
 const HEADER_MAX_LENGTH = 35;
 
 /**
- * @typedef {import('./types').GistCardOptions} GistCardOptions Gist card options.
- * @typedef {import('../fetchers/types').GistData} GistData Gist data.
+ * @typedef {import('./types.js').GistCardOptions} GistCardOptions Gist card options.
+ * @typedef {import('../fetchers/types.js').GistData} GistData Gist data.
  */
 
 /**
@@ -72,7 +71,7 @@ const renderGistCard = (gistData, options = {}) => {
   const multiLineDescription = wrapTextMultiline(desc, lineWidth, linesLimit);
   const descriptionLines = multiLineDescription.length;
   const descriptionSvg = multiLineDescription
-    .map((line) => `<tspan dy="1.2em" x="25">${encodeHTML(line)}</tspan>`)
+    .map((line) => `<tspan dy="1.2em" x="25">${line}</tspan>`)
     .join("");
 
   const lineHeight = descriptionLines > 3 ? 12 : 10;
@@ -135,6 +134,9 @@ const renderGistCard = (gistData, options = {}) => {
     .gray { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor} }
     .icon { fill: ${iconColor} }
   `);
+  card.setAccessibilityDescription(
+    `${languageName}, ${starsCount} ${options.locale && options.locale !== "es" ? "stars" : "estrellas"}, ${forksCount} forks`,
+  );
   card.setHideBorder(hide_border);
 
   return card.render(`

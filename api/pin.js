@@ -1,4 +1,6 @@
 // @ts-check
+import { validOptions } from "../src/common/options.js";
+import { loadCardData } from "../src/common/card-data.js";
 
 import { renderRepoCard } from "../src/cards/repo.js";
 import { guardAccess } from "../src/common/access.js";
@@ -19,6 +21,11 @@ import { isLocaleAvailable } from "../src/translations.js";
 
 // @ts-ignore
 export default async (req, res) => {
+  if (!validOptions("pin", req.query, false)) {
+    res.setHeader("Content-Type", "image/svg+xml");
+    res.setHeader("Cache-Control", "no-store");
+    return res.send(renderError({ message: "Opciones de tarjeta no válidas" }));
+  }
   const {
     username,
     repo,
@@ -71,7 +78,7 @@ export default async (req, res) => {
   }
 
   try {
-    const repoData = await fetchRepo(username, repo);
+    const repoData = await loadCardData(req, fetchRepo, username, repo);
     const cacheSeconds = resolveCacheSeconds({
       requested: parseInt(cache_seconds, 10),
       def: CACHE_TTL.PIN_CARD.DEFAULT,

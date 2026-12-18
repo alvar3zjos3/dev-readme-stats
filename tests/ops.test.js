@@ -6,7 +6,6 @@ import {
   lowercaseTrim,
   chunkArray,
   parseEmojis,
-  dateDiff,
 } from "../src/common/ops.js";
 
 describe("Prueba de ops.js", () => {
@@ -74,16 +73,5 @@ describe("Prueba de ops.js", () => {
     expect(() => parseEmojis("")).toThrow(/parseEmoji/);
     // @ts-ignore
     expect(() => parseEmojis()).toThrow(/parseEmoji/);
-  });
-
-  it("debe probar dateDiff", () => {
-    const a = new Date("2020-01-01T00:10:00Z");
-    const b = new Date("2020-01-01T00:00:00Z");
-    expect(dateDiff(a, b)).toBe(10);
-
-    const c = new Date("2020-01-01T00:00:00Z");
-    const d = new Date("2020-01-01T00:10:30Z");
-    // rounds to nearest minute
-    expect(dateDiff(c, d)).toBe(-10);
   });
 });

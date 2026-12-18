@@ -21,9 +21,7 @@ const fetcher = (variables, token) => {
         isPrivate
         isArchived
         isTemplate
-        stargazers {
-          totalCount
-        }
+        stargazerCount
         description
         primaryLanguage {
           color
@@ -33,15 +31,8 @@ const fetcher = (variables, token) => {
         forkCount
       }
       query getRepo($login: String!, $repo: String!) {
-        user(login: $login) {
-          repository(name: $repo) {
-            ...RepoInfo
-          }
-        }
-        organization(login: $login) {
-          repository(name: $repo) {
-            ...RepoInfo
-          }
+        repository(owner: $login, name: $repo) {
+          ...RepoInfo
         }
       }
     `,
@@ -56,7 +47,7 @@ const fetcher = (variables, token) => {
 const urlExample = "/api/pin?username=USERNAME&amp;repo=REPO_NAME";
 
 /**
- * @typedef {import("./types").RepositoryData} RepositoryData Repository data.
+ * @typedef {import("./types.js").RepositoryData} RepositoryData Repository data.
  */
 
 /**
@@ -77,41 +68,21 @@ const fetchRepo = async (username, reponame) => {
     throw new MissingParamError(["repo"], urlExample);
   }
 
-  let res = await retryer(fetcher, { login: username, repo: reponame });
-
-  const data = res.data.data;
-
-  if (!data.user && !data.organization) {
-    throw new Error("No encontrado");
+  const res = await retryer(fetcher, { login: username, repo: reponame });
+  const repo = res.data.data?.repository;
+  if (res.data.errors?.length || !repo || repo.isPrivate !== false) {
+    throw new Error("Repositorio no encontrado");
   }
-
-  const isUser = data.organization === null && data.user;
-  const isOrg = data.user === null && data.organization;
-
-  if (isUser) {
-    if (!data.user.repository || data.user.repository.isPrivate) {
-      throw new Error("Repositorio de usuario no encontrado");
-    }
-    return {
-      ...data.user.repository,
-      starCount: data.user.repository.stargazers.totalCount,
-    };
+  if (
+    typeof repo.name !== "string" ||
+    !repo.name ||
+    ![repo.stargazerCount, repo.forkCount].every(
+      (n) => Number.isSafeInteger(n) && n >= 0,
+    )
+  ) {
+    throw new Error("Datos de repositorio no válidos");
   }
-
-  if (isOrg) {
-    if (
-      !data.organization.repository ||
-      data.organization.repository.isPrivate
-    ) {
-      throw new Error("Repositorio de organización no encontrado");
-    }
-    return {
-      ...data.organization.repository,
-      starCount: data.organization.repository.stargazers.totalCount,
-    };
-  }
-
-  throw new Error("Comportamiento inesperado");
+  return { ...repo, starCount: repo.stargazerCount };
 };
 
 export { fetchRepo };

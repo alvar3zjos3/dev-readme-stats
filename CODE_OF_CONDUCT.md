@@ -37,7 +37,7 @@ Este Código de Conducta aplica tanto dentro de los espacios del proyecto como e
 
 ## Aplicación
 
-Instancias de comportamiento abusivo, acosador, o de otra manera inaceptable pueden ser reportadas contactando al equipo del proyecto en ja82783643@gmail.com Todas las quejas serán revisadas e investigadas y resultarán en una respuesta que se considere necesaria y apropiada para las circunstancias. El equipo del proyecto está obligado a mantener confidencialidad con respecto al reporter de un incidente. Detalles adicionales de políticas específicas de aplicación pueden ser publicadas por separado.
+Instancias de comportamiento abusivo, acosador, o de otra manera inaceptable pueden ser reportadas contactando al equipo del proyecto en ja82783643@gmail.com. Todas las quejas serán revisadas e investigadas y resultarán en una respuesta que se considere necesaria y apropiada para las circunstancias. El equipo del proyecto está obligado a mantener confidencialidad con respecto a quien reporte un incidente. Detalles adicionales de políticas específicas de aplicación pueden ser publicadas por separado.
 
 Los mantenedores del proyecto que no sigan o hagan cumplir el Código de Conducta de buena fe pueden enfrentar repercusiones temporales o permanentes como determinado por otros miembros del liderazgo del proyecto.
 

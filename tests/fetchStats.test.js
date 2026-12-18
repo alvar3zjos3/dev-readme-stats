@@ -27,9 +27,9 @@ const data_stats = {
       repositories: {
         totalCount: 5,
         nodes: [
-          { name: "test-repo-1", stargazers: { totalCount: 100 } },
-          { name: "test-repo-2", stargazers: { totalCount: 100 } },
-          { name: "test-repo-3", stargazers: { totalCount: 100 } },
+          { name: "test-repo-1", stargazerCount: 100 },
+          { name: "test-repo-2", stargazerCount: 100 },
+          { name: "test-repo-3", stargazerCount: 100 },
         ],
         pageInfo: {
           hasNextPage: true,
@@ -58,8 +58,8 @@ const data_repo = {
     user: {
       repositories: {
         nodes: [
-          { name: "test-repo-4", stargazers: { totalCount: 50 } },
-          { name: "test-repo-5", stargazers: { totalCount: 50 } },
+          { name: "test-repo-4", stargazerCount: 50 },
+          { name: "test-repo-5", stargazerCount: 50 },
         ],
         pageInfo: {
           hasNextPage: false,
@@ -75,11 +75,11 @@ const data_repo_zero_stars = {
     user: {
       repositories: {
         nodes: [
-          { name: "test-repo-1", stargazers: { totalCount: 100 } },
-          { name: "test-repo-2", stargazers: { totalCount: 100 } },
-          { name: "test-repo-3", stargazers: { totalCount: 100 } },
-          { name: "test-repo-4", stargazers: { totalCount: 0 } },
-          { name: "test-repo-5", stargazers: { totalCount: 0 } },
+          { name: "test-repo-1", stargazerCount: 100 },
+          { name: "test-repo-2", stargazerCount: 100 },
+          { name: "test-repo-3", stargazerCount: 100 },
+          { name: "test-repo-4", stargazerCount: 0 },
+          { name: "test-repo-5", stargazerCount: 0 },
         ],
         pageInfo: {
           hasNextPage: true,
@@ -197,7 +197,7 @@ describe("Prueba de fetchStats", () => {
     mock.onPost("https://api.github.com/graphql").reply(200, error);
 
     await expect(fetchStats("alvar3zjos3")).rejects.toThrow(
-      "No se pudo resolver el usuario con el login de 'noname'.",
+      "Usuario no encontrado",
     );
   });
 
@@ -504,4 +504,70 @@ describe("Prueba de fetchStats", () => {
       rank,
     });
   });
+});
+
+describe("Integridad de las estadísticas", () => {
+  it("acepta cero commits REST y usa login si el nombre es nulo", async () => {
+    const payload = JSON.parse(JSON.stringify(data_stats));
+    Object.assign(payload.data.user, { name: null, login: "dev" });
+    mock.reset();
+    mock.onPost().reply(200, payload);
+    mock.onGet().reply(200, { total_count: 0 });
+    await expect(fetchStats("dev", true)).resolves.toMatchObject({
+      name: "dev",
+      totalCommits: 0,
+    });
+  });
+
+  it.each([null, -1, "10", undefined])(
+    "rechaza un contador no válido (%s)",
+    async (count) => {
+      mock.reset();
+      const user = {
+        ...data_stats.data.user,
+        openIssues: { totalCount: count },
+      };
+      mock.onPost().reply(200, { data: { user } });
+      await expect(fetchStats("dev")).rejects.toThrow("Métricas");
+    },
+  );
+
+  it("detiene una paginación con cursor repetido", async () => {
+    process.env.FETCH_MULTI_PAGE_STARS = "true";
+    mock.reset();
+    mock.onPost().reply(200, data_stats);
+    await expect(fetchStats("dev")).rejects.toThrow("Paginación");
+    expect(mock.history.post).toHaveLength(2);
+    expect(JSON.parse(mock.history.post[1].data).variables.after).toBe(
+      "cursor",
+    );
+  });
+});
+
+it("acota ambos extremos del año UTC, también en años bisiestos", async () => {
+  await fetchStats("dev", false, [], false, false, false, 2024);
+  const { query, variables } = JSON.parse(mock.history.post[0].data);
+  expect(query).toContain("from: $startTime, to: $endTime");
+  expect(variables).toMatchObject({
+    startTime: "2024-01-01T00:00:00Z",
+    endTime: "2024-12-31T23:59:59Z",
+  });
+});
+it.each([
+  [false, 0],
+  [false, 2020.5],
+  [false, 9999],
+  [true, 2020],
+])("rechaza opciones de commits incompatibles %s %s", async (all, year) => {
+  await expect(
+    fetchStats("dev", all, [], false, false, false, year),
+  ).rejects.toThrow("Año");
+  expect(mock.history.post).toHaveLength(0);
+});
+
+it("usa el contador de estrellas sin consultar identidades", async () => {
+  await fetchStats("dev");
+  const { query } = JSON.parse(mock.history.post[0].data);
+  expect(query).toContain("stargazerCount");
+  expect(query).not.toContain("stargazers {");
 });

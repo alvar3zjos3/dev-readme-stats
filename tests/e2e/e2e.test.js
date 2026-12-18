@@ -1,10 +1,8 @@
-/**
- * @file Contains end-to-end tests for the Vercel preview instance.
- */
-import dotenv from "dotenv";
-dotenv.config();
-
-import { beforeAll, describe, expect, test } from "@jest/globals";
+import { afterAll, beforeAll, describe, expect, test } from "@jest/globals";
+import { once } from "node:events";
+import { app } from "../../express.js";
+import MockAdapter from "axios-mock-adapter";
+import { calculateRank } from "../../src/calculateRank.js";
 import axios from "axios";
 import { renderGistCard } from "../../src/cards/gist.js";
 import { renderRepoCard } from "../../src/cards/repo.js";
@@ -25,10 +23,16 @@ const STATS_DATA = {
   totalIssues: 1,
   totalStars: 1,
   contributedTo: 0,
-  rank: {
-    level: "C",
-    percentile: 98.73972605284538,
-  },
+  rank: calculateRank({
+    all_commits: true,
+    commits: 3,
+    prs: 1,
+    issues: 1,
+    reviews: 0,
+    repos: 1,
+    stars: 1,
+    followers: 0,
+  }),
 };
 
 const LANGS_DATA = {
@@ -50,6 +54,7 @@ const LANGS_DATA = {
 };
 
 const WAKATIME_DATA = {
+  languages: [],
   human_readable_range: "last week",
   is_already_updating: false,
   is_coding_activity_visible: true,
@@ -60,7 +65,7 @@ const WAKATIME_DATA = {
   is_up_to_date_pending_future: false,
   percent_calculated: 0,
   range: "all_time",
-  status: "pending_update",
+  status: "ok",
   timeout: 15,
   username: USER,
   writes_only: false,
@@ -68,13 +73,11 @@ const WAKATIME_DATA = {
 
 const REPOSITORY_DATA = {
   name: REPO,
-  nameWithOwner: `${USER}/cra-test`,
+  nameWithOwner: `${USER}/${REPO}`,
   isPrivate: false,
   isArchived: false,
   isTemplate: false,
-  stargazers: {
-    totalCount: 1,
-  },
+  stargazerCount: 1,
   description: "Simple cra test repo.",
   primaryLanguage: {
     color: "#f1e05a",
@@ -102,124 +105,186 @@ const GIST_DATA = {
   forksCount: 0,
 };
 
-const CACHE_BURST_STRING = `v=${new Date().getTime()}`;
+const cases = [
+  [
+    "stats",
+    `/api?username=${STATS_CARD_USER}&include_all_commits=true`,
+    () => renderStatsCard(STATS_DATA, { include_all_commits: true }),
+  ],
+  [
+    "top-langs",
+    `/api/top-langs/?username=${USER}`,
+    () => renderTopLanguages(LANGS_DATA),
+  ],
+  [
+    "wakatime",
+    `/api/wakatime?username=${USER}`,
+    () => renderWakatimeCard(WAKATIME_DATA, { theme: "dark" }),
+  ],
+  [
+    "pin",
+    `/api/pin/?username=${USER}&repo=${REPO}`,
+    () => renderRepoCard(REPOSITORY_DATA),
+  ],
+  ["gist", `/api/gist?id=${GIST_ID}`, () => renderGistCard(GIST_DATA)],
+];
 
-describe("Obtener tarjetas", () => {
-  let VERCEL_PREVIEW_URL;
-
-  beforeAll(() => {
-    process.env.NODE_ENV = "development";
-    VERCEL_PREVIEW_URL = process.env.VERCEL_PREVIEW_URL;
+const requestCard = async (base, route) => {
+  const response = await fetch(new URL(route, base), {
+    redirect: "error",
+    signal: AbortSignal.timeout(10000),
   });
+  expect(response.status).toBe(200);
+  expect(response.headers.get("content-type")).toMatch(/^image\/svg\+xml/);
+  const svg = await response.text();
+  expect(svg).toContain('data-testid="main-card-body"');
+  expect(svg).not.toContain("data-card-error");
+  expect(svg).toContain('aria-labelledby="titleId"');
+  expect(svg).toMatch(/<title id="titleId">[^<]+<\/title>/);
+  if (svg.includes('aria-describedby="descId"')) {
+    expect(svg).toMatch(/<desc id="descId">[^<]+<\/desc>/);
+  }
+  return svg;
+};
 
-  test("obtiene la tarjeta de estadísticas", async () => {
-    expect(VERCEL_PREVIEW_URL).toBeDefined();
-
-    // Check if the Vercel preview instance stats card function is up and running.
-    await expect(
-      axios.get(`${VERCEL_PREVIEW_URL}/api?username=${STATS_CARD_USER}`),
-    ).resolves.not.toThrow();
-
-    // Get local stats card.
-    const localStatsCardSVG = renderStatsCard(STATS_DATA, {
-      include_all_commits: true,
+describe("Express y motor SVG por HTTP", () => {
+  let server;
+  let base;
+  let mock;
+  beforeAll(async () => {
+    mock = new MockAdapter(axios, { onNoMatch: "throwException" });
+    const count = (totalCount) => ({ totalCount });
+    mock.onPost("https://api.github.com/graphql").reply((config) => {
+      const { query } = JSON.parse(config.data);
+      let data;
+      if (query.includes("query gistInfo")) {
+        data = {
+          viewer: {
+            gist: {
+              isPublic: true,
+              owner: { login: GIST_DATA.nameWithOwner.split("/")[0] },
+              description: GIST_DATA.description,
+              stargazerCount: GIST_DATA.starsCount,
+              forks: count(GIST_DATA.forksCount),
+              files: [
+                {
+                  name: GIST_DATA.name,
+                  language: { name: GIST_DATA.language },
+                  size: 10,
+                },
+              ],
+            },
+          },
+        };
+      } else if (query.includes("query getRepo")) {
+        data = { repository: REPOSITORY_DATA };
+      } else if (query.includes("totalCommitContributions")) {
+        data = {
+          user: {
+            name: STATS_DATA.name,
+            commits: { totalCommitContributions: 3 },
+            reviews: { totalPullRequestReviewContributions: 0 },
+            repositoriesContributedTo: count(0),
+            followers: count(0),
+            openIssues: count(1),
+            closedIssues: count(0),
+            pullRequests: count(1),
+            repositories: {
+              totalCount: 1,
+              nodes: [{ name: REPO, stargazerCount: 1 }],
+              pageInfo: { hasNextPage: false },
+            },
+          },
+        };
+      } else {
+        const edges = Object.values(LANGS_DATA).map(({ size, ...node }) => ({
+          size,
+          node,
+        }));
+        data = {
+          user: {
+            repositories: { nodes: [{ name: REPO, languages: { edges } }] },
+          },
+        };
+      }
+      return [200, { data }];
     });
-
-    // Get the Vercel preview stats card response.
-    const serverStatsSvg = await axios.get(
-      `${VERCEL_PREVIEW_URL}/api?username=${STATS_CARD_USER}&include_all_commits=true&${CACHE_BURST_STRING}`,
+    mock
+      .onGet(
+        `https://api.github.com/search/commits?q=author:${STATS_CARD_USER}`,
+      )
+      .reply(200, { total_count: 3 });
+    mock
+      .onGet(
+        `https://wakatime.com/api/v1/users/${USER}/stats?is_including_today=true`,
+      )
+      .reply(200, { data: WAKATIME_DATA });
+    server = app.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    base = `http://127.0.0.1:${server.address().port}`;
+  });
+  afterAll(async () => {
+    mock.restore();
+    await new Promise((resolve) => server.close(resolve));
+  });
+  test("rechaza entradas duplicadas o incompatibles antes de enviar peticiones externas", async () => {
+    const before = mock.history.post.length;
+    for (const params of [
+      "username=x&username=y",
+      "username=x&commits_year=2020&include_all_commits=true",
+      "username=x&card_width=NaN",
+    ]) {
+      const res = await fetch(`${base}/api?${params}`);
+      expect(res.headers.get("cache-control")).toBe("no-store");
+      expect(await res.text()).toContain("data-card-error");
+    }
+    expect(mock.history.post).toHaveLength(before);
+  });
+  test("atiende 50 consultas simultáneas sin cruzar datos", async () => {
+    await Promise.all(
+      Array.from({ length: 50 }, async (_, i) => {
+        const [, route, expected] = cases[i % cases.length];
+        expect(await requestCard(base, route)).toEqual(expected());
+      }),
     );
-
-    // Check if stats card from deployment matches the stats card from local.
-    expect(serverStatsSvg.data).toEqual(localStatsCardSVG);
-  }, 15000);
-
-  test("obtiene la tarjeta de lenguajes", async () => {
-    expect(VERCEL_PREVIEW_URL).toBeDefined();
-
-    // Check if the Vercel preview instance language card function is up and running.
-    console.log(
-      `${VERCEL_PREVIEW_URL}/api/top-langs/?username=${USER}&${CACHE_BURST_STRING}`,
-    );
-    await expect(
-      axios.get(
-        `${VERCEL_PREVIEW_URL}/api/top-langs/?username=${USER}&${CACHE_BURST_STRING}`,
-      ),
-    ).resolves.not.toThrow();
-
-    // Get local language card.
-    const localLanguageCardSVG = renderTopLanguages(LANGS_DATA);
-
-    // Get the Vercel preview language card response.
-    const severLanguageSVG = await axios.get(
-      `${VERCEL_PREVIEW_URL}/api/top-langs/?username=${USER}&${CACHE_BURST_STRING}`,
-    );
-
-    // Check if language card from deployment matches the local language card.
-    expect(severLanguageSVG.data).toEqual(localLanguageCardSVG);
-  }, 15000);
-
-  test("obtiene la tarjeta de WakaTime", async () => {
-    expect(VERCEL_PREVIEW_URL).toBeDefined();
-
-    // Check if the Vercel preview instance WakaTime function is up and running.
-    await expect(
-      axios.get(`${VERCEL_PREVIEW_URL}/api/wakatime?username=${USER}`),
-    ).resolves.not.toThrow();
-
-    // Get local WakaTime card.
-    const localWakaCardSVG = renderWakatimeCard(WAKATIME_DATA);
-
-    // Get the Vercel preview WakaTime card response.
-    const serverWakaTimeSvg = await axios.get(
-      `${VERCEL_PREVIEW_URL}/api/wakatime?username=${USER}&${CACHE_BURST_STRING}`,
-    );
-
-    // Check if WakaTime card from deployment matches the local WakaTime card.
-    expect(serverWakaTimeSvg.data).toEqual(localWakaCardSVG);
-  }, 15000);
-
-  test("obtiene la tarjeta de repositorio", async () => {
-    expect(VERCEL_PREVIEW_URL).toBeDefined();
-
-    // Check if the Vercel preview instance Repo function is up and running.
-    await expect(
-      axios.get(
-        `${VERCEL_PREVIEW_URL}/api/pin/?username=${USER}&repo=${REPO}&${CACHE_BURST_STRING}`,
-      ),
-    ).resolves.not.toThrow();
-
-    // Get local repo card.
-    const localRepoCardSVG = renderRepoCard(REPOSITORY_DATA);
-
-    // Get the Vercel preview repo card response.
-    const serverRepoSvg = await axios.get(
-      `${VERCEL_PREVIEW_URL}/api/pin/?username=${USER}&repo=${REPO}&${CACHE_BURST_STRING}`,
-    );
-
-    // Check if Repo card from deployment matches the local Repo card.
-    expect(serverRepoSvg.data).toEqual(localRepoCardSVG);
-  }, 15000);
-
-  test("obtiene la tarjeta de gist", async () => {
-    expect(VERCEL_PREVIEW_URL).toBeDefined();
-
-    // Check if the Vercel preview instance Gist function is up and running.
-    await expect(
-      axios.get(
-        `${VERCEL_PREVIEW_URL}/api/gist?id=${GIST_ID}&${CACHE_BURST_STRING}`,
-      ),
-    ).resolves.not.toThrow();
-
-    // Get local gist card.
-    const localGistCardSVG = renderGistCard(GIST_DATA);
-
-    // Get the Vercel preview gist card response.
-    const serverGistSvg = await axios.get(
-      `${VERCEL_PREVIEW_URL}/api/gist?id=${GIST_ID}&${CACHE_BURST_STRING}`,
-    );
-
-    // Check if Gist card from deployment matches the local Gist card.
-    expect(serverGistSvg.data).toEqual(localGistCardSVG);
-  }, 15000);
+  }, 20000);
+  test.each(cases)(
+    "%s mantiene el mismo SVG con español implícito y explícito",
+    async (_, route) => {
+      const implicit = await requestCard(base, route);
+      expect(await requestCard(base, route + "&locale=es")).toBe(implicit);
+    },
+  );
+  test("permite cambiar a inglés sin modificar el idioma por defecto", async () => {
+    const route = `/api?username=${STATS_CARD_USER}&theme=radical`;
+    const english = await requestCard(base, route + "&locale=en");
+    expect(english).toContain("GitHub Stats");
+    const spanish = await requestCard(base, route);
+    expect(spanish).toContain("de GitHub de CodeNinja");
+  });
+  test.each(cases)(
+    "%s devuelve el SVG esperado",
+    async (_, route, expected) => {
+      expect(await requestCard(base, route)).toEqual(expected());
+    },
+  );
 });
+
+if (process.env.VERCEL_PREVIEW_URL) {
+  const preview = new URL(process.env.VERCEL_PREVIEW_URL);
+  if (preview.protocol !== "https:" || preview.username || preview.password) {
+    throw new Error("Se requiere una URL HTTPS sin credenciales.");
+  }
+  // Las métricas en vivo varían. Validar formato, tipo y ausencia de errores.
+  test.each(cases)(
+    "despliegue de %s",
+    async (name, route) => {
+      const publicRoute = route
+        .replace(USER, "alvar3zjos3")
+        .replace(REPO, "dev-readme-stats")
+        .replace(STATS_CARD_USER, "alvar3zjos3");
+      await requestCard(preview, publicRoute);
+    },
+    15000,
+  );
+}

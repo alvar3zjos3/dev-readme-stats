@@ -3,10 +3,8 @@
 import { describe, expect, it, jest } from "@jest/globals";
 import "@testing-library/jest-dom";
 import { RETRIES, retryer } from "../src/common/retryer.js";
-import { logger } from "../src/common/log.js";
 
-const fetcher = jest.fn((variables, token) => {
-  logger.log(variables, token);
+const fetcher = jest.fn(() => {
   return new Promise((res) => res({ data: "ok" }));
 });
 
@@ -75,7 +73,7 @@ describe("Prueba de Retryer", () => {
     try {
       await retryer(fetcherFail, {});
     } catch (err) {
-      expect(fetcherFail).toHaveBeenCalledTimes(RETRIES + 1);
+      expect(fetcherFail).toHaveBeenCalledTimes(RETRIES);
       // @ts-ignore
       expect(err.message).toBe(
         "Tiempo de inactividad por límite de tasa de la API de GitHub",
@@ -83,3 +81,28 @@ describe("Prueba de Retryer", () => {
     }
   });
 });
+
+it("rota solo al agotarse la cuota primaria y deduplica las credenciales", async () => {
+  const read = jest
+    .fn()
+    .mockRejectedValueOnce({
+      response: { status: 403, headers: { "x-ratelimit-remaining": "0" } },
+    })
+    .mockResolvedValueOnce({ data: "ok" });
+  expect(RETRIES).toBe(2);
+  await expect(retryer(read, {})).resolves.toEqual({ data: "ok" });
+  expect(read.mock.calls.map((call) => call[1])).toEqual([
+    "fixture-a",
+    "fixture-b",
+  ]);
+});
+it.each([{}, { "x-ratelimit-remaining": "0", "retry-after": "60" }])(
+  "no cambia de identidad ante restricciones de acceso %j",
+  async (headers) => {
+    const read = jest
+      .fn()
+      .mockRejectedValue({ response: { status: 403, headers } });
+    await expect(retryer(read, {})).rejects.toThrow("403");
+    expect(read).toHaveBeenCalledTimes(1);
+  },
+);

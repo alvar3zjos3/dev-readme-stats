@@ -1,7 +1,8 @@
 // @ts-check
 
 import { Card } from "../common/Card.js";
-import { getCardColors } from "../common/color.js";
+import { encodeHTML } from "../common/html.js";
+import { getCardColors, languageColor as safeColor } from "../common/color.js";
 import { I18n } from "../common/I18n.js";
 import { clampValue, lowercaseTrim } from "../common/ops.js";
 import { createProgressNode, flexLayout } from "../common/render.js";
@@ -42,7 +43,7 @@ const noCodingActivityNode = ({ color, text }) => {
 };
 
 /**
- * @typedef {import('../fetchers/types').WakaTimeLang} WakaTimeLang
+ * @typedef {import('../fetchers/types.js').WakaTimeLang} WakaTimeLang
  */
 
 /**
@@ -71,14 +72,14 @@ const formatLanguageValue = ({ display_format, lang }) => {
  */
 const createCompactLangNode = ({ lang, x, y, display_format }) => {
   // @ts-ignore
-  const color = languageColors[lang.name] || "#858585";
+  const color = safeColor(languageColors[lang.name]);
   const value = formatLanguageValue({ display_format, lang });
 
   return `
     <g transform="translate(${x}, ${y})">
       <circle cx="5" cy="6" r="5" fill="${color}" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        ${lang.name} - ${value}
+        ${encodeHTML(lang.name)} - ${encodeHTML(value)}
       </text>
     </g>
   `;
@@ -154,12 +155,12 @@ const createTextNode = ({
 
   return `
     <g class="stagger" style="animation-delay: ${staggerDelay}ms" transform="translate(25, 0)">
-      <text class="stat bold" y="12.5" data-testid="${id}">${label}:</text>
+      <text class="stat bold" y="12.5" data-testid="${encodeHTML(id)}">${encodeHTML(label)}:</text>
       <text
         class="stat"
         x="${hideProgress ? HIDDEN_PROGRESSBAR_PADDING : PROGRESSBAR_PADDING + progressBarWidth}"
         y="12.5"
-      >${value}</text>
+      >${encodeHTML(value)}</text>
       ${cardProgress}
     </g>
   `;
@@ -177,6 +178,9 @@ const recalculatePercentages = (languages) => {
     (totalSum, language) => totalSum + language.percent,
     0,
   );
+  if (totalSum === 0) {
+    return;
+  }
   const weight = +(100 / totalSum).toFixed(2);
   languages.forEach((language) => {
     language.percent = +(language.percent * weight).toFixed(2);
@@ -232,8 +236,8 @@ const normalizeCardWidth = ({ value, layout }) => {
 };
 
 /**
- * @typedef {import('../fetchers/types').WakaTimeData} WakaTimeData
- * @typedef {import('./types').WakaTimeOptions} WakaTimeOptions
+ * @typedef {import('../fetchers/types.js').WakaTimeData} WakaTimeData
+ * @typedef {import('./types.js').WakaTimeOptions} WakaTimeOptions
  */
 
 /**
@@ -333,7 +337,7 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
           100;
 
         // @ts-ignore
-        const languageColor = languageColors[language.name] || "#858585";
+        const languageColor = safeColor(languageColors[language.name]);
 
         const output = `
           <rect
@@ -435,6 +439,14 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
     },
   });
 
+  card.setAccessibilityDescription(
+    filteredLanguages
+      .map(
+        (lang) =>
+          `${lang.name} ${formatLanguageValue({ lang, display_format })}`,
+      )
+      .join(", "),
+  );
   if (disable_animations) {
     card.disableAnimations();
   }

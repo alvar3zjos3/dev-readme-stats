@@ -84,3 +84,19 @@ export {
   TRY_AGAIN_LATER,
   retrieveSecondaryMessage,
 };
+
+/** Evita devolver mensajes internos de GitHub en una tarjeta pública.
+ * @param {unknown} errors Errores devueltos por GraphQL.
+ */
+export function checkUserErrors(errors) {
+  if (errors == null) {
+    return;
+  }
+  if (Array.isArray(errors) && errors[0]?.type === "NOT_FOUND") {
+    throw new CustomError("Usuario no encontrado", CustomError.USER_NOT_FOUND);
+  }
+  throw new CustomError(
+    "No se pudo consultar GitHub",
+    CustomError.GRAPHQL_ERROR,
+  );
+}

@@ -1,4 +1,4 @@
-type ThemeNames = keyof typeof import("../../themes/index.js");
+type ThemeNames = keyof typeof import("../../themes/index.js").themes;
 type RankIcon = "default" | "github" | "percentile";
 
 export type CommonOptions = {

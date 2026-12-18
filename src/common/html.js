@@ -10,10 +10,10 @@
  */
 const encodeHTML = (str) => {
   return str
-    .replace(/[\u00A0-\u9999<>&](?!#)/gim, (i) => {
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/gu, "")
+    .replace(/[\u00A0-\u9999<>&"']/gu, (i) => {
       return "&#" + i.charCodeAt(0) + ";";
-    })
-    .replace(/\u0008/gim, "");
+    });
 };
 
 export { encodeHTML };

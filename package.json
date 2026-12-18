@@ -24,56 +24,58 @@
     "test:update:snapshot": "node --experimental-vm-modules node_modules/jest/bin/jest.js -u",
     "test:e2e": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.e2e.config.js",
     "theme-readme-gen": "node scripts/generate-theme-doc",
-    "preview-theme": "node scripts/preview-theme",
-    "close-stale-theme-prs": "node scripts/close-stale-theme-prs",
     "generate-langs-json": "node scripts/generate-langs-json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "lint": "npx eslint --max-warnings 0 \"./src/**/*.js\" \"./scripts/**/*.js\" \"./tests/**/*.js\" \"./api/**/*.js\" \"./themes/**/*.js\"",
-    "bench": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.bench.config.js"
+    "lint": "eslint --max-warnings 0 express.js \"./src/**/*.js\" \"./scripts/**/*.js\" \"./tests/**/*.js\" \"./api/**/*.js\" \"./themes/**/*.js\"",
+    "bench": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.bench.config.js",
+    "typecheck": "tsc --noEmit",
+    "check:docs": "node scripts/check-docs.js"
   },
   "author": "Jose Alvarez",
   "license": "MIT",
   "devDependencies": {
-    "@actions/core": "^3.0.1",
-    "@actions/github": "^9.1.1",
-    "@eslint/eslintrc": "^3.3.7",
-    "@eslint/js": "^10.0.1",
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@types/node": "26.6.12",
     "@uppercod/css-to-object": "^1.1.1",
     "axios-mock-adapter": "^2.1.0",
-    "color-contrast-checker": "^2.1.0",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-jsdoc": "^65.4.3",
-    "globals": "^17.14.0",
-    "hjson": "^3.2.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jsdoc": "^65.8.6",
+    "github-slugger": "2.0.0",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
-    "js-yaml": "^5.5.0",
-    "lint-staged": "^17.6.0",
-    "lodash.snakecase": "^4.1.1",
-    "parse-diff": "^0.11.1",
-    "prettier": "^3.9.10"
+    "js-yaml": "^5.6.0",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "typescript": "6.0.3"
   },
   "dependencies": {
-    "axios": "^1.20.0",
-    "dotenv": "^17.4.2",
-    "emoji-name-map": "^2.0.3",
+    "axios": "^1.22.0",
+    "dotenv": "^18.0.10",
+    "emoji-name-map": "^2.0.5",
     "express": "^5.3.0",
     "github-username-regex": "^1.0.0",
+    "saxes": "6.0.0",
     "word-wrap": "^1.2.5"
   },
   "lint-staged": {
     "*.{js,css,md}": "prettier --write"
   },
   "engines": {
-    "node": ">=22"
+    "node": "^22.22.2 || ^24.15.0 || ^26.0.0"
   },
-  "allowScripts": {
-    "unrs-resolver@1.12.2": true
+  "overrides": {
+    "glob": "15.0.7",
+    "test-exclude": {
+      "minimatch": "11.0.15"
+    },
+    "jest-environment-jsdom": {
+      "jsdom": "31.3.0"
+    }
   }
 }

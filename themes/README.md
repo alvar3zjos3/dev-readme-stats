@@ -1,1519 +1,409 @@
-## Temas Disponibles
+<!-- THEMES:START -->
+## Temas disponibles
 
-<!-- NO EDITE ESTE ARCHIVO DIRECTAMENTE -->
+Elige entre 276 temas. Copia el nombre que aparece sobre cada tarjeta y añádelo a tu URL, por ejemplo `&theme=shadow_red`.
 
-Con los temas incorporados, puedes personalizar el aspecto de la tarjeta sin hacer ninguna personalización manual.
-
-Usa los parámetros `?theme=NOMBRE_DEL_TEMA` de esta forma:
+[Estadísticas](#estadísticas) · [Repositorios](#tarjeta-de-repositorio) · [Lenguajes](#lenguajes-principales) · [WakaTime](#wakatime) · [Personalización](../readme.md#temas)
 
 ```md
-[Estadísticas de GitHub de Alvarez](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=shadow_red)
+![Mis estadísticas](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=shadow_red)
 ```
+
+Las vistas previas son SVG guardados en el repositorio. Los mismos temas funcionan con [gists públicos](../readme.md#pin-de-gist).
 
 ## Estadísticas
 
-> Estos temas funcionan con nuestras cinco tarjetas: Tarjeta de Estadísticas, Tarjeta de Repositorio, Tarjeta de Gist, Tarjeta de Lenguajes Principales y Tarjeta de WakaTime.
-
 | | | |
-| :--: | :--: | :--: |
-| `default` ![default][default] | `white` ![white][white] | `transparent` ![transparent][transparent] |
-| `shadow_red` ![shadow_red][shadow_red] | `shadow_green` ![shadow_green][shadow_green] | `shadow_blue` ![shadow_blue][shadow_blue] |
-| `dark` ![dark][dark] | `radical` ![radical][radical] | `merko` ![merko][merko] |
-| `gruvbox` ![gruvbox][gruvbox] | `gruvbox_light` ![gruvbox_light][gruvbox_light] | `tokyonight` ![tokyonight][tokyonight] |
-| `onedark` ![onedark][onedark] | `cobalt` ![cobalt][cobalt] | `synthwave` ![synthwave][synthwave] |
-| `highcontrast` ![highcontrast][highcontrast] | `dracula` ![dracula][dracula] | `prussian` ![prussian][prussian] |
-| `monokai` ![monokai][monokai] | `vue` ![vue][vue] | `vue-dark` ![vue-dark][vue-dark] |
-| `shades-of-purple` ![shades-of-purple][shades-of-purple] | `nightowl` ![nightowl][nightowl] | `buefy` ![buefy][buefy] |
-| `blue-green` ![blue-green][blue-green] | `algolia` ![algolia][algolia] | `great-gatsby` ![great-gatsby][great-gatsby] |
-| `darcula` ![darcula][darcula] | `bear` ![bear][bear] | `solarized-dark` ![solarized-dark][solarized-dark] |
-| `solarized-light` ![solarized-light][solarized-light] | `chartreuse-dark` ![chartreuse-dark][chartreuse-dark] | `nord` ![nord][nord] |
-| `gotham` ![gotham][gotham] | `material-palenight` ![material-palenight][material-palenight] | `graywhite` ![graywhite][graywhite] |
-| `vision-friendly-dark` ![vision-friendly-dark][vision-friendly-dark] | `ayu-mirage` ![ayu-mirage][ayu-mirage] | `midnight-purple` ![midnight-purple][midnight-purple] |
-| `calm` ![calm][calm] | `flag-india` ![flag-india][flag-india] | `omni` ![omni][omni] |
-| `react` ![react][react] | `jolly` ![jolly][jolly] | `maroongold` ![maroongold][maroongold] |
-| `yeblu` ![yeblu][yeblu] | `blueberry` ![blueberry][blueberry] | `slateorange` ![slateorange][slateorange] |
-| `kacho_ga` ![kacho_ga][kacho_ga] | `outrun` ![outrun][outrun] | `ocean_dark` ![ocean_dark][ocean_dark] |
-| `city_lights` ![city_lights][city_lights] | `github_dark` ![github_dark][github_dark] | `github_dark_dimmed` ![github_dark_dimmed][github_dark_dimmed] |
-| `discord_old_blurple` ![discord_old_blurple][discord_old_blurple] | `aura_dark` ![aura_dark][aura_dark] | `panda` ![panda][panda] |
-| `noctis_minimus` ![noctis_minimus][noctis_minimus] | `cobalt2` ![cobalt2][cobalt2] | `swift` ![swift][swift] |
-| `aura` ![aura][aura] | `apprentice` ![apprentice][apprentice] | `moltack` ![moltack][moltack] |
-| `codeSTACKr` ![codeSTACKr][codeSTACKr] | `rose_pine` ![rose_pine][rose_pine] | `catppuccin_latte` ![catppuccin_latte][catppuccin_latte] |
-| `catppuccin_mocha` ![catppuccin_mocha][catppuccin_mocha] | `date_night` ![date_night][date_night] | `one_dark_pro` ![one_dark_pro][one_dark_pro] |
-| `rose` ![rose][rose] | `holi` ![holi][holi] | `neon` ![neon][neon] |
-| `blue_navy` ![blue_navy][blue_navy] | `calm_pink` ![calm_pink][calm_pink] | `ambient_gradient` ![ambient_gradient][ambient_gradient] |
-| `neon_emerald` ![neon_emerald][neon_emerald] | `sonic_platinum` ![sonic_platinum][sonic_platinum] | `stellar_titanium` ![stellar_titanium][stellar_titanium] |
-| `solar_coral` ![solar_coral][solar_coral] | `twilight_silver` ![twilight_silver][twilight_silver] | `stellar_crimson` ![stellar_crimson][stellar_crimson] |
-| `pastel_bronze` ![pastel_bronze][pastel_bronze] | `quantum_copper` ![quantum_copper][quantum_copper] | `stellar_amber` ![stellar_amber][stellar_amber] |
-| `cosmic_titanium` ![cosmic_titanium][cosmic_titanium] | `stellar_platinum` ![stellar_platinum][stellar_platinum] | `retro_coral` ![retro_coral][retro_coral] |
-| `retro_platinum` ![retro_platinum][retro_platinum] | `sonic_topaz` ![sonic_topaz][sonic_topaz] | `velvet_amethyst` ![velvet_amethyst][velvet_amethyst] |
-| `velvet_silver` ![velvet_silver][velvet_silver] | `cosmic_onyx` ![cosmic_onyx][cosmic_onyx] | `retro_amethyst` ![retro_amethyst][retro_amethyst] |
-| `forest_topaz` ![forest_topaz][forest_topaz] | `stellar_pearl` ![stellar_pearl][stellar_pearl] | `solar_quartz` ![solar_quartz][solar_quartz] |
-| `pastel_topaz` ![pastel_topaz][pastel_topaz] | `twilight_pearl` ![twilight_pearl][twilight_pearl] | `cyber_platinum` ![cyber_platinum][cyber_platinum] |
-| `retro_amber` ![retro_amber][retro_amber] | `solar_onyx` ![solar_onyx][solar_onyx] | `retro_topaz` ![retro_topaz][retro_topaz] |
-| `velvet_bronze` ![velvet_bronze][velvet_bronze] | `electric_titanium` ![electric_titanium][electric_titanium] | `stellar_quartz` ![stellar_quartz][stellar_quartz] |
-| `midnight_bronze` ![midnight_bronze][midnight_bronze] | `pastel_onyx` ![pastel_onyx][pastel_onyx] | `dawn_emerald` ![dawn_emerald][dawn_emerald] |
-| `dusk_sapphire` ![dusk_sapphire][dusk_sapphire] | `dawn_jade` ![dawn_jade][dawn_jade] | `stellar_bronze` ![stellar_bronze][stellar_bronze] |
-| `forest_copper` ![forest_copper][forest_copper] | `solar_bronze` ![solar_bronze][solar_bronze] | `lunar_onyx` ![lunar_onyx][lunar_onyx] |
-| `electric_amber` ![electric_amber][electric_amber] | `retro_copper` ![retro_copper][retro_copper] | `crystal_jade` ![crystal_jade][crystal_jade] |
-| `dusk_onyx` ![dusk_onyx][dusk_onyx] | `lunar_coral` ![lunar_coral][lunar_coral] | `dusk_platinum` ![dusk_platinum][dusk_platinum] |
-| `pastel_coral` ![pastel_coral][pastel_coral] | `solar_indigo` ![solar_indigo][solar_indigo] | `dawn_crimson` ![dawn_crimson][dawn_crimson] |
-| `quantum_bronze` ![quantum_bronze][quantum_bronze] | `cosmic_coral` ![cosmic_coral][cosmic_coral] | `twilight_bronze` ![twilight_bronze][twilight_bronze] |
-| `stellar_indigo` ![stellar_indigo][stellar_indigo] | `ocean_onyx` ![ocean_onyx][ocean_onyx] | `lunar_pearl` ![lunar_pearl][lunar_pearl] |
-| `electric_jade` ![electric_jade][electric_jade] | `dawn_platinum` ![dawn_platinum][dawn_platinum] | `sonic_violet` ![sonic_violet][sonic_violet] |
-| `cosmic_jade` ![cosmic_jade][cosmic_jade] | `neon_platinum` ![neon_platinum][neon_platinum] | `solar_platinum` ![solar_platinum][solar_platinum] |
-| `electric_crimson` ![electric_crimson][electric_crimson] | `midnight_jade` ![midnight_jade][midnight_jade] | `pastel_jade` ![pastel_jade][pastel_jade] |
-| `electric_quartz` ![electric_quartz][electric_quartz] | `crystal_bronze` ![crystal_bronze][crystal_bronze] | `ocean_violet` ![ocean_violet][ocean_violet] |
-| `stellar_onyx` ![stellar_onyx][stellar_onyx] | `forest_violet` ![forest_violet][forest_violet] | `twilight_violet` ![twilight_violet][twilight_violet] |
-| `cosmic_bronze` ![cosmic_bronze][cosmic_bronze] | `dusk_pearl` ![dusk_pearl][dusk_pearl] | `desert_jade` ![desert_jade][desert_jade] |
-| `stellar_jade` ![stellar_jade][stellar_jade] | `dawn_indigo` ![dawn_indigo][dawn_indigo] | `twilight_coral` ![twilight_coral][twilight_coral] |
-| `dawn_gold` ![dawn_gold][dawn_gold] | `quantum_gold` ![quantum_gold][quantum_gold] | `cyber_sapphire` ![cyber_sapphire][cyber_sapphire] |
-| `retro_violet` ![retro_violet][retro_violet] | `pastel_emerald` ![pastel_emerald][pastel_emerald] | `cosmic_crimson` ![cosmic_crimson][cosmic_crimson] |
-| `crystal_emerald` ![crystal_emerald][crystal_emerald] | `cyber_silver` ![cyber_silver][cyber_silver] | `crystal_titanium` ![crystal_titanium][crystal_titanium] |
-| `midnight_ruby` ![midnight_ruby][midnight_ruby] | `cyber_jade` ![cyber_jade][cyber_jade] | `twilight_copper` ![twilight_copper][twilight_copper] |
-| `cosmic_pearl` ![cosmic_pearl][cosmic_pearl] | `lunar_sapphire` ![lunar_sapphire][lunar_sapphire] | `retro_sapphire` ![retro_sapphire][retro_sapphire] |
-| `velvet_topaz` ![velvet_topaz][velvet_topaz] | `velvet_pearl` ![velvet_pearl][velvet_pearl] | `electric_indigo` ![electric_indigo][electric_indigo] |
-| `electric_gold` ![electric_gold][electric_gold] | `forest_ruby` ![forest_ruby][forest_ruby] | `cosmic_platinum` ![cosmic_platinum][cosmic_platinum] |
-| `dawn_coral` ![dawn_coral][dawn_coral] | `neon_jade` ![neon_jade][neon_jade] | `lunar_crimson` ![lunar_crimson][lunar_crimson] |
-| `forest_indigo` ![forest_indigo][forest_indigo] | `twilight_topaz` ![twilight_topaz][twilight_topaz] | `ocean_gold` ![ocean_gold][ocean_gold] |
-| `ocean_quartz` ![ocean_quartz][ocean_quartz] | `crystal_platinum` ![crystal_platinum][crystal_platinum] | `lunar_bronze` ![lunar_bronze][lunar_bronze] |
-| `retro_ruby` ![retro_ruby][retro_ruby] | `retro_indigo` ![retro_indigo][retro_indigo] | `crystal_sapphire` ![crystal_sapphire][crystal_sapphire] |
-| `sonic_sapphire` ![sonic_sapphire][sonic_sapphire] | `sonic_jade` ![sonic_jade][sonic_jade] | `twilight_sapphire` ![twilight_sapphire][twilight_sapphire] |
-| `cosmic_amber` ![cosmic_amber][cosmic_amber] | `lunar_copper` ![lunar_copper][lunar_copper] | `cosmic_violet` ![cosmic_violet][cosmic_violet] |
-| `cyber_emerald` ![cyber_emerald][cyber_emerald] | `velvet_ruby` ![velvet_ruby][velvet_ruby] | `stellar_silver` ![stellar_silver][stellar_silver] |
-| `forest_jade` ![forest_jade][forest_jade] | `cosmic_emerald` ![cosmic_emerald][cosmic_emerald] | `dusk_silver` ![dusk_silver][dusk_silver] |
-| `forest_sapphire` ![forest_sapphire][forest_sapphire] | `midnight_indigo` ![midnight_indigo][midnight_indigo] | `desert_onyx` ![desert_onyx][desert_onyx] |
-| `desert_amethyst` ![desert_amethyst][desert_amethyst] | `dawn_onyx` ![dawn_onyx][dawn_onyx] | `ocean_bronze` ![ocean_bronze][ocean_bronze] |
-| `quantum_silver` ![quantum_silver][quantum_silver] | `midnight_titanium` ![midnight_titanium][midnight_titanium] | `ocean_indigo` ![ocean_indigo][ocean_indigo] |
-| `electric_platinum` ![electric_platinum][electric_platinum] | `velvet_copper` ![velvet_copper][velvet_copper] | `neon_indigo` ![neon_indigo][neon_indigo] |
-| `sonic_quartz` ![sonic_quartz][sonic_quartz] | `velvet_jade` ![velvet_jade][velvet_jade] | `dusk_crimson` ![dusk_crimson][dusk_crimson] |
-| `dusk_violet` ![dusk_violet][dusk_violet] | `velvet_indigo` ![velvet_indigo][velvet_indigo] | `twilight_platinum` ![twilight_platinum][twilight_platinum] |
-| `pastel_platinum` ![pastel_platinum][pastel_platinum] | `twilight_onyx` ![twilight_onyx][twilight_onyx] | `neon_violet` ![neon_violet][neon_violet] |
-| `dawn_sapphire` ![dawn_sapphire][dawn_sapphire] | `forest_emerald` ![forest_emerald][forest_emerald] | `forest_crimson` ![forest_crimson][forest_crimson] |
-| `crystal_pearl` ![crystal_pearl][crystal_pearl] | `ocean_crimson` ![ocean_crimson][ocean_crimson] | `sonic_onyx` ![sonic_onyx][sonic_onyx] |
-| `sonic_copper` ![sonic_copper][sonic_copper] | `electric_emerald` ![electric_emerald][electric_emerald] | `ocean_amethyst` ![ocean_amethyst][ocean_amethyst] |
-| `forest_coral` ![forest_coral][forest_coral] | `quantum_platinum` ![quantum_platinum][quantum_platinum] | `velvet_sapphire` ![velvet_sapphire][velvet_sapphire] |
-| `twilight_quartz` ![twilight_quartz][twilight_quartz] | `retro_onyx` ![retro_onyx][retro_onyx] | `dusk_gold` ![dusk_gold][dusk_gold] |
-| `neon_bronze` ![neon_bronze][neon_bronze] | `cyber_amethyst` ![cyber_amethyst][cyber_amethyst] | `stellar_ruby` ![stellar_ruby][stellar_ruby] |
-| `cyber_ruby` ![cyber_ruby][cyber_ruby] | `stellar_gold` ![stellar_gold][stellar_gold] | `cosmic_topaz` ![cosmic_topaz][cosmic_topaz] |
-| `desert_amber` ![desert_amber][desert_amber] | `electric_sapphire` ![electric_sapphire][electric_sapphire] | `ocean_emerald` ![ocean_emerald][ocean_emerald] |
-| `dusk_bronze` ![dusk_bronze][dusk_bronze] | `cyber_indigo` ![cyber_indigo][cyber_indigo] | `desert_silver` ![desert_silver][desert_silver] |
-| `lunar_platinum` ![lunar_platinum][lunar_platinum] | `twilight_jade` ![twilight_jade][twilight_jade] | `sonic_emerald` ![sonic_emerald][sonic_emerald] |
-| `ocean_coral` ![ocean_coral][ocean_coral] | `cyber_quartz` ![cyber_quartz][cyber_quartz] | `dawn_amber` ![dawn_amber][dawn_amber] |
-| `electric_violet` ![electric_violet][electric_violet] | `dawn_ruby` ![dawn_ruby][dawn_ruby] | `dusk_quartz` ![dusk_quartz][dusk_quartz] |
-| `crystal_crimson` ![crystal_crimson][crystal_crimson] | `midnight_sapphire` ![midnight_sapphire][midnight_sapphire] | `forest_platinum` ![forest_platinum][forest_platinum] |
-| `neon_crimson` ![neon_crimson][neon_crimson] | `velvet_emerald` ![velvet_emerald][velvet_emerald] | `dawn_silver` ![dawn_silver][dawn_silver] |
-| `lunar_jade` ![lunar_jade][lunar_jade] | `solar_silver` ![solar_silver][solar_silver] | `stellar_coral` ![stellar_coral][stellar_coral] |
-| `retro_gold` ![retro_gold][retro_gold] | `cosmic_copper` ![cosmic_copper][cosmic_copper] | `crystal_onyx` ![crystal_onyx][crystal_onyx] |
-| `electric_coral` ![electric_coral][electric_coral] | `desert_gold` ![desert_gold][desert_gold] | `pastel_ruby` ![pastel_ruby][pastel_ruby] |
-| `pastel_amber` ![pastel_amber][pastel_amber] | `cosmic_sapphire` ![cosmic_sapphire][cosmic_sapphire] | `neon_pearl` ![neon_pearl][neon_pearl] |
-| `cyber_topaz` ![cyber_topaz][cyber_topaz] | `lunar_emerald` ![lunar_emerald][lunar_emerald] | `retro_silver` ![retro_silver][retro_silver] |
-| `twilight_ruby` ![twilight_ruby][twilight_ruby] | `ocean_titanium` ![ocean_titanium][ocean_titanium] |  |
+| :---: | :---: | :---: |
+| `default`<br>![Estadísticas con default](../profile/themes/default/stats.svg) | `white`<br>![Estadísticas con white](../profile/themes/white/stats.svg) | `default_repocard`<br>![Estadísticas con default_repocard](../profile/themes/default_repocard/stats.svg) |
+| `transparent`<br>![Estadísticas con transparent](../profile/themes/transparent/stats.svg) | `shadow_red`<br>![Estadísticas con shadow_red](../profile/themes/shadow_red/stats.svg) | `shadow_green`<br>![Estadísticas con shadow_green](../profile/themes/shadow_green/stats.svg) |
+| `shadow_blue`<br>![Estadísticas con shadow_blue](../profile/themes/shadow_blue/stats.svg) | `dark`<br>![Estadísticas con dark](../profile/themes/dark/stats.svg) | `radical`<br>![Estadísticas con radical](../profile/themes/radical/stats.svg) |
+| `merko`<br>![Estadísticas con merko](../profile/themes/merko/stats.svg) | `gruvbox`<br>![Estadísticas con gruvbox](../profile/themes/gruvbox/stats.svg) | `gruvbox_light`<br>![Estadísticas con gruvbox_light](../profile/themes/gruvbox_light/stats.svg) |
+| `tokyonight`<br>![Estadísticas con tokyonight](../profile/themes/tokyonight/stats.svg) | `onedark`<br>![Estadísticas con onedark](../profile/themes/onedark/stats.svg) | `cobalt`<br>![Estadísticas con cobalt](../profile/themes/cobalt/stats.svg) |
+| `synthwave`<br>![Estadísticas con synthwave](../profile/themes/synthwave/stats.svg) | `highcontrast`<br>![Estadísticas con highcontrast](../profile/themes/highcontrast/stats.svg) | `dracula`<br>![Estadísticas con dracula](../profile/themes/dracula/stats.svg) |
+| `prussian`<br>![Estadísticas con prussian](../profile/themes/prussian/stats.svg) | `monokai`<br>![Estadísticas con monokai](../profile/themes/monokai/stats.svg) | `vue`<br>![Estadísticas con vue](../profile/themes/vue/stats.svg) |
+| `vue-dark`<br>![Estadísticas con vue-dark](../profile/themes/vue-dark/stats.svg) | `shades-of-purple`<br>![Estadísticas con shades-of-purple](../profile/themes/shades-of-purple/stats.svg) | `nightowl`<br>![Estadísticas con nightowl](../profile/themes/nightowl/stats.svg) |
+| `buefy`<br>![Estadísticas con buefy](../profile/themes/buefy/stats.svg) | `blue-green`<br>![Estadísticas con blue-green](../profile/themes/blue-green/stats.svg) | `algolia`<br>![Estadísticas con algolia](../profile/themes/algolia/stats.svg) |
+| `great-gatsby`<br>![Estadísticas con great-gatsby](../profile/themes/great-gatsby/stats.svg) | `darcula`<br>![Estadísticas con darcula](../profile/themes/darcula/stats.svg) | `bear`<br>![Estadísticas con bear](../profile/themes/bear/stats.svg) |
+| `solarized-dark`<br>![Estadísticas con solarized-dark](../profile/themes/solarized-dark/stats.svg) | `solarized-light`<br>![Estadísticas con solarized-light](../profile/themes/solarized-light/stats.svg) | `chartreuse-dark`<br>![Estadísticas con chartreuse-dark](../profile/themes/chartreuse-dark/stats.svg) |
+| `nord`<br>![Estadísticas con nord](../profile/themes/nord/stats.svg) | `gotham`<br>![Estadísticas con gotham](../profile/themes/gotham/stats.svg) | `material-palenight`<br>![Estadísticas con material-palenight](../profile/themes/material-palenight/stats.svg) |
+| `graywhite`<br>![Estadísticas con graywhite](../profile/themes/graywhite/stats.svg) | `vision-friendly-dark`<br>![Estadísticas con vision-friendly-dark](../profile/themes/vision-friendly-dark/stats.svg) | `ayu-mirage`<br>![Estadísticas con ayu-mirage](../profile/themes/ayu-mirage/stats.svg) |
+| `midnight-purple`<br>![Estadísticas con midnight-purple](../profile/themes/midnight-purple/stats.svg) | `calm`<br>![Estadísticas con calm](../profile/themes/calm/stats.svg) | `flag-india`<br>![Estadísticas con flag-india](../profile/themes/flag-india/stats.svg) |
+| `omni`<br>![Estadísticas con omni](../profile/themes/omni/stats.svg) | `react`<br>![Estadísticas con react](../profile/themes/react/stats.svg) | `jolly`<br>![Estadísticas con jolly](../profile/themes/jolly/stats.svg) |
+| `maroongold`<br>![Estadísticas con maroongold](../profile/themes/maroongold/stats.svg) | `yeblu`<br>![Estadísticas con yeblu](../profile/themes/yeblu/stats.svg) | `blueberry`<br>![Estadísticas con blueberry](../profile/themes/blueberry/stats.svg) |
+| `slateorange`<br>![Estadísticas con slateorange](../profile/themes/slateorange/stats.svg) | `kacho_ga`<br>![Estadísticas con kacho_ga](../profile/themes/kacho_ga/stats.svg) | `outrun`<br>![Estadísticas con outrun](../profile/themes/outrun/stats.svg) |
+| `ocean_dark`<br>![Estadísticas con ocean_dark](../profile/themes/ocean_dark/stats.svg) | `city_lights`<br>![Estadísticas con city_lights](../profile/themes/city_lights/stats.svg) | `github_dark`<br>![Estadísticas con github_dark](../profile/themes/github_dark/stats.svg) |
+| `github_dark_dimmed`<br>![Estadísticas con github_dark_dimmed](../profile/themes/github_dark_dimmed/stats.svg) | `discord_old_blurple`<br>![Estadísticas con discord_old_blurple](../profile/themes/discord_old_blurple/stats.svg) | `aura_dark`<br>![Estadísticas con aura_dark](../profile/themes/aura_dark/stats.svg) |
+| `panda`<br>![Estadísticas con panda](../profile/themes/panda/stats.svg) | `noctis_minimus`<br>![Estadísticas con noctis_minimus](../profile/themes/noctis_minimus/stats.svg) | `cobalt2`<br>![Estadísticas con cobalt2](../profile/themes/cobalt2/stats.svg) |
+| `swift`<br>![Estadísticas con swift](../profile/themes/swift/stats.svg) | `aura`<br>![Estadísticas con aura](../profile/themes/aura/stats.svg) | `apprentice`<br>![Estadísticas con apprentice](../profile/themes/apprentice/stats.svg) |
+| `moltack`<br>![Estadísticas con moltack](../profile/themes/moltack/stats.svg) | `codeSTACKr`<br>![Estadísticas con codeSTACKr](../profile/themes/codeSTACKr/stats.svg) | `rose_pine`<br>![Estadísticas con rose_pine](../profile/themes/rose_pine/stats.svg) |
+| `catppuccin_latte`<br>![Estadísticas con catppuccin_latte](../profile/themes/catppuccin_latte/stats.svg) | `catppuccin_mocha`<br>![Estadísticas con catppuccin_mocha](../profile/themes/catppuccin_mocha/stats.svg) | `date_night`<br>![Estadísticas con date_night](../profile/themes/date_night/stats.svg) |
+| `one_dark_pro`<br>![Estadísticas con one_dark_pro](../profile/themes/one_dark_pro/stats.svg) | `rose`<br>![Estadísticas con rose](../profile/themes/rose/stats.svg) | `holi`<br>![Estadísticas con holi](../profile/themes/holi/stats.svg) |
+| `neon`<br>![Estadísticas con neon](../profile/themes/neon/stats.svg) | `blue_navy`<br>![Estadísticas con blue_navy](../profile/themes/blue_navy/stats.svg) | `calm_pink`<br>![Estadísticas con calm_pink](../profile/themes/calm_pink/stats.svg) |
+| `ambient_gradient`<br>![Estadísticas con ambient_gradient](../profile/themes/ambient_gradient/stats.svg) | `neon_emerald`<br>![Estadísticas con neon_emerald](../profile/themes/neon_emerald/stats.svg) | `sonic_platinum`<br>![Estadísticas con sonic_platinum](../profile/themes/sonic_platinum/stats.svg) |
+| `stellar_titanium`<br>![Estadísticas con stellar_titanium](../profile/themes/stellar_titanium/stats.svg) | `solar_coral`<br>![Estadísticas con solar_coral](../profile/themes/solar_coral/stats.svg) | `twilight_silver`<br>![Estadísticas con twilight_silver](../profile/themes/twilight_silver/stats.svg) |
+| `stellar_crimson`<br>![Estadísticas con stellar_crimson](../profile/themes/stellar_crimson/stats.svg) | `pastel_bronze`<br>![Estadísticas con pastel_bronze](../profile/themes/pastel_bronze/stats.svg) | `quantum_copper`<br>![Estadísticas con quantum_copper](../profile/themes/quantum_copper/stats.svg) |
+| `stellar_amber`<br>![Estadísticas con stellar_amber](../profile/themes/stellar_amber/stats.svg) | `cosmic_titanium`<br>![Estadísticas con cosmic_titanium](../profile/themes/cosmic_titanium/stats.svg) | `stellar_platinum`<br>![Estadísticas con stellar_platinum](../profile/themes/stellar_platinum/stats.svg) |
+| `retro_coral`<br>![Estadísticas con retro_coral](../profile/themes/retro_coral/stats.svg) | `retro_platinum`<br>![Estadísticas con retro_platinum](../profile/themes/retro_platinum/stats.svg) | `sonic_topaz`<br>![Estadísticas con sonic_topaz](../profile/themes/sonic_topaz/stats.svg) |
+| `velvet_amethyst`<br>![Estadísticas con velvet_amethyst](../profile/themes/velvet_amethyst/stats.svg) | `velvet_silver`<br>![Estadísticas con velvet_silver](../profile/themes/velvet_silver/stats.svg) | `cosmic_onyx`<br>![Estadísticas con cosmic_onyx](../profile/themes/cosmic_onyx/stats.svg) |
+| `retro_amethyst`<br>![Estadísticas con retro_amethyst](../profile/themes/retro_amethyst/stats.svg) | `forest_topaz`<br>![Estadísticas con forest_topaz](../profile/themes/forest_topaz/stats.svg) | `stellar_pearl`<br>![Estadísticas con stellar_pearl](../profile/themes/stellar_pearl/stats.svg) |
+| `solar_quartz`<br>![Estadísticas con solar_quartz](../profile/themes/solar_quartz/stats.svg) | `pastel_topaz`<br>![Estadísticas con pastel_topaz](../profile/themes/pastel_topaz/stats.svg) | `twilight_pearl`<br>![Estadísticas con twilight_pearl](../profile/themes/twilight_pearl/stats.svg) |
+| `cyber_platinum`<br>![Estadísticas con cyber_platinum](../profile/themes/cyber_platinum/stats.svg) | `retro_amber`<br>![Estadísticas con retro_amber](../profile/themes/retro_amber/stats.svg) | `solar_onyx`<br>![Estadísticas con solar_onyx](../profile/themes/solar_onyx/stats.svg) |
+| `retro_topaz`<br>![Estadísticas con retro_topaz](../profile/themes/retro_topaz/stats.svg) | `velvet_bronze`<br>![Estadísticas con velvet_bronze](../profile/themes/velvet_bronze/stats.svg) | `electric_titanium`<br>![Estadísticas con electric_titanium](../profile/themes/electric_titanium/stats.svg) |
+| `stellar_quartz`<br>![Estadísticas con stellar_quartz](../profile/themes/stellar_quartz/stats.svg) | `midnight_bronze`<br>![Estadísticas con midnight_bronze](../profile/themes/midnight_bronze/stats.svg) | `pastel_onyx`<br>![Estadísticas con pastel_onyx](../profile/themes/pastel_onyx/stats.svg) |
+| `dawn_emerald`<br>![Estadísticas con dawn_emerald](../profile/themes/dawn_emerald/stats.svg) | `dusk_sapphire`<br>![Estadísticas con dusk_sapphire](../profile/themes/dusk_sapphire/stats.svg) | `dawn_jade`<br>![Estadísticas con dawn_jade](../profile/themes/dawn_jade/stats.svg) |
+| `stellar_bronze`<br>![Estadísticas con stellar_bronze](../profile/themes/stellar_bronze/stats.svg) | `forest_copper`<br>![Estadísticas con forest_copper](../profile/themes/forest_copper/stats.svg) | `solar_bronze`<br>![Estadísticas con solar_bronze](../profile/themes/solar_bronze/stats.svg) |
+| `lunar_onyx`<br>![Estadísticas con lunar_onyx](../profile/themes/lunar_onyx/stats.svg) | `electric_amber`<br>![Estadísticas con electric_amber](../profile/themes/electric_amber/stats.svg) | `retro_copper`<br>![Estadísticas con retro_copper](../profile/themes/retro_copper/stats.svg) |
+| `crystal_jade`<br>![Estadísticas con crystal_jade](../profile/themes/crystal_jade/stats.svg) | `dusk_onyx`<br>![Estadísticas con dusk_onyx](../profile/themes/dusk_onyx/stats.svg) | `lunar_coral`<br>![Estadísticas con lunar_coral](../profile/themes/lunar_coral/stats.svg) |
+| `dusk_platinum`<br>![Estadísticas con dusk_platinum](../profile/themes/dusk_platinum/stats.svg) | `pastel_coral`<br>![Estadísticas con pastel_coral](../profile/themes/pastel_coral/stats.svg) | `solar_indigo`<br>![Estadísticas con solar_indigo](../profile/themes/solar_indigo/stats.svg) |
+| `dawn_crimson`<br>![Estadísticas con dawn_crimson](../profile/themes/dawn_crimson/stats.svg) | `quantum_bronze`<br>![Estadísticas con quantum_bronze](../profile/themes/quantum_bronze/stats.svg) | `cosmic_coral`<br>![Estadísticas con cosmic_coral](../profile/themes/cosmic_coral/stats.svg) |
+| `twilight_bronze`<br>![Estadísticas con twilight_bronze](../profile/themes/twilight_bronze/stats.svg) | `stellar_indigo`<br>![Estadísticas con stellar_indigo](../profile/themes/stellar_indigo/stats.svg) | `ocean_onyx`<br>![Estadísticas con ocean_onyx](../profile/themes/ocean_onyx/stats.svg) |
+| `lunar_pearl`<br>![Estadísticas con lunar_pearl](../profile/themes/lunar_pearl/stats.svg) | `electric_jade`<br>![Estadísticas con electric_jade](../profile/themes/electric_jade/stats.svg) | `dawn_platinum`<br>![Estadísticas con dawn_platinum](../profile/themes/dawn_platinum/stats.svg) |
+| `sonic_violet`<br>![Estadísticas con sonic_violet](../profile/themes/sonic_violet/stats.svg) | `cosmic_jade`<br>![Estadísticas con cosmic_jade](../profile/themes/cosmic_jade/stats.svg) | `neon_platinum`<br>![Estadísticas con neon_platinum](../profile/themes/neon_platinum/stats.svg) |
+| `solar_platinum`<br>![Estadísticas con solar_platinum](../profile/themes/solar_platinum/stats.svg) | `electric_crimson`<br>![Estadísticas con electric_crimson](../profile/themes/electric_crimson/stats.svg) | `midnight_jade`<br>![Estadísticas con midnight_jade](../profile/themes/midnight_jade/stats.svg) |
+| `pastel_jade`<br>![Estadísticas con pastel_jade](../profile/themes/pastel_jade/stats.svg) | `electric_quartz`<br>![Estadísticas con electric_quartz](../profile/themes/electric_quartz/stats.svg) | `crystal_bronze`<br>![Estadísticas con crystal_bronze](../profile/themes/crystal_bronze/stats.svg) |
+| `ocean_violet`<br>![Estadísticas con ocean_violet](../profile/themes/ocean_violet/stats.svg) | `stellar_onyx`<br>![Estadísticas con stellar_onyx](../profile/themes/stellar_onyx/stats.svg) | `forest_violet`<br>![Estadísticas con forest_violet](../profile/themes/forest_violet/stats.svg) |
+| `twilight_violet`<br>![Estadísticas con twilight_violet](../profile/themes/twilight_violet/stats.svg) | `cosmic_bronze`<br>![Estadísticas con cosmic_bronze](../profile/themes/cosmic_bronze/stats.svg) | `dusk_pearl`<br>![Estadísticas con dusk_pearl](../profile/themes/dusk_pearl/stats.svg) |
+| `desert_jade`<br>![Estadísticas con desert_jade](../profile/themes/desert_jade/stats.svg) | `stellar_jade`<br>![Estadísticas con stellar_jade](../profile/themes/stellar_jade/stats.svg) | `dawn_indigo`<br>![Estadísticas con dawn_indigo](../profile/themes/dawn_indigo/stats.svg) |
+| `twilight_coral`<br>![Estadísticas con twilight_coral](../profile/themes/twilight_coral/stats.svg) | `dawn_gold`<br>![Estadísticas con dawn_gold](../profile/themes/dawn_gold/stats.svg) | `quantum_gold`<br>![Estadísticas con quantum_gold](../profile/themes/quantum_gold/stats.svg) |
+| `cyber_sapphire`<br>![Estadísticas con cyber_sapphire](../profile/themes/cyber_sapphire/stats.svg) | `retro_violet`<br>![Estadísticas con retro_violet](../profile/themes/retro_violet/stats.svg) | `pastel_emerald`<br>![Estadísticas con pastel_emerald](../profile/themes/pastel_emerald/stats.svg) |
+| `cosmic_crimson`<br>![Estadísticas con cosmic_crimson](../profile/themes/cosmic_crimson/stats.svg) | `crystal_emerald`<br>![Estadísticas con crystal_emerald](../profile/themes/crystal_emerald/stats.svg) | `cyber_silver`<br>![Estadísticas con cyber_silver](../profile/themes/cyber_silver/stats.svg) |
+| `crystal_titanium`<br>![Estadísticas con crystal_titanium](../profile/themes/crystal_titanium/stats.svg) | `midnight_ruby`<br>![Estadísticas con midnight_ruby](../profile/themes/midnight_ruby/stats.svg) | `cyber_jade`<br>![Estadísticas con cyber_jade](../profile/themes/cyber_jade/stats.svg) |
+| `twilight_copper`<br>![Estadísticas con twilight_copper](../profile/themes/twilight_copper/stats.svg) | `cosmic_pearl`<br>![Estadísticas con cosmic_pearl](../profile/themes/cosmic_pearl/stats.svg) | `lunar_sapphire`<br>![Estadísticas con lunar_sapphire](../profile/themes/lunar_sapphire/stats.svg) |
+| `retro_sapphire`<br>![Estadísticas con retro_sapphire](../profile/themes/retro_sapphire/stats.svg) | `velvet_topaz`<br>![Estadísticas con velvet_topaz](../profile/themes/velvet_topaz/stats.svg) | `velvet_pearl`<br>![Estadísticas con velvet_pearl](../profile/themes/velvet_pearl/stats.svg) |
+| `electric_indigo`<br>![Estadísticas con electric_indigo](../profile/themes/electric_indigo/stats.svg) | `electric_gold`<br>![Estadísticas con electric_gold](../profile/themes/electric_gold/stats.svg) | `forest_ruby`<br>![Estadísticas con forest_ruby](../profile/themes/forest_ruby/stats.svg) |
+| `cosmic_platinum`<br>![Estadísticas con cosmic_platinum](../profile/themes/cosmic_platinum/stats.svg) | `dawn_coral`<br>![Estadísticas con dawn_coral](../profile/themes/dawn_coral/stats.svg) | `neon_jade`<br>![Estadísticas con neon_jade](../profile/themes/neon_jade/stats.svg) |
+| `lunar_crimson`<br>![Estadísticas con lunar_crimson](../profile/themes/lunar_crimson/stats.svg) | `forest_indigo`<br>![Estadísticas con forest_indigo](../profile/themes/forest_indigo/stats.svg) | `twilight_topaz`<br>![Estadísticas con twilight_topaz](../profile/themes/twilight_topaz/stats.svg) |
+| `ocean_gold`<br>![Estadísticas con ocean_gold](../profile/themes/ocean_gold/stats.svg) | `ocean_quartz`<br>![Estadísticas con ocean_quartz](../profile/themes/ocean_quartz/stats.svg) | `crystal_platinum`<br>![Estadísticas con crystal_platinum](../profile/themes/crystal_platinum/stats.svg) |
+| `lunar_bronze`<br>![Estadísticas con lunar_bronze](../profile/themes/lunar_bronze/stats.svg) | `retro_ruby`<br>![Estadísticas con retro_ruby](../profile/themes/retro_ruby/stats.svg) | `retro_indigo`<br>![Estadísticas con retro_indigo](../profile/themes/retro_indigo/stats.svg) |
+| `crystal_sapphire`<br>![Estadísticas con crystal_sapphire](../profile/themes/crystal_sapphire/stats.svg) | `sonic_sapphire`<br>![Estadísticas con sonic_sapphire](../profile/themes/sonic_sapphire/stats.svg) | `sonic_jade`<br>![Estadísticas con sonic_jade](../profile/themes/sonic_jade/stats.svg) |
+| `twilight_sapphire`<br>![Estadísticas con twilight_sapphire](../profile/themes/twilight_sapphire/stats.svg) | `cosmic_amber`<br>![Estadísticas con cosmic_amber](../profile/themes/cosmic_amber/stats.svg) | `lunar_copper`<br>![Estadísticas con lunar_copper](../profile/themes/lunar_copper/stats.svg) |
+| `cosmic_violet`<br>![Estadísticas con cosmic_violet](../profile/themes/cosmic_violet/stats.svg) | `cyber_emerald`<br>![Estadísticas con cyber_emerald](../profile/themes/cyber_emerald/stats.svg) | `velvet_ruby`<br>![Estadísticas con velvet_ruby](../profile/themes/velvet_ruby/stats.svg) |
+| `stellar_silver`<br>![Estadísticas con stellar_silver](../profile/themes/stellar_silver/stats.svg) | `forest_jade`<br>![Estadísticas con forest_jade](../profile/themes/forest_jade/stats.svg) | `cosmic_emerald`<br>![Estadísticas con cosmic_emerald](../profile/themes/cosmic_emerald/stats.svg) |
+| `dusk_silver`<br>![Estadísticas con dusk_silver](../profile/themes/dusk_silver/stats.svg) | `forest_sapphire`<br>![Estadísticas con forest_sapphire](../profile/themes/forest_sapphire/stats.svg) | `midnight_indigo`<br>![Estadísticas con midnight_indigo](../profile/themes/midnight_indigo/stats.svg) |
+| `desert_onyx`<br>![Estadísticas con desert_onyx](../profile/themes/desert_onyx/stats.svg) | `desert_amethyst`<br>![Estadísticas con desert_amethyst](../profile/themes/desert_amethyst/stats.svg) | `dawn_onyx`<br>![Estadísticas con dawn_onyx](../profile/themes/dawn_onyx/stats.svg) |
+| `ocean_bronze`<br>![Estadísticas con ocean_bronze](../profile/themes/ocean_bronze/stats.svg) | `quantum_silver`<br>![Estadísticas con quantum_silver](../profile/themes/quantum_silver/stats.svg) | `midnight_titanium`<br>![Estadísticas con midnight_titanium](../profile/themes/midnight_titanium/stats.svg) |
+| `ocean_indigo`<br>![Estadísticas con ocean_indigo](../profile/themes/ocean_indigo/stats.svg) | `electric_platinum`<br>![Estadísticas con electric_platinum](../profile/themes/electric_platinum/stats.svg) | `velvet_copper`<br>![Estadísticas con velvet_copper](../profile/themes/velvet_copper/stats.svg) |
+| `neon_indigo`<br>![Estadísticas con neon_indigo](../profile/themes/neon_indigo/stats.svg) | `sonic_quartz`<br>![Estadísticas con sonic_quartz](../profile/themes/sonic_quartz/stats.svg) | `velvet_jade`<br>![Estadísticas con velvet_jade](../profile/themes/velvet_jade/stats.svg) |
+| `dusk_crimson`<br>![Estadísticas con dusk_crimson](../profile/themes/dusk_crimson/stats.svg) | `dusk_violet`<br>![Estadísticas con dusk_violet](../profile/themes/dusk_violet/stats.svg) | `velvet_indigo`<br>![Estadísticas con velvet_indigo](../profile/themes/velvet_indigo/stats.svg) |
+| `twilight_platinum`<br>![Estadísticas con twilight_platinum](../profile/themes/twilight_platinum/stats.svg) | `pastel_platinum`<br>![Estadísticas con pastel_platinum](../profile/themes/pastel_platinum/stats.svg) | `twilight_onyx`<br>![Estadísticas con twilight_onyx](../profile/themes/twilight_onyx/stats.svg) |
+| `neon_violet`<br>![Estadísticas con neon_violet](../profile/themes/neon_violet/stats.svg) | `dawn_sapphire`<br>![Estadísticas con dawn_sapphire](../profile/themes/dawn_sapphire/stats.svg) | `forest_emerald`<br>![Estadísticas con forest_emerald](../profile/themes/forest_emerald/stats.svg) |
+| `forest_crimson`<br>![Estadísticas con forest_crimson](../profile/themes/forest_crimson/stats.svg) | `crystal_pearl`<br>![Estadísticas con crystal_pearl](../profile/themes/crystal_pearl/stats.svg) | `ocean_crimson`<br>![Estadísticas con ocean_crimson](../profile/themes/ocean_crimson/stats.svg) |
+| `sonic_onyx`<br>![Estadísticas con sonic_onyx](../profile/themes/sonic_onyx/stats.svg) | `sonic_copper`<br>![Estadísticas con sonic_copper](../profile/themes/sonic_copper/stats.svg) | `electric_emerald`<br>![Estadísticas con electric_emerald](../profile/themes/electric_emerald/stats.svg) |
+| `ocean_amethyst`<br>![Estadísticas con ocean_amethyst](../profile/themes/ocean_amethyst/stats.svg) | `forest_coral`<br>![Estadísticas con forest_coral](../profile/themes/forest_coral/stats.svg) | `quantum_platinum`<br>![Estadísticas con quantum_platinum](../profile/themes/quantum_platinum/stats.svg) |
+| `velvet_sapphire`<br>![Estadísticas con velvet_sapphire](../profile/themes/velvet_sapphire/stats.svg) | `twilight_quartz`<br>![Estadísticas con twilight_quartz](../profile/themes/twilight_quartz/stats.svg) | `retro_onyx`<br>![Estadísticas con retro_onyx](../profile/themes/retro_onyx/stats.svg) |
+| `dusk_gold`<br>![Estadísticas con dusk_gold](../profile/themes/dusk_gold/stats.svg) | `neon_bronze`<br>![Estadísticas con neon_bronze](../profile/themes/neon_bronze/stats.svg) | `cyber_amethyst`<br>![Estadísticas con cyber_amethyst](../profile/themes/cyber_amethyst/stats.svg) |
+| `stellar_ruby`<br>![Estadísticas con stellar_ruby](../profile/themes/stellar_ruby/stats.svg) | `cyber_ruby`<br>![Estadísticas con cyber_ruby](../profile/themes/cyber_ruby/stats.svg) | `stellar_gold`<br>![Estadísticas con stellar_gold](../profile/themes/stellar_gold/stats.svg) |
+| `cosmic_topaz`<br>![Estadísticas con cosmic_topaz](../profile/themes/cosmic_topaz/stats.svg) | `desert_amber`<br>![Estadísticas con desert_amber](../profile/themes/desert_amber/stats.svg) | `electric_sapphire`<br>![Estadísticas con electric_sapphire](../profile/themes/electric_sapphire/stats.svg) |
+| `ocean_emerald`<br>![Estadísticas con ocean_emerald](../profile/themes/ocean_emerald/stats.svg) | `dusk_bronze`<br>![Estadísticas con dusk_bronze](../profile/themes/dusk_bronze/stats.svg) | `cyber_indigo`<br>![Estadísticas con cyber_indigo](../profile/themes/cyber_indigo/stats.svg) |
+| `desert_silver`<br>![Estadísticas con desert_silver](../profile/themes/desert_silver/stats.svg) | `lunar_platinum`<br>![Estadísticas con lunar_platinum](../profile/themes/lunar_platinum/stats.svg) | `twilight_jade`<br>![Estadísticas con twilight_jade](../profile/themes/twilight_jade/stats.svg) |
+| `sonic_emerald`<br>![Estadísticas con sonic_emerald](../profile/themes/sonic_emerald/stats.svg) | `ocean_coral`<br>![Estadísticas con ocean_coral](../profile/themes/ocean_coral/stats.svg) | `cyber_quartz`<br>![Estadísticas con cyber_quartz](../profile/themes/cyber_quartz/stats.svg) |
+| `dawn_amber`<br>![Estadísticas con dawn_amber](../profile/themes/dawn_amber/stats.svg) | `electric_violet`<br>![Estadísticas con electric_violet](../profile/themes/electric_violet/stats.svg) | `dawn_ruby`<br>![Estadísticas con dawn_ruby](../profile/themes/dawn_ruby/stats.svg) |
+| `dusk_quartz`<br>![Estadísticas con dusk_quartz](../profile/themes/dusk_quartz/stats.svg) | `crystal_crimson`<br>![Estadísticas con crystal_crimson](../profile/themes/crystal_crimson/stats.svg) | `midnight_sapphire`<br>![Estadísticas con midnight_sapphire](../profile/themes/midnight_sapphire/stats.svg) |
+| `forest_platinum`<br>![Estadísticas con forest_platinum](../profile/themes/forest_platinum/stats.svg) | `neon_crimson`<br>![Estadísticas con neon_crimson](../profile/themes/neon_crimson/stats.svg) | `velvet_emerald`<br>![Estadísticas con velvet_emerald](../profile/themes/velvet_emerald/stats.svg) |
+| `dawn_silver`<br>![Estadísticas con dawn_silver](../profile/themes/dawn_silver/stats.svg) | `lunar_jade`<br>![Estadísticas con lunar_jade](../profile/themes/lunar_jade/stats.svg) | `solar_silver`<br>![Estadísticas con solar_silver](../profile/themes/solar_silver/stats.svg) |
+| `stellar_coral`<br>![Estadísticas con stellar_coral](../profile/themes/stellar_coral/stats.svg) | `retro_gold`<br>![Estadísticas con retro_gold](../profile/themes/retro_gold/stats.svg) | `cosmic_copper`<br>![Estadísticas con cosmic_copper](../profile/themes/cosmic_copper/stats.svg) |
+| `crystal_onyx`<br>![Estadísticas con crystal_onyx](../profile/themes/crystal_onyx/stats.svg) | `electric_coral`<br>![Estadísticas con electric_coral](../profile/themes/electric_coral/stats.svg) | `desert_gold`<br>![Estadísticas con desert_gold](../profile/themes/desert_gold/stats.svg) |
+| `pastel_ruby`<br>![Estadísticas con pastel_ruby](../profile/themes/pastel_ruby/stats.svg) | `pastel_amber`<br>![Estadísticas con pastel_amber](../profile/themes/pastel_amber/stats.svg) | `cosmic_sapphire`<br>![Estadísticas con cosmic_sapphire](../profile/themes/cosmic_sapphire/stats.svg) |
+| `neon_pearl`<br>![Estadísticas con neon_pearl](../profile/themes/neon_pearl/stats.svg) | `cyber_topaz`<br>![Estadísticas con cyber_topaz](../profile/themes/cyber_topaz/stats.svg) | `lunar_emerald`<br>![Estadísticas con lunar_emerald](../profile/themes/lunar_emerald/stats.svg) |
+| `retro_silver`<br>![Estadísticas con retro_silver](../profile/themes/retro_silver/stats.svg) | `twilight_ruby`<br>![Estadísticas con twilight_ruby](../profile/themes/twilight_ruby/stats.svg) | `ocean_titanium`<br>![Estadísticas con ocean_titanium](../profile/themes/ocean_titanium/stats.svg) |
+
+[↑ Volver a los temas](#temas-disponibles)
 
 ## Tarjeta de Repositorio
 
-> Estos temas funcionan con nuestras cinco tarjetas: Tarjeta de Estadísticas, Tarjeta de Repositorio, Tarjeta de Gist, Tarjeta de Lenguajes Principales y Tarjeta de WakaTime.
-
 | | | |
-| :--: | :--: | :--: |
-| `default_repocard` ![default_repocard][default_repocard_repo] | `transparent` ![transparent][transparent_repo] | `shadow_red` ![shadow_red][shadow_red_repo] |
-| `shadow_green` ![shadow_green][shadow_green_repo] | `shadow_blue` ![shadow_blue][shadow_blue_repo] | `dark` ![dark][dark_repo] |
-| `radical` ![radical][radical_repo] | `merko` ![merko][merko_repo] | `gruvbox` ![gruvbox][gruvbox_repo] |
-| `gruvbox_light` ![gruvbox_light][gruvbox_light_repo] | `tokyonight` ![tokyonight][tokyonight_repo] | `onedark` ![onedark][onedark_repo] |
-| `cobalt` ![cobalt][cobalt_repo] | `synthwave` ![synthwave][synthwave_repo] | `highcontrast` ![highcontrast][highcontrast_repo] |
-| `dracula` ![dracula][dracula_repo] | `prussian` ![prussian][prussian_repo] | `monokai` ![monokai][monokai_repo] |
-| `vue` ![vue][vue_repo] | `vue-dark` ![vue-dark][vue-dark_repo] | `shades-of-purple` ![shades-of-purple][shades-of-purple_repo] |
-| `nightowl` ![nightowl][nightowl_repo] | `buefy` ![buefy][buefy_repo] | `blue-green` ![blue-green][blue-green_repo] |
-| `algolia` ![algolia][algolia_repo] | `great-gatsby` ![great-gatsby][great-gatsby_repo] | `darcula` ![darcula][darcula_repo] |
-| `bear` ![bear][bear_repo] | `solarized-dark` ![solarized-dark][solarized-dark_repo] | `solarized-light` ![solarized-light][solarized-light_repo] |
-| `chartreuse-dark` ![chartreuse-dark][chartreuse-dark_repo] | `nord` ![nord][nord_repo] | `gotham` ![gotham][gotham_repo] |
-| `material-palenight` ![material-palenight][material-palenight_repo] | `graywhite` ![graywhite][graywhite_repo] | `vision-friendly-dark` ![vision-friendly-dark][vision-friendly-dark_repo] |
-| `ayu-mirage` ![ayu-mirage][ayu-mirage_repo] | `midnight-purple` ![midnight-purple][midnight-purple_repo] | `calm` ![calm][calm_repo] |
-| `flag-india` ![flag-india][flag-india_repo] | `omni` ![omni][omni_repo] | `react` ![react][react_repo] |
-| `jolly` ![jolly][jolly_repo] | `maroongold` ![maroongold][maroongold_repo] | `yeblu` ![yeblu][yeblu_repo] |
-| `blueberry` ![blueberry][blueberry_repo] | `slateorange` ![slateorange][slateorange_repo] | `kacho_ga` ![kacho_ga][kacho_ga_repo] |
-| `outrun` ![outrun][outrun_repo] | `ocean_dark` ![ocean_dark][ocean_dark_repo] | `city_lights` ![city_lights][city_lights_repo] |
-| `github_dark` ![github_dark][github_dark_repo] | `github_dark_dimmed` ![github_dark_dimmed][github_dark_dimmed_repo] | `discord_old_blurple` ![discord_old_blurple][discord_old_blurple_repo] |
-| `aura_dark` ![aura_dark][aura_dark_repo] | `panda` ![panda][panda_repo] | `noctis_minimus` ![noctis_minimus][noctis_minimus_repo] |
-| `cobalt2` ![cobalt2][cobalt2_repo] | `swift` ![swift][swift_repo] | `aura` ![aura][aura_repo] |
-| `apprentice` ![apprentice][apprentice_repo] | `moltack` ![moltack][moltack_repo] | `codeSTACKr` ![codeSTACKr][codeSTACKr_repo] |
-| `rose_pine` ![rose_pine][rose_pine_repo] | `catppuccin_latte` ![catppuccin_latte][catppuccin_latte_repo] | `catppuccin_mocha` ![catppuccin_mocha][catppuccin_mocha_repo] |
-| `date_night` ![date_night][date_night_repo] | `one_dark_pro` ![one_dark_pro][one_dark_pro_repo] | `rose` ![rose][rose_repo] |
-| `holi` ![holi][holi_repo] | `neon` ![neon][neon_repo] | `blue_navy` ![blue_navy][blue_navy_repo] |
-| `calm_pink` ![calm_pink][calm_pink_repo] | `ambient_gradient` ![ambient_gradient][ambient_gradient_repo] | `neon_emerald` ![neon_emerald][neon_emerald_repo] |
-| `sonic_platinum` ![sonic_platinum][sonic_platinum_repo] | `stellar_titanium` ![stellar_titanium][stellar_titanium_repo] | `solar_coral` ![solar_coral][solar_coral_repo] |
-| `twilight_silver` ![twilight_silver][twilight_silver_repo] | `stellar_crimson` ![stellar_crimson][stellar_crimson_repo] | `pastel_bronze` ![pastel_bronze][pastel_bronze_repo] |
-| `quantum_copper` ![quantum_copper][quantum_copper_repo] | `stellar_amber` ![stellar_amber][stellar_amber_repo] | `cosmic_titanium` ![cosmic_titanium][cosmic_titanium_repo] |
-| `stellar_platinum` ![stellar_platinum][stellar_platinum_repo] | `retro_coral` ![retro_coral][retro_coral_repo] | `retro_platinum` ![retro_platinum][retro_platinum_repo] |
-| `sonic_topaz` ![sonic_topaz][sonic_topaz_repo] | `velvet_amethyst` ![velvet_amethyst][velvet_amethyst_repo] | `velvet_silver` ![velvet_silver][velvet_silver_repo] |
-| `cosmic_onyx` ![cosmic_onyx][cosmic_onyx_repo] | `retro_amethyst` ![retro_amethyst][retro_amethyst_repo] | `forest_topaz` ![forest_topaz][forest_topaz_repo] |
-| `stellar_pearl` ![stellar_pearl][stellar_pearl_repo] | `solar_quartz` ![solar_quartz][solar_quartz_repo] | `pastel_topaz` ![pastel_topaz][pastel_topaz_repo] |
-| `twilight_pearl` ![twilight_pearl][twilight_pearl_repo] | `cyber_platinum` ![cyber_platinum][cyber_platinum_repo] | `retro_amber` ![retro_amber][retro_amber_repo] |
-| `solar_onyx` ![solar_onyx][solar_onyx_repo] | `retro_topaz` ![retro_topaz][retro_topaz_repo] | `velvet_bronze` ![velvet_bronze][velvet_bronze_repo] |
-| `electric_titanium` ![electric_titanium][electric_titanium_repo] | `stellar_quartz` ![stellar_quartz][stellar_quartz_repo] | `midnight_bronze` ![midnight_bronze][midnight_bronze_repo] |
-| `pastel_onyx` ![pastel_onyx][pastel_onyx_repo] | `dawn_emerald` ![dawn_emerald][dawn_emerald_repo] | `dusk_sapphire` ![dusk_sapphire][dusk_sapphire_repo] |
-| `dawn_jade` ![dawn_jade][dawn_jade_repo] | `stellar_bronze` ![stellar_bronze][stellar_bronze_repo] | `forest_copper` ![forest_copper][forest_copper_repo] |
-| `solar_bronze` ![solar_bronze][solar_bronze_repo] | `lunar_onyx` ![lunar_onyx][lunar_onyx_repo] | `electric_amber` ![electric_amber][electric_amber_repo] |
-| `retro_copper` ![retro_copper][retro_copper_repo] | `crystal_jade` ![crystal_jade][crystal_jade_repo] | `dusk_onyx` ![dusk_onyx][dusk_onyx_repo] |
-| `lunar_coral` ![lunar_coral][lunar_coral_repo] | `dusk_platinum` ![dusk_platinum][dusk_platinum_repo] | `pastel_coral` ![pastel_coral][pastel_coral_repo] |
-| `solar_indigo` ![solar_indigo][solar_indigo_repo] | `dawn_crimson` ![dawn_crimson][dawn_crimson_repo] | `quantum_bronze` ![quantum_bronze][quantum_bronze_repo] |
-| `cosmic_coral` ![cosmic_coral][cosmic_coral_repo] | `twilight_bronze` ![twilight_bronze][twilight_bronze_repo] | `stellar_indigo` ![stellar_indigo][stellar_indigo_repo] |
-| `ocean_onyx` ![ocean_onyx][ocean_onyx_repo] | `lunar_pearl` ![lunar_pearl][lunar_pearl_repo] | `electric_jade` ![electric_jade][electric_jade_repo] |
-| `dawn_platinum` ![dawn_platinum][dawn_platinum_repo] | `sonic_violet` ![sonic_violet][sonic_violet_repo] | `cosmic_jade` ![cosmic_jade][cosmic_jade_repo] |
-| `neon_platinum` ![neon_platinum][neon_platinum_repo] | `solar_platinum` ![solar_platinum][solar_platinum_repo] | `electric_crimson` ![electric_crimson][electric_crimson_repo] |
-| `midnight_jade` ![midnight_jade][midnight_jade_repo] | `pastel_jade` ![pastel_jade][pastel_jade_repo] | `electric_quartz` ![electric_quartz][electric_quartz_repo] |
-| `crystal_bronze` ![crystal_bronze][crystal_bronze_repo] | `ocean_violet` ![ocean_violet][ocean_violet_repo] | `stellar_onyx` ![stellar_onyx][stellar_onyx_repo] |
-| `forest_violet` ![forest_violet][forest_violet_repo] | `twilight_violet` ![twilight_violet][twilight_violet_repo] | `cosmic_bronze` ![cosmic_bronze][cosmic_bronze_repo] |
-| `dusk_pearl` ![dusk_pearl][dusk_pearl_repo] | `desert_jade` ![desert_jade][desert_jade_repo] | `stellar_jade` ![stellar_jade][stellar_jade_repo] |
-| `dawn_indigo` ![dawn_indigo][dawn_indigo_repo] | `twilight_coral` ![twilight_coral][twilight_coral_repo] | `dawn_gold` ![dawn_gold][dawn_gold_repo] |
-| `quantum_gold` ![quantum_gold][quantum_gold_repo] | `cyber_sapphire` ![cyber_sapphire][cyber_sapphire_repo] | `retro_violet` ![retro_violet][retro_violet_repo] |
-| `pastel_emerald` ![pastel_emerald][pastel_emerald_repo] | `cosmic_crimson` ![cosmic_crimson][cosmic_crimson_repo] | `crystal_emerald` ![crystal_emerald][crystal_emerald_repo] |
-| `cyber_silver` ![cyber_silver][cyber_silver_repo] | `crystal_titanium` ![crystal_titanium][crystal_titanium_repo] | `midnight_ruby` ![midnight_ruby][midnight_ruby_repo] |
-| `cyber_jade` ![cyber_jade][cyber_jade_repo] | `twilight_copper` ![twilight_copper][twilight_copper_repo] | `cosmic_pearl` ![cosmic_pearl][cosmic_pearl_repo] |
-| `lunar_sapphire` ![lunar_sapphire][lunar_sapphire_repo] | `retro_sapphire` ![retro_sapphire][retro_sapphire_repo] | `velvet_topaz` ![velvet_topaz][velvet_topaz_repo] |
-| `velvet_pearl` ![velvet_pearl][velvet_pearl_repo] | `electric_indigo` ![electric_indigo][electric_indigo_repo] | `electric_gold` ![electric_gold][electric_gold_repo] |
-| `forest_ruby` ![forest_ruby][forest_ruby_repo] | `cosmic_platinum` ![cosmic_platinum][cosmic_platinum_repo] | `dawn_coral` ![dawn_coral][dawn_coral_repo] |
-| `neon_jade` ![neon_jade][neon_jade_repo] | `lunar_crimson` ![lunar_crimson][lunar_crimson_repo] | `forest_indigo` ![forest_indigo][forest_indigo_repo] |
-| `twilight_topaz` ![twilight_topaz][twilight_topaz_repo] | `ocean_gold` ![ocean_gold][ocean_gold_repo] | `ocean_quartz` ![ocean_quartz][ocean_quartz_repo] |
-| `crystal_platinum` ![crystal_platinum][crystal_platinum_repo] | `lunar_bronze` ![lunar_bronze][lunar_bronze_repo] | `retro_ruby` ![retro_ruby][retro_ruby_repo] |
-| `retro_indigo` ![retro_indigo][retro_indigo_repo] | `crystal_sapphire` ![crystal_sapphire][crystal_sapphire_repo] | `sonic_sapphire` ![sonic_sapphire][sonic_sapphire_repo] |
-| `sonic_jade` ![sonic_jade][sonic_jade_repo] | `twilight_sapphire` ![twilight_sapphire][twilight_sapphire_repo] | `cosmic_amber` ![cosmic_amber][cosmic_amber_repo] |
-| `lunar_copper` ![lunar_copper][lunar_copper_repo] | `cosmic_violet` ![cosmic_violet][cosmic_violet_repo] | `cyber_emerald` ![cyber_emerald][cyber_emerald_repo] |
-| `velvet_ruby` ![velvet_ruby][velvet_ruby_repo] | `stellar_silver` ![stellar_silver][stellar_silver_repo] | `forest_jade` ![forest_jade][forest_jade_repo] |
-| `cosmic_emerald` ![cosmic_emerald][cosmic_emerald_repo] | `dusk_silver` ![dusk_silver][dusk_silver_repo] | `forest_sapphire` ![forest_sapphire][forest_sapphire_repo] |
-| `midnight_indigo` ![midnight_indigo][midnight_indigo_repo] | `desert_onyx` ![desert_onyx][desert_onyx_repo] | `desert_amethyst` ![desert_amethyst][desert_amethyst_repo] |
-| `dawn_onyx` ![dawn_onyx][dawn_onyx_repo] | `ocean_bronze` ![ocean_bronze][ocean_bronze_repo] | `quantum_silver` ![quantum_silver][quantum_silver_repo] |
-| `midnight_titanium` ![midnight_titanium][midnight_titanium_repo] | `ocean_indigo` ![ocean_indigo][ocean_indigo_repo] | `electric_platinum` ![electric_platinum][electric_platinum_repo] |
-| `velvet_copper` ![velvet_copper][velvet_copper_repo] | `neon_indigo` ![neon_indigo][neon_indigo_repo] | `sonic_quartz` ![sonic_quartz][sonic_quartz_repo] |
-| `velvet_jade` ![velvet_jade][velvet_jade_repo] | `dusk_crimson` ![dusk_crimson][dusk_crimson_repo] | `dusk_violet` ![dusk_violet][dusk_violet_repo] |
-| `velvet_indigo` ![velvet_indigo][velvet_indigo_repo] | `twilight_platinum` ![twilight_platinum][twilight_platinum_repo] | `pastel_platinum` ![pastel_platinum][pastel_platinum_repo] |
-| `twilight_onyx` ![twilight_onyx][twilight_onyx_repo] | `neon_violet` ![neon_violet][neon_violet_repo] | `dawn_sapphire` ![dawn_sapphire][dawn_sapphire_repo] |
-| `forest_emerald` ![forest_emerald][forest_emerald_repo] | `forest_crimson` ![forest_crimson][forest_crimson_repo] | `crystal_pearl` ![crystal_pearl][crystal_pearl_repo] |
-| `ocean_crimson` ![ocean_crimson][ocean_crimson_repo] | `sonic_onyx` ![sonic_onyx][sonic_onyx_repo] | `sonic_copper` ![sonic_copper][sonic_copper_repo] |
-| `electric_emerald` ![electric_emerald][electric_emerald_repo] | `ocean_amethyst` ![ocean_amethyst][ocean_amethyst_repo] | `forest_coral` ![forest_coral][forest_coral_repo] |
-| `quantum_platinum` ![quantum_platinum][quantum_platinum_repo] | `velvet_sapphire` ![velvet_sapphire][velvet_sapphire_repo] | `twilight_quartz` ![twilight_quartz][twilight_quartz_repo] |
-| `retro_onyx` ![retro_onyx][retro_onyx_repo] | `dusk_gold` ![dusk_gold][dusk_gold_repo] | `neon_bronze` ![neon_bronze][neon_bronze_repo] |
-| `cyber_amethyst` ![cyber_amethyst][cyber_amethyst_repo] | `stellar_ruby` ![stellar_ruby][stellar_ruby_repo] | `cyber_ruby` ![cyber_ruby][cyber_ruby_repo] |
-| `stellar_gold` ![stellar_gold][stellar_gold_repo] | `cosmic_topaz` ![cosmic_topaz][cosmic_topaz_repo] | `desert_amber` ![desert_amber][desert_amber_repo] |
-| `electric_sapphire` ![electric_sapphire][electric_sapphire_repo] | `ocean_emerald` ![ocean_emerald][ocean_emerald_repo] | `dusk_bronze` ![dusk_bronze][dusk_bronze_repo] |
-| `cyber_indigo` ![cyber_indigo][cyber_indigo_repo] | `desert_silver` ![desert_silver][desert_silver_repo] | `lunar_platinum` ![lunar_platinum][lunar_platinum_repo] |
-| `twilight_jade` ![twilight_jade][twilight_jade_repo] | `sonic_emerald` ![sonic_emerald][sonic_emerald_repo] | `ocean_coral` ![ocean_coral][ocean_coral_repo] |
-| `cyber_quartz` ![cyber_quartz][cyber_quartz_repo] | `dawn_amber` ![dawn_amber][dawn_amber_repo] | `electric_violet` ![electric_violet][electric_violet_repo] |
-| `dawn_ruby` ![dawn_ruby][dawn_ruby_repo] | `dusk_quartz` ![dusk_quartz][dusk_quartz_repo] | `crystal_crimson` ![crystal_crimson][crystal_crimson_repo] |
-| `midnight_sapphire` ![midnight_sapphire][midnight_sapphire_repo] | `forest_platinum` ![forest_platinum][forest_platinum_repo] | `neon_crimson` ![neon_crimson][neon_crimson_repo] |
-| `velvet_emerald` ![velvet_emerald][velvet_emerald_repo] | `dawn_silver` ![dawn_silver][dawn_silver_repo] | `lunar_jade` ![lunar_jade][lunar_jade_repo] |
-| `solar_silver` ![solar_silver][solar_silver_repo] | `stellar_coral` ![stellar_coral][stellar_coral_repo] | `retro_gold` ![retro_gold][retro_gold_repo] |
-| `cosmic_copper` ![cosmic_copper][cosmic_copper_repo] | `crystal_onyx` ![crystal_onyx][crystal_onyx_repo] | `electric_coral` ![electric_coral][electric_coral_repo] |
-| `desert_gold` ![desert_gold][desert_gold_repo] | `pastel_ruby` ![pastel_ruby][pastel_ruby_repo] | `pastel_amber` ![pastel_amber][pastel_amber_repo] |
-| `cosmic_sapphire` ![cosmic_sapphire][cosmic_sapphire_repo] | `neon_pearl` ![neon_pearl][neon_pearl_repo] | `cyber_topaz` ![cyber_topaz][cyber_topaz_repo] |
-| `lunar_emerald` ![lunar_emerald][lunar_emerald_repo] | `retro_silver` ![retro_silver][retro_silver_repo] | `twilight_ruby` ![twilight_ruby][twilight_ruby_repo] |
-| `ocean_titanium` ![ocean_titanium][ocean_titanium_repo] |  |  |
+| :---: | :---: | :---: |
+| `default`<br>![Tarjeta de Repositorio con default](../profile/themes/default/pin.svg) | `white`<br>![Tarjeta de Repositorio con white](../profile/themes/white/pin.svg) | `default_repocard`<br>![Tarjeta de Repositorio con default_repocard](../profile/themes/default_repocard/pin.svg) |
+| `transparent`<br>![Tarjeta de Repositorio con transparent](../profile/themes/transparent/pin.svg) | `shadow_red`<br>![Tarjeta de Repositorio con shadow_red](../profile/themes/shadow_red/pin.svg) | `shadow_green`<br>![Tarjeta de Repositorio con shadow_green](../profile/themes/shadow_green/pin.svg) |
+| `shadow_blue`<br>![Tarjeta de Repositorio con shadow_blue](../profile/themes/shadow_blue/pin.svg) | `dark`<br>![Tarjeta de Repositorio con dark](../profile/themes/dark/pin.svg) | `radical`<br>![Tarjeta de Repositorio con radical](../profile/themes/radical/pin.svg) |
+| `merko`<br>![Tarjeta de Repositorio con merko](../profile/themes/merko/pin.svg) | `gruvbox`<br>![Tarjeta de Repositorio con gruvbox](../profile/themes/gruvbox/pin.svg) | `gruvbox_light`<br>![Tarjeta de Repositorio con gruvbox_light](../profile/themes/gruvbox_light/pin.svg) |
+| `tokyonight`<br>![Tarjeta de Repositorio con tokyonight](../profile/themes/tokyonight/pin.svg) | `onedark`<br>![Tarjeta de Repositorio con onedark](../profile/themes/onedark/pin.svg) | `cobalt`<br>![Tarjeta de Repositorio con cobalt](../profile/themes/cobalt/pin.svg) |
+| `synthwave`<br>![Tarjeta de Repositorio con synthwave](../profile/themes/synthwave/pin.svg) | `highcontrast`<br>![Tarjeta de Repositorio con highcontrast](../profile/themes/highcontrast/pin.svg) | `dracula`<br>![Tarjeta de Repositorio con dracula](../profile/themes/dracula/pin.svg) |
+| `prussian`<br>![Tarjeta de Repositorio con prussian](../profile/themes/prussian/pin.svg) | `monokai`<br>![Tarjeta de Repositorio con monokai](../profile/themes/monokai/pin.svg) | `vue`<br>![Tarjeta de Repositorio con vue](../profile/themes/vue/pin.svg) |
+| `vue-dark`<br>![Tarjeta de Repositorio con vue-dark](../profile/themes/vue-dark/pin.svg) | `shades-of-purple`<br>![Tarjeta de Repositorio con shades-of-purple](../profile/themes/shades-of-purple/pin.svg) | `nightowl`<br>![Tarjeta de Repositorio con nightowl](../profile/themes/nightowl/pin.svg) |
+| `buefy`<br>![Tarjeta de Repositorio con buefy](../profile/themes/buefy/pin.svg) | `blue-green`<br>![Tarjeta de Repositorio con blue-green](../profile/themes/blue-green/pin.svg) | `algolia`<br>![Tarjeta de Repositorio con algolia](../profile/themes/algolia/pin.svg) |
+| `great-gatsby`<br>![Tarjeta de Repositorio con great-gatsby](../profile/themes/great-gatsby/pin.svg) | `darcula`<br>![Tarjeta de Repositorio con darcula](../profile/themes/darcula/pin.svg) | `bear`<br>![Tarjeta de Repositorio con bear](../profile/themes/bear/pin.svg) |
+| `solarized-dark`<br>![Tarjeta de Repositorio con solarized-dark](../profile/themes/solarized-dark/pin.svg) | `solarized-light`<br>![Tarjeta de Repositorio con solarized-light](../profile/themes/solarized-light/pin.svg) | `chartreuse-dark`<br>![Tarjeta de Repositorio con chartreuse-dark](../profile/themes/chartreuse-dark/pin.svg) |
+| `nord`<br>![Tarjeta de Repositorio con nord](../profile/themes/nord/pin.svg) | `gotham`<br>![Tarjeta de Repositorio con gotham](../profile/themes/gotham/pin.svg) | `material-palenight`<br>![Tarjeta de Repositorio con material-palenight](../profile/themes/material-palenight/pin.svg) |
+| `graywhite`<br>![Tarjeta de Repositorio con graywhite](../profile/themes/graywhite/pin.svg) | `vision-friendly-dark`<br>![Tarjeta de Repositorio con vision-friendly-dark](../profile/themes/vision-friendly-dark/pin.svg) | `ayu-mirage`<br>![Tarjeta de Repositorio con ayu-mirage](../profile/themes/ayu-mirage/pin.svg) |
+| `midnight-purple`<br>![Tarjeta de Repositorio con midnight-purple](../profile/themes/midnight-purple/pin.svg) | `calm`<br>![Tarjeta de Repositorio con calm](../profile/themes/calm/pin.svg) | `flag-india`<br>![Tarjeta de Repositorio con flag-india](../profile/themes/flag-india/pin.svg) |
+| `omni`<br>![Tarjeta de Repositorio con omni](../profile/themes/omni/pin.svg) | `react`<br>![Tarjeta de Repositorio con react](../profile/themes/react/pin.svg) | `jolly`<br>![Tarjeta de Repositorio con jolly](../profile/themes/jolly/pin.svg) |
+| `maroongold`<br>![Tarjeta de Repositorio con maroongold](../profile/themes/maroongold/pin.svg) | `yeblu`<br>![Tarjeta de Repositorio con yeblu](../profile/themes/yeblu/pin.svg) | `blueberry`<br>![Tarjeta de Repositorio con blueberry](../profile/themes/blueberry/pin.svg) |
+| `slateorange`<br>![Tarjeta de Repositorio con slateorange](../profile/themes/slateorange/pin.svg) | `kacho_ga`<br>![Tarjeta de Repositorio con kacho_ga](../profile/themes/kacho_ga/pin.svg) | `outrun`<br>![Tarjeta de Repositorio con outrun](../profile/themes/outrun/pin.svg) |
+| `ocean_dark`<br>![Tarjeta de Repositorio con ocean_dark](../profile/themes/ocean_dark/pin.svg) | `city_lights`<br>![Tarjeta de Repositorio con city_lights](../profile/themes/city_lights/pin.svg) | `github_dark`<br>![Tarjeta de Repositorio con github_dark](../profile/themes/github_dark/pin.svg) |
+| `github_dark_dimmed`<br>![Tarjeta de Repositorio con github_dark_dimmed](../profile/themes/github_dark_dimmed/pin.svg) | `discord_old_blurple`<br>![Tarjeta de Repositorio con discord_old_blurple](../profile/themes/discord_old_blurple/pin.svg) | `aura_dark`<br>![Tarjeta de Repositorio con aura_dark](../profile/themes/aura_dark/pin.svg) |
+| `panda`<br>![Tarjeta de Repositorio con panda](../profile/themes/panda/pin.svg) | `noctis_minimus`<br>![Tarjeta de Repositorio con noctis_minimus](../profile/themes/noctis_minimus/pin.svg) | `cobalt2`<br>![Tarjeta de Repositorio con cobalt2](../profile/themes/cobalt2/pin.svg) |
+| `swift`<br>![Tarjeta de Repositorio con swift](../profile/themes/swift/pin.svg) | `aura`<br>![Tarjeta de Repositorio con aura](../profile/themes/aura/pin.svg) | `apprentice`<br>![Tarjeta de Repositorio con apprentice](../profile/themes/apprentice/pin.svg) |
+| `moltack`<br>![Tarjeta de Repositorio con moltack](../profile/themes/moltack/pin.svg) | `codeSTACKr`<br>![Tarjeta de Repositorio con codeSTACKr](../profile/themes/codeSTACKr/pin.svg) | `rose_pine`<br>![Tarjeta de Repositorio con rose_pine](../profile/themes/rose_pine/pin.svg) |
+| `catppuccin_latte`<br>![Tarjeta de Repositorio con catppuccin_latte](../profile/themes/catppuccin_latte/pin.svg) | `catppuccin_mocha`<br>![Tarjeta de Repositorio con catppuccin_mocha](../profile/themes/catppuccin_mocha/pin.svg) | `date_night`<br>![Tarjeta de Repositorio con date_night](../profile/themes/date_night/pin.svg) |
+| `one_dark_pro`<br>![Tarjeta de Repositorio con one_dark_pro](../profile/themes/one_dark_pro/pin.svg) | `rose`<br>![Tarjeta de Repositorio con rose](../profile/themes/rose/pin.svg) | `holi`<br>![Tarjeta de Repositorio con holi](../profile/themes/holi/pin.svg) |
+| `neon`<br>![Tarjeta de Repositorio con neon](../profile/themes/neon/pin.svg) | `blue_navy`<br>![Tarjeta de Repositorio con blue_navy](../profile/themes/blue_navy/pin.svg) | `calm_pink`<br>![Tarjeta de Repositorio con calm_pink](../profile/themes/calm_pink/pin.svg) |
+| `ambient_gradient`<br>![Tarjeta de Repositorio con ambient_gradient](../profile/themes/ambient_gradient/pin.svg) | `neon_emerald`<br>![Tarjeta de Repositorio con neon_emerald](../profile/themes/neon_emerald/pin.svg) | `sonic_platinum`<br>![Tarjeta de Repositorio con sonic_platinum](../profile/themes/sonic_platinum/pin.svg) |
+| `stellar_titanium`<br>![Tarjeta de Repositorio con stellar_titanium](../profile/themes/stellar_titanium/pin.svg) | `solar_coral`<br>![Tarjeta de Repositorio con solar_coral](../profile/themes/solar_coral/pin.svg) | `twilight_silver`<br>![Tarjeta de Repositorio con twilight_silver](../profile/themes/twilight_silver/pin.svg) |
+| `stellar_crimson`<br>![Tarjeta de Repositorio con stellar_crimson](../profile/themes/stellar_crimson/pin.svg) | `pastel_bronze`<br>![Tarjeta de Repositorio con pastel_bronze](../profile/themes/pastel_bronze/pin.svg) | `quantum_copper`<br>![Tarjeta de Repositorio con quantum_copper](../profile/themes/quantum_copper/pin.svg) |
+| `stellar_amber`<br>![Tarjeta de Repositorio con stellar_amber](../profile/themes/stellar_amber/pin.svg) | `cosmic_titanium`<br>![Tarjeta de Repositorio con cosmic_titanium](../profile/themes/cosmic_titanium/pin.svg) | `stellar_platinum`<br>![Tarjeta de Repositorio con stellar_platinum](../profile/themes/stellar_platinum/pin.svg) |
+| `retro_coral`<br>![Tarjeta de Repositorio con retro_coral](../profile/themes/retro_coral/pin.svg) | `retro_platinum`<br>![Tarjeta de Repositorio con retro_platinum](../profile/themes/retro_platinum/pin.svg) | `sonic_topaz`<br>![Tarjeta de Repositorio con sonic_topaz](../profile/themes/sonic_topaz/pin.svg) |
+| `velvet_amethyst`<br>![Tarjeta de Repositorio con velvet_amethyst](../profile/themes/velvet_amethyst/pin.svg) | `velvet_silver`<br>![Tarjeta de Repositorio con velvet_silver](../profile/themes/velvet_silver/pin.svg) | `cosmic_onyx`<br>![Tarjeta de Repositorio con cosmic_onyx](../profile/themes/cosmic_onyx/pin.svg) |
+| `retro_amethyst`<br>![Tarjeta de Repositorio con retro_amethyst](../profile/themes/retro_amethyst/pin.svg) | `forest_topaz`<br>![Tarjeta de Repositorio con forest_topaz](../profile/themes/forest_topaz/pin.svg) | `stellar_pearl`<br>![Tarjeta de Repositorio con stellar_pearl](../profile/themes/stellar_pearl/pin.svg) |
+| `solar_quartz`<br>![Tarjeta de Repositorio con solar_quartz](../profile/themes/solar_quartz/pin.svg) | `pastel_topaz`<br>![Tarjeta de Repositorio con pastel_topaz](../profile/themes/pastel_topaz/pin.svg) | `twilight_pearl`<br>![Tarjeta de Repositorio con twilight_pearl](../profile/themes/twilight_pearl/pin.svg) |
+| `cyber_platinum`<br>![Tarjeta de Repositorio con cyber_platinum](../profile/themes/cyber_platinum/pin.svg) | `retro_amber`<br>![Tarjeta de Repositorio con retro_amber](../profile/themes/retro_amber/pin.svg) | `solar_onyx`<br>![Tarjeta de Repositorio con solar_onyx](../profile/themes/solar_onyx/pin.svg) |
+| `retro_topaz`<br>![Tarjeta de Repositorio con retro_topaz](../profile/themes/retro_topaz/pin.svg) | `velvet_bronze`<br>![Tarjeta de Repositorio con velvet_bronze](../profile/themes/velvet_bronze/pin.svg) | `electric_titanium`<br>![Tarjeta de Repositorio con electric_titanium](../profile/themes/electric_titanium/pin.svg) |
+| `stellar_quartz`<br>![Tarjeta de Repositorio con stellar_quartz](../profile/themes/stellar_quartz/pin.svg) | `midnight_bronze`<br>![Tarjeta de Repositorio con midnight_bronze](../profile/themes/midnight_bronze/pin.svg) | `pastel_onyx`<br>![Tarjeta de Repositorio con pastel_onyx](../profile/themes/pastel_onyx/pin.svg) |
+| `dawn_emerald`<br>![Tarjeta de Repositorio con dawn_emerald](../profile/themes/dawn_emerald/pin.svg) | `dusk_sapphire`<br>![Tarjeta de Repositorio con dusk_sapphire](../profile/themes/dusk_sapphire/pin.svg) | `dawn_jade`<br>![Tarjeta de Repositorio con dawn_jade](../profile/themes/dawn_jade/pin.svg) |
+| `stellar_bronze`<br>![Tarjeta de Repositorio con stellar_bronze](../profile/themes/stellar_bronze/pin.svg) | `forest_copper`<br>![Tarjeta de Repositorio con forest_copper](../profile/themes/forest_copper/pin.svg) | `solar_bronze`<br>![Tarjeta de Repositorio con solar_bronze](../profile/themes/solar_bronze/pin.svg) |
+| `lunar_onyx`<br>![Tarjeta de Repositorio con lunar_onyx](../profile/themes/lunar_onyx/pin.svg) | `electric_amber`<br>![Tarjeta de Repositorio con electric_amber](../profile/themes/electric_amber/pin.svg) | `retro_copper`<br>![Tarjeta de Repositorio con retro_copper](../profile/themes/retro_copper/pin.svg) |
+| `crystal_jade`<br>![Tarjeta de Repositorio con crystal_jade](../profile/themes/crystal_jade/pin.svg) | `dusk_onyx`<br>![Tarjeta de Repositorio con dusk_onyx](../profile/themes/dusk_onyx/pin.svg) | `lunar_coral`<br>![Tarjeta de Repositorio con lunar_coral](../profile/themes/lunar_coral/pin.svg) |
+| `dusk_platinum`<br>![Tarjeta de Repositorio con dusk_platinum](../profile/themes/dusk_platinum/pin.svg) | `pastel_coral`<br>![Tarjeta de Repositorio con pastel_coral](../profile/themes/pastel_coral/pin.svg) | `solar_indigo`<br>![Tarjeta de Repositorio con solar_indigo](../profile/themes/solar_indigo/pin.svg) |
+| `dawn_crimson`<br>![Tarjeta de Repositorio con dawn_crimson](../profile/themes/dawn_crimson/pin.svg) | `quantum_bronze`<br>![Tarjeta de Repositorio con quantum_bronze](../profile/themes/quantum_bronze/pin.svg) | `cosmic_coral`<br>![Tarjeta de Repositorio con cosmic_coral](../profile/themes/cosmic_coral/pin.svg) |
+| `twilight_bronze`<br>![Tarjeta de Repositorio con twilight_bronze](../profile/themes/twilight_bronze/pin.svg) | `stellar_indigo`<br>![Tarjeta de Repositorio con stellar_indigo](../profile/themes/stellar_indigo/pin.svg) | `ocean_onyx`<br>![Tarjeta de Repositorio con ocean_onyx](../profile/themes/ocean_onyx/pin.svg) |
+| `lunar_pearl`<br>![Tarjeta de Repositorio con lunar_pearl](../profile/themes/lunar_pearl/pin.svg) | `electric_jade`<br>![Tarjeta de Repositorio con electric_jade](../profile/themes/electric_jade/pin.svg) | `dawn_platinum`<br>![Tarjeta de Repositorio con dawn_platinum](../profile/themes/dawn_platinum/pin.svg) |
+| `sonic_violet`<br>![Tarjeta de Repositorio con sonic_violet](../profile/themes/sonic_violet/pin.svg) | `cosmic_jade`<br>![Tarjeta de Repositorio con cosmic_jade](../profile/themes/cosmic_jade/pin.svg) | `neon_platinum`<br>![Tarjeta de Repositorio con neon_platinum](../profile/themes/neon_platinum/pin.svg) |
+| `solar_platinum`<br>![Tarjeta de Repositorio con solar_platinum](../profile/themes/solar_platinum/pin.svg) | `electric_crimson`<br>![Tarjeta de Repositorio con electric_crimson](../profile/themes/electric_crimson/pin.svg) | `midnight_jade`<br>![Tarjeta de Repositorio con midnight_jade](../profile/themes/midnight_jade/pin.svg) |
+| `pastel_jade`<br>![Tarjeta de Repositorio con pastel_jade](../profile/themes/pastel_jade/pin.svg) | `electric_quartz`<br>![Tarjeta de Repositorio con electric_quartz](../profile/themes/electric_quartz/pin.svg) | `crystal_bronze`<br>![Tarjeta de Repositorio con crystal_bronze](../profile/themes/crystal_bronze/pin.svg) |
+| `ocean_violet`<br>![Tarjeta de Repositorio con ocean_violet](../profile/themes/ocean_violet/pin.svg) | `stellar_onyx`<br>![Tarjeta de Repositorio con stellar_onyx](../profile/themes/stellar_onyx/pin.svg) | `forest_violet`<br>![Tarjeta de Repositorio con forest_violet](../profile/themes/forest_violet/pin.svg) |
+| `twilight_violet`<br>![Tarjeta de Repositorio con twilight_violet](../profile/themes/twilight_violet/pin.svg) | `cosmic_bronze`<br>![Tarjeta de Repositorio con cosmic_bronze](../profile/themes/cosmic_bronze/pin.svg) | `dusk_pearl`<br>![Tarjeta de Repositorio con dusk_pearl](../profile/themes/dusk_pearl/pin.svg) |
+| `desert_jade`<br>![Tarjeta de Repositorio con desert_jade](../profile/themes/desert_jade/pin.svg) | `stellar_jade`<br>![Tarjeta de Repositorio con stellar_jade](../profile/themes/stellar_jade/pin.svg) | `dawn_indigo`<br>![Tarjeta de Repositorio con dawn_indigo](../profile/themes/dawn_indigo/pin.svg) |
+| `twilight_coral`<br>![Tarjeta de Repositorio con twilight_coral](../profile/themes/twilight_coral/pin.svg) | `dawn_gold`<br>![Tarjeta de Repositorio con dawn_gold](../profile/themes/dawn_gold/pin.svg) | `quantum_gold`<br>![Tarjeta de Repositorio con quantum_gold](../profile/themes/quantum_gold/pin.svg) |
+| `cyber_sapphire`<br>![Tarjeta de Repositorio con cyber_sapphire](../profile/themes/cyber_sapphire/pin.svg) | `retro_violet`<br>![Tarjeta de Repositorio con retro_violet](../profile/themes/retro_violet/pin.svg) | `pastel_emerald`<br>![Tarjeta de Repositorio con pastel_emerald](../profile/themes/pastel_emerald/pin.svg) |
+| `cosmic_crimson`<br>![Tarjeta de Repositorio con cosmic_crimson](../profile/themes/cosmic_crimson/pin.svg) | `crystal_emerald`<br>![Tarjeta de Repositorio con crystal_emerald](../profile/themes/crystal_emerald/pin.svg) | `cyber_silver`<br>![Tarjeta de Repositorio con cyber_silver](../profile/themes/cyber_silver/pin.svg) |
+| `crystal_titanium`<br>![Tarjeta de Repositorio con crystal_titanium](../profile/themes/crystal_titanium/pin.svg) | `midnight_ruby`<br>![Tarjeta de Repositorio con midnight_ruby](../profile/themes/midnight_ruby/pin.svg) | `cyber_jade`<br>![Tarjeta de Repositorio con cyber_jade](../profile/themes/cyber_jade/pin.svg) |
+| `twilight_copper`<br>![Tarjeta de Repositorio con twilight_copper](../profile/themes/twilight_copper/pin.svg) | `cosmic_pearl`<br>![Tarjeta de Repositorio con cosmic_pearl](../profile/themes/cosmic_pearl/pin.svg) | `lunar_sapphire`<br>![Tarjeta de Repositorio con lunar_sapphire](../profile/themes/lunar_sapphire/pin.svg) |
+| `retro_sapphire`<br>![Tarjeta de Repositorio con retro_sapphire](../profile/themes/retro_sapphire/pin.svg) | `velvet_topaz`<br>![Tarjeta de Repositorio con velvet_topaz](../profile/themes/velvet_topaz/pin.svg) | `velvet_pearl`<br>![Tarjeta de Repositorio con velvet_pearl](../profile/themes/velvet_pearl/pin.svg) |
+| `electric_indigo`<br>![Tarjeta de Repositorio con electric_indigo](../profile/themes/electric_indigo/pin.svg) | `electric_gold`<br>![Tarjeta de Repositorio con electric_gold](../profile/themes/electric_gold/pin.svg) | `forest_ruby`<br>![Tarjeta de Repositorio con forest_ruby](../profile/themes/forest_ruby/pin.svg) |
+| `cosmic_platinum`<br>![Tarjeta de Repositorio con cosmic_platinum](../profile/themes/cosmic_platinum/pin.svg) | `dawn_coral`<br>![Tarjeta de Repositorio con dawn_coral](../profile/themes/dawn_coral/pin.svg) | `neon_jade`<br>![Tarjeta de Repositorio con neon_jade](../profile/themes/neon_jade/pin.svg) |
+| `lunar_crimson`<br>![Tarjeta de Repositorio con lunar_crimson](../profile/themes/lunar_crimson/pin.svg) | `forest_indigo`<br>![Tarjeta de Repositorio con forest_indigo](../profile/themes/forest_indigo/pin.svg) | `twilight_topaz`<br>![Tarjeta de Repositorio con twilight_topaz](../profile/themes/twilight_topaz/pin.svg) |
+| `ocean_gold`<br>![Tarjeta de Repositorio con ocean_gold](../profile/themes/ocean_gold/pin.svg) | `ocean_quartz`<br>![Tarjeta de Repositorio con ocean_quartz](../profile/themes/ocean_quartz/pin.svg) | `crystal_platinum`<br>![Tarjeta de Repositorio con crystal_platinum](../profile/themes/crystal_platinum/pin.svg) |
+| `lunar_bronze`<br>![Tarjeta de Repositorio con lunar_bronze](../profile/themes/lunar_bronze/pin.svg) | `retro_ruby`<br>![Tarjeta de Repositorio con retro_ruby](../profile/themes/retro_ruby/pin.svg) | `retro_indigo`<br>![Tarjeta de Repositorio con retro_indigo](../profile/themes/retro_indigo/pin.svg) |
+| `crystal_sapphire`<br>![Tarjeta de Repositorio con crystal_sapphire](../profile/themes/crystal_sapphire/pin.svg) | `sonic_sapphire`<br>![Tarjeta de Repositorio con sonic_sapphire](../profile/themes/sonic_sapphire/pin.svg) | `sonic_jade`<br>![Tarjeta de Repositorio con sonic_jade](../profile/themes/sonic_jade/pin.svg) |
+| `twilight_sapphire`<br>![Tarjeta de Repositorio con twilight_sapphire](../profile/themes/twilight_sapphire/pin.svg) | `cosmic_amber`<br>![Tarjeta de Repositorio con cosmic_amber](../profile/themes/cosmic_amber/pin.svg) | `lunar_copper`<br>![Tarjeta de Repositorio con lunar_copper](../profile/themes/lunar_copper/pin.svg) |
+| `cosmic_violet`<br>![Tarjeta de Repositorio con cosmic_violet](../profile/themes/cosmic_violet/pin.svg) | `cyber_emerald`<br>![Tarjeta de Repositorio con cyber_emerald](../profile/themes/cyber_emerald/pin.svg) | `velvet_ruby`<br>![Tarjeta de Repositorio con velvet_ruby](../profile/themes/velvet_ruby/pin.svg) |
+| `stellar_silver`<br>![Tarjeta de Repositorio con stellar_silver](../profile/themes/stellar_silver/pin.svg) | `forest_jade`<br>![Tarjeta de Repositorio con forest_jade](../profile/themes/forest_jade/pin.svg) | `cosmic_emerald`<br>![Tarjeta de Repositorio con cosmic_emerald](../profile/themes/cosmic_emerald/pin.svg) |
+| `dusk_silver`<br>![Tarjeta de Repositorio con dusk_silver](../profile/themes/dusk_silver/pin.svg) | `forest_sapphire`<br>![Tarjeta de Repositorio con forest_sapphire](../profile/themes/forest_sapphire/pin.svg) | `midnight_indigo`<br>![Tarjeta de Repositorio con midnight_indigo](../profile/themes/midnight_indigo/pin.svg) |
+| `desert_onyx`<br>![Tarjeta de Repositorio con desert_onyx](../profile/themes/desert_onyx/pin.svg) | `desert_amethyst`<br>![Tarjeta de Repositorio con desert_amethyst](../profile/themes/desert_amethyst/pin.svg) | `dawn_onyx`<br>![Tarjeta de Repositorio con dawn_onyx](../profile/themes/dawn_onyx/pin.svg) |
+| `ocean_bronze`<br>![Tarjeta de Repositorio con ocean_bronze](../profile/themes/ocean_bronze/pin.svg) | `quantum_silver`<br>![Tarjeta de Repositorio con quantum_silver](../profile/themes/quantum_silver/pin.svg) | `midnight_titanium`<br>![Tarjeta de Repositorio con midnight_titanium](../profile/themes/midnight_titanium/pin.svg) |
+| `ocean_indigo`<br>![Tarjeta de Repositorio con ocean_indigo](../profile/themes/ocean_indigo/pin.svg) | `electric_platinum`<br>![Tarjeta de Repositorio con electric_platinum](../profile/themes/electric_platinum/pin.svg) | `velvet_copper`<br>![Tarjeta de Repositorio con velvet_copper](../profile/themes/velvet_copper/pin.svg) |
+| `neon_indigo`<br>![Tarjeta de Repositorio con neon_indigo](../profile/themes/neon_indigo/pin.svg) | `sonic_quartz`<br>![Tarjeta de Repositorio con sonic_quartz](../profile/themes/sonic_quartz/pin.svg) | `velvet_jade`<br>![Tarjeta de Repositorio con velvet_jade](../profile/themes/velvet_jade/pin.svg) |
+| `dusk_crimson`<br>![Tarjeta de Repositorio con dusk_crimson](../profile/themes/dusk_crimson/pin.svg) | `dusk_violet`<br>![Tarjeta de Repositorio con dusk_violet](../profile/themes/dusk_violet/pin.svg) | `velvet_indigo`<br>![Tarjeta de Repositorio con velvet_indigo](../profile/themes/velvet_indigo/pin.svg) |
+| `twilight_platinum`<br>![Tarjeta de Repositorio con twilight_platinum](../profile/themes/twilight_platinum/pin.svg) | `pastel_platinum`<br>![Tarjeta de Repositorio con pastel_platinum](../profile/themes/pastel_platinum/pin.svg) | `twilight_onyx`<br>![Tarjeta de Repositorio con twilight_onyx](../profile/themes/twilight_onyx/pin.svg) |
+| `neon_violet`<br>![Tarjeta de Repositorio con neon_violet](../profile/themes/neon_violet/pin.svg) | `dawn_sapphire`<br>![Tarjeta de Repositorio con dawn_sapphire](../profile/themes/dawn_sapphire/pin.svg) | `forest_emerald`<br>![Tarjeta de Repositorio con forest_emerald](../profile/themes/forest_emerald/pin.svg) |
+| `forest_crimson`<br>![Tarjeta de Repositorio con forest_crimson](../profile/themes/forest_crimson/pin.svg) | `crystal_pearl`<br>![Tarjeta de Repositorio con crystal_pearl](../profile/themes/crystal_pearl/pin.svg) | `ocean_crimson`<br>![Tarjeta de Repositorio con ocean_crimson](../profile/themes/ocean_crimson/pin.svg) |
+| `sonic_onyx`<br>![Tarjeta de Repositorio con sonic_onyx](../profile/themes/sonic_onyx/pin.svg) | `sonic_copper`<br>![Tarjeta de Repositorio con sonic_copper](../profile/themes/sonic_copper/pin.svg) | `electric_emerald`<br>![Tarjeta de Repositorio con electric_emerald](../profile/themes/electric_emerald/pin.svg) |
+| `ocean_amethyst`<br>![Tarjeta de Repositorio con ocean_amethyst](../profile/themes/ocean_amethyst/pin.svg) | `forest_coral`<br>![Tarjeta de Repositorio con forest_coral](../profile/themes/forest_coral/pin.svg) | `quantum_platinum`<br>![Tarjeta de Repositorio con quantum_platinum](../profile/themes/quantum_platinum/pin.svg) |
+| `velvet_sapphire`<br>![Tarjeta de Repositorio con velvet_sapphire](../profile/themes/velvet_sapphire/pin.svg) | `twilight_quartz`<br>![Tarjeta de Repositorio con twilight_quartz](../profile/themes/twilight_quartz/pin.svg) | `retro_onyx`<br>![Tarjeta de Repositorio con retro_onyx](../profile/themes/retro_onyx/pin.svg) |
+| `dusk_gold`<br>![Tarjeta de Repositorio con dusk_gold](../profile/themes/dusk_gold/pin.svg) | `neon_bronze`<br>![Tarjeta de Repositorio con neon_bronze](../profile/themes/neon_bronze/pin.svg) | `cyber_amethyst`<br>![Tarjeta de Repositorio con cyber_amethyst](../profile/themes/cyber_amethyst/pin.svg) |
+| `stellar_ruby`<br>![Tarjeta de Repositorio con stellar_ruby](../profile/themes/stellar_ruby/pin.svg) | `cyber_ruby`<br>![Tarjeta de Repositorio con cyber_ruby](../profile/themes/cyber_ruby/pin.svg) | `stellar_gold`<br>![Tarjeta de Repositorio con stellar_gold](../profile/themes/stellar_gold/pin.svg) |
+| `cosmic_topaz`<br>![Tarjeta de Repositorio con cosmic_topaz](../profile/themes/cosmic_topaz/pin.svg) | `desert_amber`<br>![Tarjeta de Repositorio con desert_amber](../profile/themes/desert_amber/pin.svg) | `electric_sapphire`<br>![Tarjeta de Repositorio con electric_sapphire](../profile/themes/electric_sapphire/pin.svg) |
+| `ocean_emerald`<br>![Tarjeta de Repositorio con ocean_emerald](../profile/themes/ocean_emerald/pin.svg) | `dusk_bronze`<br>![Tarjeta de Repositorio con dusk_bronze](../profile/themes/dusk_bronze/pin.svg) | `cyber_indigo`<br>![Tarjeta de Repositorio con cyber_indigo](../profile/themes/cyber_indigo/pin.svg) |
+| `desert_silver`<br>![Tarjeta de Repositorio con desert_silver](../profile/themes/desert_silver/pin.svg) | `lunar_platinum`<br>![Tarjeta de Repositorio con lunar_platinum](../profile/themes/lunar_platinum/pin.svg) | `twilight_jade`<br>![Tarjeta de Repositorio con twilight_jade](../profile/themes/twilight_jade/pin.svg) |
+| `sonic_emerald`<br>![Tarjeta de Repositorio con sonic_emerald](../profile/themes/sonic_emerald/pin.svg) | `ocean_coral`<br>![Tarjeta de Repositorio con ocean_coral](../profile/themes/ocean_coral/pin.svg) | `cyber_quartz`<br>![Tarjeta de Repositorio con cyber_quartz](../profile/themes/cyber_quartz/pin.svg) |
+| `dawn_amber`<br>![Tarjeta de Repositorio con dawn_amber](../profile/themes/dawn_amber/pin.svg) | `electric_violet`<br>![Tarjeta de Repositorio con electric_violet](../profile/themes/electric_violet/pin.svg) | `dawn_ruby`<br>![Tarjeta de Repositorio con dawn_ruby](../profile/themes/dawn_ruby/pin.svg) |
+| `dusk_quartz`<br>![Tarjeta de Repositorio con dusk_quartz](../profile/themes/dusk_quartz/pin.svg) | `crystal_crimson`<br>![Tarjeta de Repositorio con crystal_crimson](../profile/themes/crystal_crimson/pin.svg) | `midnight_sapphire`<br>![Tarjeta de Repositorio con midnight_sapphire](../profile/themes/midnight_sapphire/pin.svg) |
+| `forest_platinum`<br>![Tarjeta de Repositorio con forest_platinum](../profile/themes/forest_platinum/pin.svg) | `neon_crimson`<br>![Tarjeta de Repositorio con neon_crimson](../profile/themes/neon_crimson/pin.svg) | `velvet_emerald`<br>![Tarjeta de Repositorio con velvet_emerald](../profile/themes/velvet_emerald/pin.svg) |
+| `dawn_silver`<br>![Tarjeta de Repositorio con dawn_silver](../profile/themes/dawn_silver/pin.svg) | `lunar_jade`<br>![Tarjeta de Repositorio con lunar_jade](../profile/themes/lunar_jade/pin.svg) | `solar_silver`<br>![Tarjeta de Repositorio con solar_silver](../profile/themes/solar_silver/pin.svg) |
+| `stellar_coral`<br>![Tarjeta de Repositorio con stellar_coral](../profile/themes/stellar_coral/pin.svg) | `retro_gold`<br>![Tarjeta de Repositorio con retro_gold](../profile/themes/retro_gold/pin.svg) | `cosmic_copper`<br>![Tarjeta de Repositorio con cosmic_copper](../profile/themes/cosmic_copper/pin.svg) |
+| `crystal_onyx`<br>![Tarjeta de Repositorio con crystal_onyx](../profile/themes/crystal_onyx/pin.svg) | `electric_coral`<br>![Tarjeta de Repositorio con electric_coral](../profile/themes/electric_coral/pin.svg) | `desert_gold`<br>![Tarjeta de Repositorio con desert_gold](../profile/themes/desert_gold/pin.svg) |
+| `pastel_ruby`<br>![Tarjeta de Repositorio con pastel_ruby](../profile/themes/pastel_ruby/pin.svg) | `pastel_amber`<br>![Tarjeta de Repositorio con pastel_amber](../profile/themes/pastel_amber/pin.svg) | `cosmic_sapphire`<br>![Tarjeta de Repositorio con cosmic_sapphire](../profile/themes/cosmic_sapphire/pin.svg) |
+| `neon_pearl`<br>![Tarjeta de Repositorio con neon_pearl](../profile/themes/neon_pearl/pin.svg) | `cyber_topaz`<br>![Tarjeta de Repositorio con cyber_topaz](../profile/themes/cyber_topaz/pin.svg) | `lunar_emerald`<br>![Tarjeta de Repositorio con lunar_emerald](../profile/themes/lunar_emerald/pin.svg) |
+| `retro_silver`<br>![Tarjeta de Repositorio con retro_silver](../profile/themes/retro_silver/pin.svg) | `twilight_ruby`<br>![Tarjeta de Repositorio con twilight_ruby](../profile/themes/twilight_ruby/pin.svg) | `ocean_titanium`<br>![Tarjeta de Repositorio con ocean_titanium](../profile/themes/ocean_titanium/pin.svg) |
+
+[↑ Volver a los temas](#temas-disponibles)
 
 ## Lenguajes Principales
 
-> Estos temas funcionan con nuestras cinco tarjetas: Tarjeta de Estadísticas, Tarjeta de Repositorio, Tarjeta de Gist, Tarjeta de Lenguajes Principales y Tarjeta de WakaTime.
-
 | | | |
-| :--: | :--: | :--: |
-| `default` ![default][default_lang] | `white` ![white][white_lang] | `transparent` ![transparent][transparent_lang] |
-| `shadow_red` ![shadow_red][shadow_red_lang] | `shadow_green` ![shadow_green][shadow_green_lang] | `shadow_blue` ![shadow_blue][shadow_blue_lang] |
-| `dark` ![dark][dark_lang] | `radical` ![radical][radical_lang] | `merko` ![merko][merko_lang] |
-| `gruvbox` ![gruvbox][gruvbox_lang] | `gruvbox_light` ![gruvbox_light][gruvbox_light_lang] | `tokyonight` ![tokyonight][tokyonight_lang] |
-| `onedark` ![onedark][onedark_lang] | `cobalt` ![cobalt][cobalt_lang] | `synthwave` ![synthwave][synthwave_lang] |
-| `highcontrast` ![highcontrast][highcontrast_lang] | `dracula` ![dracula][dracula_lang] | `prussian` ![prussian][prussian_lang] |
-| `monokai` ![monokai][monokai_lang] | `vue` ![vue][vue_lang] | `vue-dark` ![vue-dark][vue-dark_lang] |
-| `shades-of-purple` ![shades-of-purple][shades-of-purple_lang] | `nightowl` ![nightowl][nightowl_lang] | `buefy` ![buefy][buefy_lang] |
-| `blue-green` ![blue-green][blue-green_lang] | `algolia` ![algolia][algolia_lang] | `great-gatsby` ![great-gatsby][great-gatsby_lang] |
-| `darcula` ![darcula][darcula_lang] | `bear` ![bear][bear_lang] | `solarized-dark` ![solarized-dark][solarized-dark_lang] |
-| `solarized-light` ![solarized-light][solarized-light_lang] | `chartreuse-dark` ![chartreuse-dark][chartreuse-dark_lang] | `nord` ![nord][nord_lang] |
-| `gotham` ![gotham][gotham_lang] | `material-palenight` ![material-palenight][material-palenight_lang] | `graywhite` ![graywhite][graywhite_lang] |
-| `vision-friendly-dark` ![vision-friendly-dark][vision-friendly-dark_lang] | `ayu-mirage` ![ayu-mirage][ayu-mirage_lang] | `midnight-purple` ![midnight-purple][midnight-purple_lang] |
-| `calm` ![calm][calm_lang] | `flag-india` ![flag-india][flag-india_lang] | `omni` ![omni][omni_lang] |
-| `react` ![react][react_lang] | `jolly` ![jolly][jolly_lang] | `maroongold` ![maroongold][maroongold_lang] |
-| `yeblu` ![yeblu][yeblu_lang] | `blueberry` ![blueberry][blueberry_lang] | `slateorange` ![slateorange][slateorange_lang] |
-| `kacho_ga` ![kacho_ga][kacho_ga_lang] | `outrun` ![outrun][outrun_lang] | `ocean_dark` ![ocean_dark][ocean_dark_lang] |
-| `city_lights` ![city_lights][city_lights_lang] | `github_dark` ![github_dark][github_dark_lang] | `github_dark_dimmed` ![github_dark_dimmed][github_dark_dimmed_lang] |
-| `discord_old_blurple` ![discord_old_blurple][discord_old_blurple_lang] | `aura_dark` ![aura_dark][aura_dark_lang] | `panda` ![panda][panda_lang] |
-| `noctis_minimus` ![noctis_minimus][noctis_minimus_lang] | `cobalt2` ![cobalt2][cobalt2_lang] | `swift` ![swift][swift_lang] |
-| `aura` ![aura][aura_lang] | `apprentice` ![apprentice][apprentice_lang] | `moltack` ![moltack][moltack_lang] |
-| `codeSTACKr` ![codeSTACKr][codeSTACKr_lang] | `rose_pine` ![rose_pine][rose_pine_lang] | `catppuccin_latte` ![catppuccin_latte][catppuccin_latte_lang] |
-| `catppuccin_mocha` ![catppuccin_mocha][catppuccin_mocha_lang] | `date_night` ![date_night][date_night_lang] | `one_dark_pro` ![one_dark_pro][one_dark_pro_lang] |
-| `rose` ![rose][rose_lang] | `holi` ![holi][holi_lang] | `neon` ![neon][neon_lang] |
-| `blue_navy` ![blue_navy][blue_navy_lang] | `calm_pink` ![calm_pink][calm_pink_lang] | `ambient_gradient` ![ambient_gradient][ambient_gradient_lang] |
-| `neon_emerald` ![neon_emerald][neon_emerald_lang] | `sonic_platinum` ![sonic_platinum][sonic_platinum_lang] | `stellar_titanium` ![stellar_titanium][stellar_titanium_lang] |
-| `solar_coral` ![solar_coral][solar_coral_lang] | `twilight_silver` ![twilight_silver][twilight_silver_lang] | `stellar_crimson` ![stellar_crimson][stellar_crimson_lang] |
-| `pastel_bronze` ![pastel_bronze][pastel_bronze_lang] | `quantum_copper` ![quantum_copper][quantum_copper_lang] | `stellar_amber` ![stellar_amber][stellar_amber_lang] |
-| `cosmic_titanium` ![cosmic_titanium][cosmic_titanium_lang] | `stellar_platinum` ![stellar_platinum][stellar_platinum_lang] | `retro_coral` ![retro_coral][retro_coral_lang] |
-| `retro_platinum` ![retro_platinum][retro_platinum_lang] | `sonic_topaz` ![sonic_topaz][sonic_topaz_lang] | `velvet_amethyst` ![velvet_amethyst][velvet_amethyst_lang] |
-| `velvet_silver` ![velvet_silver][velvet_silver_lang] | `cosmic_onyx` ![cosmic_onyx][cosmic_onyx_lang] | `retro_amethyst` ![retro_amethyst][retro_amethyst_lang] |
-| `forest_topaz` ![forest_topaz][forest_topaz_lang] | `stellar_pearl` ![stellar_pearl][stellar_pearl_lang] | `solar_quartz` ![solar_quartz][solar_quartz_lang] |
-| `pastel_topaz` ![pastel_topaz][pastel_topaz_lang] | `twilight_pearl` ![twilight_pearl][twilight_pearl_lang] | `cyber_platinum` ![cyber_platinum][cyber_platinum_lang] |
-| `retro_amber` ![retro_amber][retro_amber_lang] | `solar_onyx` ![solar_onyx][solar_onyx_lang] | `retro_topaz` ![retro_topaz][retro_topaz_lang] |
-| `velvet_bronze` ![velvet_bronze][velvet_bronze_lang] | `electric_titanium` ![electric_titanium][electric_titanium_lang] | `stellar_quartz` ![stellar_quartz][stellar_quartz_lang] |
-| `midnight_bronze` ![midnight_bronze][midnight_bronze_lang] | `pastel_onyx` ![pastel_onyx][pastel_onyx_lang] | `dawn_emerald` ![dawn_emerald][dawn_emerald_lang] |
-| `dusk_sapphire` ![dusk_sapphire][dusk_sapphire_lang] | `dawn_jade` ![dawn_jade][dawn_jade_lang] | `stellar_bronze` ![stellar_bronze][stellar_bronze_lang] |
-| `forest_copper` ![forest_copper][forest_copper_lang] | `solar_bronze` ![solar_bronze][solar_bronze_lang] | `lunar_onyx` ![lunar_onyx][lunar_onyx_lang] |
-| `electric_amber` ![electric_amber][electric_amber_lang] | `retro_copper` ![retro_copper][retro_copper_lang] | `crystal_jade` ![crystal_jade][crystal_jade_lang] |
-| `dusk_onyx` ![dusk_onyx][dusk_onyx_lang] | `lunar_coral` ![lunar_coral][lunar_coral_lang] | `dusk_platinum` ![dusk_platinum][dusk_platinum_lang] |
-| `pastel_coral` ![pastel_coral][pastel_coral_lang] | `solar_indigo` ![solar_indigo][solar_indigo_lang] | `dawn_crimson` ![dawn_crimson][dawn_crimson_lang] |
-| `quantum_bronze` ![quantum_bronze][quantum_bronze_lang] | `cosmic_coral` ![cosmic_coral][cosmic_coral_lang] | `twilight_bronze` ![twilight_bronze][twilight_bronze_lang] |
-| `stellar_indigo` ![stellar_indigo][stellar_indigo_lang] | `ocean_onyx` ![ocean_onyx][ocean_onyx_lang] | `lunar_pearl` ![lunar_pearl][lunar_pearl_lang] |
-| `electric_jade` ![electric_jade][electric_jade_lang] | `dawn_platinum` ![dawn_platinum][dawn_platinum_lang] | `sonic_violet` ![sonic_violet][sonic_violet_lang] |
-| `cosmic_jade` ![cosmic_jade][cosmic_jade_lang] | `neon_platinum` ![neon_platinum][neon_platinum_lang] | `solar_platinum` ![solar_platinum][solar_platinum_lang] |
-| `electric_crimson` ![electric_crimson][electric_crimson_lang] | `midnight_jade` ![midnight_jade][midnight_jade_lang] | `pastel_jade` ![pastel_jade][pastel_jade_lang] |
-| `electric_quartz` ![electric_quartz][electric_quartz_lang] | `crystal_bronze` ![crystal_bronze][crystal_bronze_lang] | `ocean_violet` ![ocean_violet][ocean_violet_lang] |
-| `stellar_onyx` ![stellar_onyx][stellar_onyx_lang] | `forest_violet` ![forest_violet][forest_violet_lang] | `twilight_violet` ![twilight_violet][twilight_violet_lang] |
-| `cosmic_bronze` ![cosmic_bronze][cosmic_bronze_lang] | `dusk_pearl` ![dusk_pearl][dusk_pearl_lang] | `desert_jade` ![desert_jade][desert_jade_lang] |
-| `stellar_jade` ![stellar_jade][stellar_jade_lang] | `dawn_indigo` ![dawn_indigo][dawn_indigo_lang] | `twilight_coral` ![twilight_coral][twilight_coral_lang] |
-| `dawn_gold` ![dawn_gold][dawn_gold_lang] | `quantum_gold` ![quantum_gold][quantum_gold_lang] | `cyber_sapphire` ![cyber_sapphire][cyber_sapphire_lang] |
-| `retro_violet` ![retro_violet][retro_violet_lang] | `pastel_emerald` ![pastel_emerald][pastel_emerald_lang] | `cosmic_crimson` ![cosmic_crimson][cosmic_crimson_lang] |
-| `crystal_emerald` ![crystal_emerald][crystal_emerald_lang] | `cyber_silver` ![cyber_silver][cyber_silver_lang] | `crystal_titanium` ![crystal_titanium][crystal_titanium_lang] |
-| `midnight_ruby` ![midnight_ruby][midnight_ruby_lang] | `cyber_jade` ![cyber_jade][cyber_jade_lang] | `twilight_copper` ![twilight_copper][twilight_copper_lang] |
-| `cosmic_pearl` ![cosmic_pearl][cosmic_pearl_lang] | `lunar_sapphire` ![lunar_sapphire][lunar_sapphire_lang] | `retro_sapphire` ![retro_sapphire][retro_sapphire_lang] |
-| `velvet_topaz` ![velvet_topaz][velvet_topaz_lang] | `velvet_pearl` ![velvet_pearl][velvet_pearl_lang] | `electric_indigo` ![electric_indigo][electric_indigo_lang] |
-| `electric_gold` ![electric_gold][electric_gold_lang] | `forest_ruby` ![forest_ruby][forest_ruby_lang] | `cosmic_platinum` ![cosmic_platinum][cosmic_platinum_lang] |
-| `dawn_coral` ![dawn_coral][dawn_coral_lang] | `neon_jade` ![neon_jade][neon_jade_lang] | `lunar_crimson` ![lunar_crimson][lunar_crimson_lang] |
-| `forest_indigo` ![forest_indigo][forest_indigo_lang] | `twilight_topaz` ![twilight_topaz][twilight_topaz_lang] | `ocean_gold` ![ocean_gold][ocean_gold_lang] |
-| `ocean_quartz` ![ocean_quartz][ocean_quartz_lang] | `crystal_platinum` ![crystal_platinum][crystal_platinum_lang] | `lunar_bronze` ![lunar_bronze][lunar_bronze_lang] |
-| `retro_ruby` ![retro_ruby][retro_ruby_lang] | `retro_indigo` ![retro_indigo][retro_indigo_lang] | `crystal_sapphire` ![crystal_sapphire][crystal_sapphire_lang] |
-| `sonic_sapphire` ![sonic_sapphire][sonic_sapphire_lang] | `sonic_jade` ![sonic_jade][sonic_jade_lang] | `twilight_sapphire` ![twilight_sapphire][twilight_sapphire_lang] |
-| `cosmic_amber` ![cosmic_amber][cosmic_amber_lang] | `lunar_copper` ![lunar_copper][lunar_copper_lang] | `cosmic_violet` ![cosmic_violet][cosmic_violet_lang] |
-| `cyber_emerald` ![cyber_emerald][cyber_emerald_lang] | `velvet_ruby` ![velvet_ruby][velvet_ruby_lang] | `stellar_silver` ![stellar_silver][stellar_silver_lang] |
-| `forest_jade` ![forest_jade][forest_jade_lang] | `cosmic_emerald` ![cosmic_emerald][cosmic_emerald_lang] | `dusk_silver` ![dusk_silver][dusk_silver_lang] |
-| `forest_sapphire` ![forest_sapphire][forest_sapphire_lang] | `midnight_indigo` ![midnight_indigo][midnight_indigo_lang] | `desert_onyx` ![desert_onyx][desert_onyx_lang] |
-| `desert_amethyst` ![desert_amethyst][desert_amethyst_lang] | `dawn_onyx` ![dawn_onyx][dawn_onyx_lang] | `ocean_bronze` ![ocean_bronze][ocean_bronze_lang] |
-| `quantum_silver` ![quantum_silver][quantum_silver_lang] | `midnight_titanium` ![midnight_titanium][midnight_titanium_lang] | `ocean_indigo` ![ocean_indigo][ocean_indigo_lang] |
-| `electric_platinum` ![electric_platinum][electric_platinum_lang] | `velvet_copper` ![velvet_copper][velvet_copper_lang] | `neon_indigo` ![neon_indigo][neon_indigo_lang] |
-| `sonic_quartz` ![sonic_quartz][sonic_quartz_lang] | `velvet_jade` ![velvet_jade][velvet_jade_lang] | `dusk_crimson` ![dusk_crimson][dusk_crimson_lang] |
-| `dusk_violet` ![dusk_violet][dusk_violet_lang] | `velvet_indigo` ![velvet_indigo][velvet_indigo_lang] | `twilight_platinum` ![twilight_platinum][twilight_platinum_lang] |
-| `pastel_platinum` ![pastel_platinum][pastel_platinum_lang] | `twilight_onyx` ![twilight_onyx][twilight_onyx_lang] | `neon_violet` ![neon_violet][neon_violet_lang] |
-| `dawn_sapphire` ![dawn_sapphire][dawn_sapphire_lang] | `forest_emerald` ![forest_emerald][forest_emerald_lang] | `forest_crimson` ![forest_crimson][forest_crimson_lang] |
-| `crystal_pearl` ![crystal_pearl][crystal_pearl_lang] | `ocean_crimson` ![ocean_crimson][ocean_crimson_lang] | `sonic_onyx` ![sonic_onyx][sonic_onyx_lang] |
-| `sonic_copper` ![sonic_copper][sonic_copper_lang] | `electric_emerald` ![electric_emerald][electric_emerald_lang] | `ocean_amethyst` ![ocean_amethyst][ocean_amethyst_lang] |
-| `forest_coral` ![forest_coral][forest_coral_lang] | `quantum_platinum` ![quantum_platinum][quantum_platinum_lang] | `velvet_sapphire` ![velvet_sapphire][velvet_sapphire_lang] |
-| `twilight_quartz` ![twilight_quartz][twilight_quartz_lang] | `retro_onyx` ![retro_onyx][retro_onyx_lang] | `dusk_gold` ![dusk_gold][dusk_gold_lang] |
-| `neon_bronze` ![neon_bronze][neon_bronze_lang] | `cyber_amethyst` ![cyber_amethyst][cyber_amethyst_lang] | `stellar_ruby` ![stellar_ruby][stellar_ruby_lang] |
-| `cyber_ruby` ![cyber_ruby][cyber_ruby_lang] | `stellar_gold` ![stellar_gold][stellar_gold_lang] | `cosmic_topaz` ![cosmic_topaz][cosmic_topaz_lang] |
-| `desert_amber` ![desert_amber][desert_amber_lang] | `electric_sapphire` ![electric_sapphire][electric_sapphire_lang] | `ocean_emerald` ![ocean_emerald][ocean_emerald_lang] |
-| `dusk_bronze` ![dusk_bronze][dusk_bronze_lang] | `cyber_indigo` ![cyber_indigo][cyber_indigo_lang] | `desert_silver` ![desert_silver][desert_silver_lang] |
-| `lunar_platinum` ![lunar_platinum][lunar_platinum_lang] | `twilight_jade` ![twilight_jade][twilight_jade_lang] | `sonic_emerald` ![sonic_emerald][sonic_emerald_lang] |
-| `ocean_coral` ![ocean_coral][ocean_coral_lang] | `cyber_quartz` ![cyber_quartz][cyber_quartz_lang] | `dawn_amber` ![dawn_amber][dawn_amber_lang] |
-| `electric_violet` ![electric_violet][electric_violet_lang] | `dawn_ruby` ![dawn_ruby][dawn_ruby_lang] | `dusk_quartz` ![dusk_quartz][dusk_quartz_lang] |
-| `crystal_crimson` ![crystal_crimson][crystal_crimson_lang] | `midnight_sapphire` ![midnight_sapphire][midnight_sapphire_lang] | `forest_platinum` ![forest_platinum][forest_platinum_lang] |
-| `neon_crimson` ![neon_crimson][neon_crimson_lang] | `velvet_emerald` ![velvet_emerald][velvet_emerald_lang] | `dawn_silver` ![dawn_silver][dawn_silver_lang] |
-| `lunar_jade` ![lunar_jade][lunar_jade_lang] | `solar_silver` ![solar_silver][solar_silver_lang] | `stellar_coral` ![stellar_coral][stellar_coral_lang] |
-| `retro_gold` ![retro_gold][retro_gold_lang] | `cosmic_copper` ![cosmic_copper][cosmic_copper_lang] | `crystal_onyx` ![crystal_onyx][crystal_onyx_lang] |
-| `electric_coral` ![electric_coral][electric_coral_lang] | `desert_gold` ![desert_gold][desert_gold_lang] | `pastel_ruby` ![pastel_ruby][pastel_ruby_lang] |
-| `pastel_amber` ![pastel_amber][pastel_amber_lang] | `cosmic_sapphire` ![cosmic_sapphire][cosmic_sapphire_lang] | `neon_pearl` ![neon_pearl][neon_pearl_lang] |
-| `cyber_topaz` ![cyber_topaz][cyber_topaz_lang] | `lunar_emerald` ![lunar_emerald][lunar_emerald_lang] | `retro_silver` ![retro_silver][retro_silver_lang] |
-| `twilight_ruby` ![twilight_ruby][twilight_ruby_lang] | `ocean_titanium` ![ocean_titanium][ocean_titanium_lang] |  |
+| :---: | :---: | :---: |
+| `default`<br>![Lenguajes Principales con default](../profile/themes/default/top-langs.svg) | `white`<br>![Lenguajes Principales con white](../profile/themes/white/top-langs.svg) | `default_repocard`<br>![Lenguajes Principales con default_repocard](../profile/themes/default_repocard/top-langs.svg) |
+| `transparent`<br>![Lenguajes Principales con transparent](../profile/themes/transparent/top-langs.svg) | `shadow_red`<br>![Lenguajes Principales con shadow_red](../profile/themes/shadow_red/top-langs.svg) | `shadow_green`<br>![Lenguajes Principales con shadow_green](../profile/themes/shadow_green/top-langs.svg) |
+| `shadow_blue`<br>![Lenguajes Principales con shadow_blue](../profile/themes/shadow_blue/top-langs.svg) | `dark`<br>![Lenguajes Principales con dark](../profile/themes/dark/top-langs.svg) | `radical`<br>![Lenguajes Principales con radical](../profile/themes/radical/top-langs.svg) |
+| `merko`<br>![Lenguajes Principales con merko](../profile/themes/merko/top-langs.svg) | `gruvbox`<br>![Lenguajes Principales con gruvbox](../profile/themes/gruvbox/top-langs.svg) | `gruvbox_light`<br>![Lenguajes Principales con gruvbox_light](../profile/themes/gruvbox_light/top-langs.svg) |
+| `tokyonight`<br>![Lenguajes Principales con tokyonight](../profile/themes/tokyonight/top-langs.svg) | `onedark`<br>![Lenguajes Principales con onedark](../profile/themes/onedark/top-langs.svg) | `cobalt`<br>![Lenguajes Principales con cobalt](../profile/themes/cobalt/top-langs.svg) |
+| `synthwave`<br>![Lenguajes Principales con synthwave](../profile/themes/synthwave/top-langs.svg) | `highcontrast`<br>![Lenguajes Principales con highcontrast](../profile/themes/highcontrast/top-langs.svg) | `dracula`<br>![Lenguajes Principales con dracula](../profile/themes/dracula/top-langs.svg) |
+| `prussian`<br>![Lenguajes Principales con prussian](../profile/themes/prussian/top-langs.svg) | `monokai`<br>![Lenguajes Principales con monokai](../profile/themes/monokai/top-langs.svg) | `vue`<br>![Lenguajes Principales con vue](../profile/themes/vue/top-langs.svg) |
+| `vue-dark`<br>![Lenguajes Principales con vue-dark](../profile/themes/vue-dark/top-langs.svg) | `shades-of-purple`<br>![Lenguajes Principales con shades-of-purple](../profile/themes/shades-of-purple/top-langs.svg) | `nightowl`<br>![Lenguajes Principales con nightowl](../profile/themes/nightowl/top-langs.svg) |
+| `buefy`<br>![Lenguajes Principales con buefy](../profile/themes/buefy/top-langs.svg) | `blue-green`<br>![Lenguajes Principales con blue-green](../profile/themes/blue-green/top-langs.svg) | `algolia`<br>![Lenguajes Principales con algolia](../profile/themes/algolia/top-langs.svg) |
+| `great-gatsby`<br>![Lenguajes Principales con great-gatsby](../profile/themes/great-gatsby/top-langs.svg) | `darcula`<br>![Lenguajes Principales con darcula](../profile/themes/darcula/top-langs.svg) | `bear`<br>![Lenguajes Principales con bear](../profile/themes/bear/top-langs.svg) |
+| `solarized-dark`<br>![Lenguajes Principales con solarized-dark](../profile/themes/solarized-dark/top-langs.svg) | `solarized-light`<br>![Lenguajes Principales con solarized-light](../profile/themes/solarized-light/top-langs.svg) | `chartreuse-dark`<br>![Lenguajes Principales con chartreuse-dark](../profile/themes/chartreuse-dark/top-langs.svg) |
+| `nord`<br>![Lenguajes Principales con nord](../profile/themes/nord/top-langs.svg) | `gotham`<br>![Lenguajes Principales con gotham](../profile/themes/gotham/top-langs.svg) | `material-palenight`<br>![Lenguajes Principales con material-palenight](../profile/themes/material-palenight/top-langs.svg) |
+| `graywhite`<br>![Lenguajes Principales con graywhite](../profile/themes/graywhite/top-langs.svg) | `vision-friendly-dark`<br>![Lenguajes Principales con vision-friendly-dark](../profile/themes/vision-friendly-dark/top-langs.svg) | `ayu-mirage`<br>![Lenguajes Principales con ayu-mirage](../profile/themes/ayu-mirage/top-langs.svg) |
+| `midnight-purple`<br>![Lenguajes Principales con midnight-purple](../profile/themes/midnight-purple/top-langs.svg) | `calm`<br>![Lenguajes Principales con calm](../profile/themes/calm/top-langs.svg) | `flag-india`<br>![Lenguajes Principales con flag-india](../profile/themes/flag-india/top-langs.svg) |
+| `omni`<br>![Lenguajes Principales con omni](../profile/themes/omni/top-langs.svg) | `react`<br>![Lenguajes Principales con react](../profile/themes/react/top-langs.svg) | `jolly`<br>![Lenguajes Principales con jolly](../profile/themes/jolly/top-langs.svg) |
+| `maroongold`<br>![Lenguajes Principales con maroongold](../profile/themes/maroongold/top-langs.svg) | `yeblu`<br>![Lenguajes Principales con yeblu](../profile/themes/yeblu/top-langs.svg) | `blueberry`<br>![Lenguajes Principales con blueberry](../profile/themes/blueberry/top-langs.svg) |
+| `slateorange`<br>![Lenguajes Principales con slateorange](../profile/themes/slateorange/top-langs.svg) | `kacho_ga`<br>![Lenguajes Principales con kacho_ga](../profile/themes/kacho_ga/top-langs.svg) | `outrun`<br>![Lenguajes Principales con outrun](../profile/themes/outrun/top-langs.svg) |
+| `ocean_dark`<br>![Lenguajes Principales con ocean_dark](../profile/themes/ocean_dark/top-langs.svg) | `city_lights`<br>![Lenguajes Principales con city_lights](../profile/themes/city_lights/top-langs.svg) | `github_dark`<br>![Lenguajes Principales con github_dark](../profile/themes/github_dark/top-langs.svg) |
+| `github_dark_dimmed`<br>![Lenguajes Principales con github_dark_dimmed](../profile/themes/github_dark_dimmed/top-langs.svg) | `discord_old_blurple`<br>![Lenguajes Principales con discord_old_blurple](../profile/themes/discord_old_blurple/top-langs.svg) | `aura_dark`<br>![Lenguajes Principales con aura_dark](../profile/themes/aura_dark/top-langs.svg) |
+| `panda`<br>![Lenguajes Principales con panda](../profile/themes/panda/top-langs.svg) | `noctis_minimus`<br>![Lenguajes Principales con noctis_minimus](../profile/themes/noctis_minimus/top-langs.svg) | `cobalt2`<br>![Lenguajes Principales con cobalt2](../profile/themes/cobalt2/top-langs.svg) |
+| `swift`<br>![Lenguajes Principales con swift](../profile/themes/swift/top-langs.svg) | `aura`<br>![Lenguajes Principales con aura](../profile/themes/aura/top-langs.svg) | `apprentice`<br>![Lenguajes Principales con apprentice](../profile/themes/apprentice/top-langs.svg) |
+| `moltack`<br>![Lenguajes Principales con moltack](../profile/themes/moltack/top-langs.svg) | `codeSTACKr`<br>![Lenguajes Principales con codeSTACKr](../profile/themes/codeSTACKr/top-langs.svg) | `rose_pine`<br>![Lenguajes Principales con rose_pine](../profile/themes/rose_pine/top-langs.svg) |
+| `catppuccin_latte`<br>![Lenguajes Principales con catppuccin_latte](../profile/themes/catppuccin_latte/top-langs.svg) | `catppuccin_mocha`<br>![Lenguajes Principales con catppuccin_mocha](../profile/themes/catppuccin_mocha/top-langs.svg) | `date_night`<br>![Lenguajes Principales con date_night](../profile/themes/date_night/top-langs.svg) |
+| `one_dark_pro`<br>![Lenguajes Principales con one_dark_pro](../profile/themes/one_dark_pro/top-langs.svg) | `rose`<br>![Lenguajes Principales con rose](../profile/themes/rose/top-langs.svg) | `holi`<br>![Lenguajes Principales con holi](../profile/themes/holi/top-langs.svg) |
+| `neon`<br>![Lenguajes Principales con neon](../profile/themes/neon/top-langs.svg) | `blue_navy`<br>![Lenguajes Principales con blue_navy](../profile/themes/blue_navy/top-langs.svg) | `calm_pink`<br>![Lenguajes Principales con calm_pink](../profile/themes/calm_pink/top-langs.svg) |
+| `ambient_gradient`<br>![Lenguajes Principales con ambient_gradient](../profile/themes/ambient_gradient/top-langs.svg) | `neon_emerald`<br>![Lenguajes Principales con neon_emerald](../profile/themes/neon_emerald/top-langs.svg) | `sonic_platinum`<br>![Lenguajes Principales con sonic_platinum](../profile/themes/sonic_platinum/top-langs.svg) |
+| `stellar_titanium`<br>![Lenguajes Principales con stellar_titanium](../profile/themes/stellar_titanium/top-langs.svg) | `solar_coral`<br>![Lenguajes Principales con solar_coral](../profile/themes/solar_coral/top-langs.svg) | `twilight_silver`<br>![Lenguajes Principales con twilight_silver](../profile/themes/twilight_silver/top-langs.svg) |
+| `stellar_crimson`<br>![Lenguajes Principales con stellar_crimson](../profile/themes/stellar_crimson/top-langs.svg) | `pastel_bronze`<br>![Lenguajes Principales con pastel_bronze](../profile/themes/pastel_bronze/top-langs.svg) | `quantum_copper`<br>![Lenguajes Principales con quantum_copper](../profile/themes/quantum_copper/top-langs.svg) |
+| `stellar_amber`<br>![Lenguajes Principales con stellar_amber](../profile/themes/stellar_amber/top-langs.svg) | `cosmic_titanium`<br>![Lenguajes Principales con cosmic_titanium](../profile/themes/cosmic_titanium/top-langs.svg) | `stellar_platinum`<br>![Lenguajes Principales con stellar_platinum](../profile/themes/stellar_platinum/top-langs.svg) |
+| `retro_coral`<br>![Lenguajes Principales con retro_coral](../profile/themes/retro_coral/top-langs.svg) | `retro_platinum`<br>![Lenguajes Principales con retro_platinum](../profile/themes/retro_platinum/top-langs.svg) | `sonic_topaz`<br>![Lenguajes Principales con sonic_topaz](../profile/themes/sonic_topaz/top-langs.svg) |
+| `velvet_amethyst`<br>![Lenguajes Principales con velvet_amethyst](../profile/themes/velvet_amethyst/top-langs.svg) | `velvet_silver`<br>![Lenguajes Principales con velvet_silver](../profile/themes/velvet_silver/top-langs.svg) | `cosmic_onyx`<br>![Lenguajes Principales con cosmic_onyx](../profile/themes/cosmic_onyx/top-langs.svg) |
+| `retro_amethyst`<br>![Lenguajes Principales con retro_amethyst](../profile/themes/retro_amethyst/top-langs.svg) | `forest_topaz`<br>![Lenguajes Principales con forest_topaz](../profile/themes/forest_topaz/top-langs.svg) | `stellar_pearl`<br>![Lenguajes Principales con stellar_pearl](../profile/themes/stellar_pearl/top-langs.svg) |
+| `solar_quartz`<br>![Lenguajes Principales con solar_quartz](../profile/themes/solar_quartz/top-langs.svg) | `pastel_topaz`<br>![Lenguajes Principales con pastel_topaz](../profile/themes/pastel_topaz/top-langs.svg) | `twilight_pearl`<br>![Lenguajes Principales con twilight_pearl](../profile/themes/twilight_pearl/top-langs.svg) |
+| `cyber_platinum`<br>![Lenguajes Principales con cyber_platinum](../profile/themes/cyber_platinum/top-langs.svg) | `retro_amber`<br>![Lenguajes Principales con retro_amber](../profile/themes/retro_amber/top-langs.svg) | `solar_onyx`<br>![Lenguajes Principales con solar_onyx](../profile/themes/solar_onyx/top-langs.svg) |
+| `retro_topaz`<br>![Lenguajes Principales con retro_topaz](../profile/themes/retro_topaz/top-langs.svg) | `velvet_bronze`<br>![Lenguajes Principales con velvet_bronze](../profile/themes/velvet_bronze/top-langs.svg) | `electric_titanium`<br>![Lenguajes Principales con electric_titanium](../profile/themes/electric_titanium/top-langs.svg) |
+| `stellar_quartz`<br>![Lenguajes Principales con stellar_quartz](../profile/themes/stellar_quartz/top-langs.svg) | `midnight_bronze`<br>![Lenguajes Principales con midnight_bronze](../profile/themes/midnight_bronze/top-langs.svg) | `pastel_onyx`<br>![Lenguajes Principales con pastel_onyx](../profile/themes/pastel_onyx/top-langs.svg) |
+| `dawn_emerald`<br>![Lenguajes Principales con dawn_emerald](../profile/themes/dawn_emerald/top-langs.svg) | `dusk_sapphire`<br>![Lenguajes Principales con dusk_sapphire](../profile/themes/dusk_sapphire/top-langs.svg) | `dawn_jade`<br>![Lenguajes Principales con dawn_jade](../profile/themes/dawn_jade/top-langs.svg) |
+| `stellar_bronze`<br>![Lenguajes Principales con stellar_bronze](../profile/themes/stellar_bronze/top-langs.svg) | `forest_copper`<br>![Lenguajes Principales con forest_copper](../profile/themes/forest_copper/top-langs.svg) | `solar_bronze`<br>![Lenguajes Principales con solar_bronze](../profile/themes/solar_bronze/top-langs.svg) |
+| `lunar_onyx`<br>![Lenguajes Principales con lunar_onyx](../profile/themes/lunar_onyx/top-langs.svg) | `electric_amber`<br>![Lenguajes Principales con electric_amber](../profile/themes/electric_amber/top-langs.svg) | `retro_copper`<br>![Lenguajes Principales con retro_copper](../profile/themes/retro_copper/top-langs.svg) |
+| `crystal_jade`<br>![Lenguajes Principales con crystal_jade](../profile/themes/crystal_jade/top-langs.svg) | `dusk_onyx`<br>![Lenguajes Principales con dusk_onyx](../profile/themes/dusk_onyx/top-langs.svg) | `lunar_coral`<br>![Lenguajes Principales con lunar_coral](../profile/themes/lunar_coral/top-langs.svg) |
+| `dusk_platinum`<br>![Lenguajes Principales con dusk_platinum](../profile/themes/dusk_platinum/top-langs.svg) | `pastel_coral`<br>![Lenguajes Principales con pastel_coral](../profile/themes/pastel_coral/top-langs.svg) | `solar_indigo`<br>![Lenguajes Principales con solar_indigo](../profile/themes/solar_indigo/top-langs.svg) |
+| `dawn_crimson`<br>![Lenguajes Principales con dawn_crimson](../profile/themes/dawn_crimson/top-langs.svg) | `quantum_bronze`<br>![Lenguajes Principales con quantum_bronze](../profile/themes/quantum_bronze/top-langs.svg) | `cosmic_coral`<br>![Lenguajes Principales con cosmic_coral](../profile/themes/cosmic_coral/top-langs.svg) |
+| `twilight_bronze`<br>![Lenguajes Principales con twilight_bronze](../profile/themes/twilight_bronze/top-langs.svg) | `stellar_indigo`<br>![Lenguajes Principales con stellar_indigo](../profile/themes/stellar_indigo/top-langs.svg) | `ocean_onyx`<br>![Lenguajes Principales con ocean_onyx](../profile/themes/ocean_onyx/top-langs.svg) |
+| `lunar_pearl`<br>![Lenguajes Principales con lunar_pearl](../profile/themes/lunar_pearl/top-langs.svg) | `electric_jade`<br>![Lenguajes Principales con electric_jade](../profile/themes/electric_jade/top-langs.svg) | `dawn_platinum`<br>![Lenguajes Principales con dawn_platinum](../profile/themes/dawn_platinum/top-langs.svg) |
+| `sonic_violet`<br>![Lenguajes Principales con sonic_violet](../profile/themes/sonic_violet/top-langs.svg) | `cosmic_jade`<br>![Lenguajes Principales con cosmic_jade](../profile/themes/cosmic_jade/top-langs.svg) | `neon_platinum`<br>![Lenguajes Principales con neon_platinum](../profile/themes/neon_platinum/top-langs.svg) |
+| `solar_platinum`<br>![Lenguajes Principales con solar_platinum](../profile/themes/solar_platinum/top-langs.svg) | `electric_crimson`<br>![Lenguajes Principales con electric_crimson](../profile/themes/electric_crimson/top-langs.svg) | `midnight_jade`<br>![Lenguajes Principales con midnight_jade](../profile/themes/midnight_jade/top-langs.svg) |
+| `pastel_jade`<br>![Lenguajes Principales con pastel_jade](../profile/themes/pastel_jade/top-langs.svg) | `electric_quartz`<br>![Lenguajes Principales con electric_quartz](../profile/themes/electric_quartz/top-langs.svg) | `crystal_bronze`<br>![Lenguajes Principales con crystal_bronze](../profile/themes/crystal_bronze/top-langs.svg) |
+| `ocean_violet`<br>![Lenguajes Principales con ocean_violet](../profile/themes/ocean_violet/top-langs.svg) | `stellar_onyx`<br>![Lenguajes Principales con stellar_onyx](../profile/themes/stellar_onyx/top-langs.svg) | `forest_violet`<br>![Lenguajes Principales con forest_violet](../profile/themes/forest_violet/top-langs.svg) |
+| `twilight_violet`<br>![Lenguajes Principales con twilight_violet](../profile/themes/twilight_violet/top-langs.svg) | `cosmic_bronze`<br>![Lenguajes Principales con cosmic_bronze](../profile/themes/cosmic_bronze/top-langs.svg) | `dusk_pearl`<br>![Lenguajes Principales con dusk_pearl](../profile/themes/dusk_pearl/top-langs.svg) |
+| `desert_jade`<br>![Lenguajes Principales con desert_jade](../profile/themes/desert_jade/top-langs.svg) | `stellar_jade`<br>![Lenguajes Principales con stellar_jade](../profile/themes/stellar_jade/top-langs.svg) | `dawn_indigo`<br>![Lenguajes Principales con dawn_indigo](../profile/themes/dawn_indigo/top-langs.svg) |
+| `twilight_coral`<br>![Lenguajes Principales con twilight_coral](../profile/themes/twilight_coral/top-langs.svg) | `dawn_gold`<br>![Lenguajes Principales con dawn_gold](../profile/themes/dawn_gold/top-langs.svg) | `quantum_gold`<br>![Lenguajes Principales con quantum_gold](../profile/themes/quantum_gold/top-langs.svg) |
+| `cyber_sapphire`<br>![Lenguajes Principales con cyber_sapphire](../profile/themes/cyber_sapphire/top-langs.svg) | `retro_violet`<br>![Lenguajes Principales con retro_violet](../profile/themes/retro_violet/top-langs.svg) | `pastel_emerald`<br>![Lenguajes Principales con pastel_emerald](../profile/themes/pastel_emerald/top-langs.svg) |
+| `cosmic_crimson`<br>![Lenguajes Principales con cosmic_crimson](../profile/themes/cosmic_crimson/top-langs.svg) | `crystal_emerald`<br>![Lenguajes Principales con crystal_emerald](../profile/themes/crystal_emerald/top-langs.svg) | `cyber_silver`<br>![Lenguajes Principales con cyber_silver](../profile/themes/cyber_silver/top-langs.svg) |
+| `crystal_titanium`<br>![Lenguajes Principales con crystal_titanium](../profile/themes/crystal_titanium/top-langs.svg) | `midnight_ruby`<br>![Lenguajes Principales con midnight_ruby](../profile/themes/midnight_ruby/top-langs.svg) | `cyber_jade`<br>![Lenguajes Principales con cyber_jade](../profile/themes/cyber_jade/top-langs.svg) |
+| `twilight_copper`<br>![Lenguajes Principales con twilight_copper](../profile/themes/twilight_copper/top-langs.svg) | `cosmic_pearl`<br>![Lenguajes Principales con cosmic_pearl](../profile/themes/cosmic_pearl/top-langs.svg) | `lunar_sapphire`<br>![Lenguajes Principales con lunar_sapphire](../profile/themes/lunar_sapphire/top-langs.svg) |
+| `retro_sapphire`<br>![Lenguajes Principales con retro_sapphire](../profile/themes/retro_sapphire/top-langs.svg) | `velvet_topaz`<br>![Lenguajes Principales con velvet_topaz](../profile/themes/velvet_topaz/top-langs.svg) | `velvet_pearl`<br>![Lenguajes Principales con velvet_pearl](../profile/themes/velvet_pearl/top-langs.svg) |
+| `electric_indigo`<br>![Lenguajes Principales con electric_indigo](../profile/themes/electric_indigo/top-langs.svg) | `electric_gold`<br>![Lenguajes Principales con electric_gold](../profile/themes/electric_gold/top-langs.svg) | `forest_ruby`<br>![Lenguajes Principales con forest_ruby](../profile/themes/forest_ruby/top-langs.svg) |
+| `cosmic_platinum`<br>![Lenguajes Principales con cosmic_platinum](../profile/themes/cosmic_platinum/top-langs.svg) | `dawn_coral`<br>![Lenguajes Principales con dawn_coral](../profile/themes/dawn_coral/top-langs.svg) | `neon_jade`<br>![Lenguajes Principales con neon_jade](../profile/themes/neon_jade/top-langs.svg) |
+| `lunar_crimson`<br>![Lenguajes Principales con lunar_crimson](../profile/themes/lunar_crimson/top-langs.svg) | `forest_indigo`<br>![Lenguajes Principales con forest_indigo](../profile/themes/forest_indigo/top-langs.svg) | `twilight_topaz`<br>![Lenguajes Principales con twilight_topaz](../profile/themes/twilight_topaz/top-langs.svg) |
+| `ocean_gold`<br>![Lenguajes Principales con ocean_gold](../profile/themes/ocean_gold/top-langs.svg) | `ocean_quartz`<br>![Lenguajes Principales con ocean_quartz](../profile/themes/ocean_quartz/top-langs.svg) | `crystal_platinum`<br>![Lenguajes Principales con crystal_platinum](../profile/themes/crystal_platinum/top-langs.svg) |
+| `lunar_bronze`<br>![Lenguajes Principales con lunar_bronze](../profile/themes/lunar_bronze/top-langs.svg) | `retro_ruby`<br>![Lenguajes Principales con retro_ruby](../profile/themes/retro_ruby/top-langs.svg) | `retro_indigo`<br>![Lenguajes Principales con retro_indigo](../profile/themes/retro_indigo/top-langs.svg) |
+| `crystal_sapphire`<br>![Lenguajes Principales con crystal_sapphire](../profile/themes/crystal_sapphire/top-langs.svg) | `sonic_sapphire`<br>![Lenguajes Principales con sonic_sapphire](../profile/themes/sonic_sapphire/top-langs.svg) | `sonic_jade`<br>![Lenguajes Principales con sonic_jade](../profile/themes/sonic_jade/top-langs.svg) |
+| `twilight_sapphire`<br>![Lenguajes Principales con twilight_sapphire](../profile/themes/twilight_sapphire/top-langs.svg) | `cosmic_amber`<br>![Lenguajes Principales con cosmic_amber](../profile/themes/cosmic_amber/top-langs.svg) | `lunar_copper`<br>![Lenguajes Principales con lunar_copper](../profile/themes/lunar_copper/top-langs.svg) |
+| `cosmic_violet`<br>![Lenguajes Principales con cosmic_violet](../profile/themes/cosmic_violet/top-langs.svg) | `cyber_emerald`<br>![Lenguajes Principales con cyber_emerald](../profile/themes/cyber_emerald/top-langs.svg) | `velvet_ruby`<br>![Lenguajes Principales con velvet_ruby](../profile/themes/velvet_ruby/top-langs.svg) |
+| `stellar_silver`<br>![Lenguajes Principales con stellar_silver](../profile/themes/stellar_silver/top-langs.svg) | `forest_jade`<br>![Lenguajes Principales con forest_jade](../profile/themes/forest_jade/top-langs.svg) | `cosmic_emerald`<br>![Lenguajes Principales con cosmic_emerald](../profile/themes/cosmic_emerald/top-langs.svg) |
+| `dusk_silver`<br>![Lenguajes Principales con dusk_silver](../profile/themes/dusk_silver/top-langs.svg) | `forest_sapphire`<br>![Lenguajes Principales con forest_sapphire](../profile/themes/forest_sapphire/top-langs.svg) | `midnight_indigo`<br>![Lenguajes Principales con midnight_indigo](../profile/themes/midnight_indigo/top-langs.svg) |
+| `desert_onyx`<br>![Lenguajes Principales con desert_onyx](../profile/themes/desert_onyx/top-langs.svg) | `desert_amethyst`<br>![Lenguajes Principales con desert_amethyst](../profile/themes/desert_amethyst/top-langs.svg) | `dawn_onyx`<br>![Lenguajes Principales con dawn_onyx](../profile/themes/dawn_onyx/top-langs.svg) |
+| `ocean_bronze`<br>![Lenguajes Principales con ocean_bronze](../profile/themes/ocean_bronze/top-langs.svg) | `quantum_silver`<br>![Lenguajes Principales con quantum_silver](../profile/themes/quantum_silver/top-langs.svg) | `midnight_titanium`<br>![Lenguajes Principales con midnight_titanium](../profile/themes/midnight_titanium/top-langs.svg) |
+| `ocean_indigo`<br>![Lenguajes Principales con ocean_indigo](../profile/themes/ocean_indigo/top-langs.svg) | `electric_platinum`<br>![Lenguajes Principales con electric_platinum](../profile/themes/electric_platinum/top-langs.svg) | `velvet_copper`<br>![Lenguajes Principales con velvet_copper](../profile/themes/velvet_copper/top-langs.svg) |
+| `neon_indigo`<br>![Lenguajes Principales con neon_indigo](../profile/themes/neon_indigo/top-langs.svg) | `sonic_quartz`<br>![Lenguajes Principales con sonic_quartz](../profile/themes/sonic_quartz/top-langs.svg) | `velvet_jade`<br>![Lenguajes Principales con velvet_jade](../profile/themes/velvet_jade/top-langs.svg) |
+| `dusk_crimson`<br>![Lenguajes Principales con dusk_crimson](../profile/themes/dusk_crimson/top-langs.svg) | `dusk_violet`<br>![Lenguajes Principales con dusk_violet](../profile/themes/dusk_violet/top-langs.svg) | `velvet_indigo`<br>![Lenguajes Principales con velvet_indigo](../profile/themes/velvet_indigo/top-langs.svg) |
+| `twilight_platinum`<br>![Lenguajes Principales con twilight_platinum](../profile/themes/twilight_platinum/top-langs.svg) | `pastel_platinum`<br>![Lenguajes Principales con pastel_platinum](../profile/themes/pastel_platinum/top-langs.svg) | `twilight_onyx`<br>![Lenguajes Principales con twilight_onyx](../profile/themes/twilight_onyx/top-langs.svg) |
+| `neon_violet`<br>![Lenguajes Principales con neon_violet](../profile/themes/neon_violet/top-langs.svg) | `dawn_sapphire`<br>![Lenguajes Principales con dawn_sapphire](../profile/themes/dawn_sapphire/top-langs.svg) | `forest_emerald`<br>![Lenguajes Principales con forest_emerald](../profile/themes/forest_emerald/top-langs.svg) |
+| `forest_crimson`<br>![Lenguajes Principales con forest_crimson](../profile/themes/forest_crimson/top-langs.svg) | `crystal_pearl`<br>![Lenguajes Principales con crystal_pearl](../profile/themes/crystal_pearl/top-langs.svg) | `ocean_crimson`<br>![Lenguajes Principales con ocean_crimson](../profile/themes/ocean_crimson/top-langs.svg) |
+| `sonic_onyx`<br>![Lenguajes Principales con sonic_onyx](../profile/themes/sonic_onyx/top-langs.svg) | `sonic_copper`<br>![Lenguajes Principales con sonic_copper](../profile/themes/sonic_copper/top-langs.svg) | `electric_emerald`<br>![Lenguajes Principales con electric_emerald](../profile/themes/electric_emerald/top-langs.svg) |
+| `ocean_amethyst`<br>![Lenguajes Principales con ocean_amethyst](../profile/themes/ocean_amethyst/top-langs.svg) | `forest_coral`<br>![Lenguajes Principales con forest_coral](../profile/themes/forest_coral/top-langs.svg) | `quantum_platinum`<br>![Lenguajes Principales con quantum_platinum](../profile/themes/quantum_platinum/top-langs.svg) |
+| `velvet_sapphire`<br>![Lenguajes Principales con velvet_sapphire](../profile/themes/velvet_sapphire/top-langs.svg) | `twilight_quartz`<br>![Lenguajes Principales con twilight_quartz](../profile/themes/twilight_quartz/top-langs.svg) | `retro_onyx`<br>![Lenguajes Principales con retro_onyx](../profile/themes/retro_onyx/top-langs.svg) |
+| `dusk_gold`<br>![Lenguajes Principales con dusk_gold](../profile/themes/dusk_gold/top-langs.svg) | `neon_bronze`<br>![Lenguajes Principales con neon_bronze](../profile/themes/neon_bronze/top-langs.svg) | `cyber_amethyst`<br>![Lenguajes Principales con cyber_amethyst](../profile/themes/cyber_amethyst/top-langs.svg) |
+| `stellar_ruby`<br>![Lenguajes Principales con stellar_ruby](../profile/themes/stellar_ruby/top-langs.svg) | `cyber_ruby`<br>![Lenguajes Principales con cyber_ruby](../profile/themes/cyber_ruby/top-langs.svg) | `stellar_gold`<br>![Lenguajes Principales con stellar_gold](../profile/themes/stellar_gold/top-langs.svg) |
+| `cosmic_topaz`<br>![Lenguajes Principales con cosmic_topaz](../profile/themes/cosmic_topaz/top-langs.svg) | `desert_amber`<br>![Lenguajes Principales con desert_amber](../profile/themes/desert_amber/top-langs.svg) | `electric_sapphire`<br>![Lenguajes Principales con electric_sapphire](../profile/themes/electric_sapphire/top-langs.svg) |
+| `ocean_emerald`<br>![Lenguajes Principales con ocean_emerald](../profile/themes/ocean_emerald/top-langs.svg) | `dusk_bronze`<br>![Lenguajes Principales con dusk_bronze](../profile/themes/dusk_bronze/top-langs.svg) | `cyber_indigo`<br>![Lenguajes Principales con cyber_indigo](../profile/themes/cyber_indigo/top-langs.svg) |
+| `desert_silver`<br>![Lenguajes Principales con desert_silver](../profile/themes/desert_silver/top-langs.svg) | `lunar_platinum`<br>![Lenguajes Principales con lunar_platinum](../profile/themes/lunar_platinum/top-langs.svg) | `twilight_jade`<br>![Lenguajes Principales con twilight_jade](../profile/themes/twilight_jade/top-langs.svg) |
+| `sonic_emerald`<br>![Lenguajes Principales con sonic_emerald](../profile/themes/sonic_emerald/top-langs.svg) | `ocean_coral`<br>![Lenguajes Principales con ocean_coral](../profile/themes/ocean_coral/top-langs.svg) | `cyber_quartz`<br>![Lenguajes Principales con cyber_quartz](../profile/themes/cyber_quartz/top-langs.svg) |
+| `dawn_amber`<br>![Lenguajes Principales con dawn_amber](../profile/themes/dawn_amber/top-langs.svg) | `electric_violet`<br>![Lenguajes Principales con electric_violet](../profile/themes/electric_violet/top-langs.svg) | `dawn_ruby`<br>![Lenguajes Principales con dawn_ruby](../profile/themes/dawn_ruby/top-langs.svg) |
+| `dusk_quartz`<br>![Lenguajes Principales con dusk_quartz](../profile/themes/dusk_quartz/top-langs.svg) | `crystal_crimson`<br>![Lenguajes Principales con crystal_crimson](../profile/themes/crystal_crimson/top-langs.svg) | `midnight_sapphire`<br>![Lenguajes Principales con midnight_sapphire](../profile/themes/midnight_sapphire/top-langs.svg) |
+| `forest_platinum`<br>![Lenguajes Principales con forest_platinum](../profile/themes/forest_platinum/top-langs.svg) | `neon_crimson`<br>![Lenguajes Principales con neon_crimson](../profile/themes/neon_crimson/top-langs.svg) | `velvet_emerald`<br>![Lenguajes Principales con velvet_emerald](../profile/themes/velvet_emerald/top-langs.svg) |
+| `dawn_silver`<br>![Lenguajes Principales con dawn_silver](../profile/themes/dawn_silver/top-langs.svg) | `lunar_jade`<br>![Lenguajes Principales con lunar_jade](../profile/themes/lunar_jade/top-langs.svg) | `solar_silver`<br>![Lenguajes Principales con solar_silver](../profile/themes/solar_silver/top-langs.svg) |
+| `stellar_coral`<br>![Lenguajes Principales con stellar_coral](../profile/themes/stellar_coral/top-langs.svg) | `retro_gold`<br>![Lenguajes Principales con retro_gold](../profile/themes/retro_gold/top-langs.svg) | `cosmic_copper`<br>![Lenguajes Principales con cosmic_copper](../profile/themes/cosmic_copper/top-langs.svg) |
+| `crystal_onyx`<br>![Lenguajes Principales con crystal_onyx](../profile/themes/crystal_onyx/top-langs.svg) | `electric_coral`<br>![Lenguajes Principales con electric_coral](../profile/themes/electric_coral/top-langs.svg) | `desert_gold`<br>![Lenguajes Principales con desert_gold](../profile/themes/desert_gold/top-langs.svg) |
+| `pastel_ruby`<br>![Lenguajes Principales con pastel_ruby](../profile/themes/pastel_ruby/top-langs.svg) | `pastel_amber`<br>![Lenguajes Principales con pastel_amber](../profile/themes/pastel_amber/top-langs.svg) | `cosmic_sapphire`<br>![Lenguajes Principales con cosmic_sapphire](../profile/themes/cosmic_sapphire/top-langs.svg) |
+| `neon_pearl`<br>![Lenguajes Principales con neon_pearl](../profile/themes/neon_pearl/top-langs.svg) | `cyber_topaz`<br>![Lenguajes Principales con cyber_topaz](../profile/themes/cyber_topaz/top-langs.svg) | `lunar_emerald`<br>![Lenguajes Principales con lunar_emerald](../profile/themes/lunar_emerald/top-langs.svg) |
+| `retro_silver`<br>![Lenguajes Principales con retro_silver](../profile/themes/retro_silver/top-langs.svg) | `twilight_ruby`<br>![Lenguajes Principales con twilight_ruby](../profile/themes/twilight_ruby/top-langs.svg) | `ocean_titanium`<br>![Lenguajes Principales con ocean_titanium](../profile/themes/ocean_titanium/top-langs.svg) |
+
+[↑ Volver a los temas](#temas-disponibles)
 
 ## WakaTime
 
-> Estos temas funcionan con nuestras cinco tarjetas: Tarjeta de Estadísticas, Tarjeta de Repositorio, Tarjeta de Gist, Tarjeta de Lenguajes Principales y Tarjeta de WakaTime.
-
 | | | |
-| :--: | :--: | :--: |
-| `default` ![default][default_waka] | `white` ![white][white_waka] | `transparent` ![transparent][transparent_waka] |
-| `shadow_red` ![shadow_red][shadow_red_waka] | `shadow_green` ![shadow_green][shadow_green_waka] | `shadow_blue` ![shadow_blue][shadow_blue_waka] |
-| `dark` ![dark][dark_waka] | `radical` ![radical][radical_waka] | `merko` ![merko][merko_waka] |
-| `gruvbox` ![gruvbox][gruvbox_waka] | `gruvbox_light` ![gruvbox_light][gruvbox_light_waka] | `tokyonight` ![tokyonight][tokyonight_waka] |
-| `onedark` ![onedark][onedark_waka] | `cobalt` ![cobalt][cobalt_waka] | `synthwave` ![synthwave][synthwave_waka] |
-| `highcontrast` ![highcontrast][highcontrast_waka] | `dracula` ![dracula][dracula_waka] | `prussian` ![prussian][prussian_waka] |
-| `monokai` ![monokai][monokai_waka] | `vue` ![vue][vue_waka] | `vue-dark` ![vue-dark][vue-dark_waka] |
-| `shades-of-purple` ![shades-of-purple][shades-of-purple_waka] | `nightowl` ![nightowl][nightowl_waka] | `buefy` ![buefy][buefy_waka] |
-| `blue-green` ![blue-green][blue-green_waka] | `algolia` ![algolia][algolia_waka] | `great-gatsby` ![great-gatsby][great-gatsby_waka] |
-| `darcula` ![darcula][darcula_waka] | `bear` ![bear][bear_waka] | `solarized-dark` ![solarized-dark][solarized-dark_waka] |
-| `solarized-light` ![solarized-light][solarized-light_waka] | `chartreuse-dark` ![chartreuse-dark][chartreuse-dark_waka] | `nord` ![nord][nord_waka] |
-| `gotham` ![gotham][gotham_waka] | `material-palenight` ![material-palenight][material-palenight_waka] | `graywhite` ![graywhite][graywhite_waka] |
-| `vision-friendly-dark` ![vision-friendly-dark][vision-friendly-dark_waka] | `ayu-mirage` ![ayu-mirage][ayu-mirage_waka] | `midnight-purple` ![midnight-purple][midnight-purple_waka] |
-| `calm` ![calm][calm_waka] | `flag-india` ![flag-india][flag-india_waka] | `omni` ![omni][omni_waka] |
-| `react` ![react][react_waka] | `jolly` ![jolly][jolly_waka] | `maroongold` ![maroongold][maroongold_waka] |
-| `yeblu` ![yeblu][yeblu_waka] | `blueberry` ![blueberry][blueberry_waka] | `slateorange` ![slateorange][slateorange_waka] |
-| `kacho_ga` ![kacho_ga][kacho_ga_waka] | `outrun` ![outrun][outrun_waka] | `ocean_dark` ![ocean_dark][ocean_dark_waka] |
-| `city_lights` ![city_lights][city_lights_waka] | `github_dark` ![github_dark][github_dark_waka] | `github_dark_dimmed` ![github_dark_dimmed][github_dark_dimmed_waka] |
-| `discord_old_blurple` ![discord_old_blurple][discord_old_blurple_waka] | `aura_dark` ![aura_dark][aura_dark_waka] | `panda` ![panda][panda_waka] |
-| `noctis_minimus` ![noctis_minimus][noctis_minimus_waka] | `cobalt2` ![cobalt2][cobalt2_waka] | `swift` ![swift][swift_waka] |
-| `aura` ![aura][aura_waka] | `apprentice` ![apprentice][apprentice_waka] | `moltack` ![moltack][moltack_waka] |
-| `codeSTACKr` ![codeSTACKr][codeSTACKr_waka] | `rose_pine` ![rose_pine][rose_pine_waka] | `catppuccin_latte` ![catppuccin_latte][catppuccin_latte_waka] |
-| `catppuccin_mocha` ![catppuccin_mocha][catppuccin_mocha_waka] | `date_night` ![date_night][date_night_waka] | `one_dark_pro` ![one_dark_pro][one_dark_pro_waka] |
-| `rose` ![rose][rose_waka] | `holi` ![holi][holi_waka] | `neon` ![neon][neon_waka] |
-| `blue_navy` ![blue_navy][blue_navy_waka] | `calm_pink` ![calm_pink][calm_pink_waka] | `ambient_gradient` ![ambient_gradient][ambient_gradient_waka] |
-| `neon_emerald` ![neon_emerald][neon_emerald_waka] | `sonic_platinum` ![sonic_platinum][sonic_platinum_waka] | `stellar_titanium` ![stellar_titanium][stellar_titanium_waka] |
-| `solar_coral` ![solar_coral][solar_coral_waka] | `twilight_silver` ![twilight_silver][twilight_silver_waka] | `stellar_crimson` ![stellar_crimson][stellar_crimson_waka] |
-| `pastel_bronze` ![pastel_bronze][pastel_bronze_waka] | `quantum_copper` ![quantum_copper][quantum_copper_waka] | `stellar_amber` ![stellar_amber][stellar_amber_waka] |
-| `cosmic_titanium` ![cosmic_titanium][cosmic_titanium_waka] | `stellar_platinum` ![stellar_platinum][stellar_platinum_waka] | `retro_coral` ![retro_coral][retro_coral_waka] |
-| `retro_platinum` ![retro_platinum][retro_platinum_waka] | `sonic_topaz` ![sonic_topaz][sonic_topaz_waka] | `velvet_amethyst` ![velvet_amethyst][velvet_amethyst_waka] |
-| `velvet_silver` ![velvet_silver][velvet_silver_waka] | `cosmic_onyx` ![cosmic_onyx][cosmic_onyx_waka] | `retro_amethyst` ![retro_amethyst][retro_amethyst_waka] |
-| `forest_topaz` ![forest_topaz][forest_topaz_waka] | `stellar_pearl` ![stellar_pearl][stellar_pearl_waka] | `solar_quartz` ![solar_quartz][solar_quartz_waka] |
-| `pastel_topaz` ![pastel_topaz][pastel_topaz_waka] | `twilight_pearl` ![twilight_pearl][twilight_pearl_waka] | `cyber_platinum` ![cyber_platinum][cyber_platinum_waka] |
-| `retro_amber` ![retro_amber][retro_amber_waka] | `solar_onyx` ![solar_onyx][solar_onyx_waka] | `retro_topaz` ![retro_topaz][retro_topaz_waka] |
-| `velvet_bronze` ![velvet_bronze][velvet_bronze_waka] | `electric_titanium` ![electric_titanium][electric_titanium_waka] | `stellar_quartz` ![stellar_quartz][stellar_quartz_waka] |
-| `midnight_bronze` ![midnight_bronze][midnight_bronze_waka] | `pastel_onyx` ![pastel_onyx][pastel_onyx_waka] | `dawn_emerald` ![dawn_emerald][dawn_emerald_waka] |
-| `dusk_sapphire` ![dusk_sapphire][dusk_sapphire_waka] | `dawn_jade` ![dawn_jade][dawn_jade_waka] | `stellar_bronze` ![stellar_bronze][stellar_bronze_waka] |
-| `forest_copper` ![forest_copper][forest_copper_waka] | `solar_bronze` ![solar_bronze][solar_bronze_waka] | `lunar_onyx` ![lunar_onyx][lunar_onyx_waka] |
-| `electric_amber` ![electric_amber][electric_amber_waka] | `retro_copper` ![retro_copper][retro_copper_waka] | `crystal_jade` ![crystal_jade][crystal_jade_waka] |
-| `dusk_onyx` ![dusk_onyx][dusk_onyx_waka] | `lunar_coral` ![lunar_coral][lunar_coral_waka] | `dusk_platinum` ![dusk_platinum][dusk_platinum_waka] |
-| `pastel_coral` ![pastel_coral][pastel_coral_waka] | `solar_indigo` ![solar_indigo][solar_indigo_waka] | `dawn_crimson` ![dawn_crimson][dawn_crimson_waka] |
-| `quantum_bronze` ![quantum_bronze][quantum_bronze_waka] | `cosmic_coral` ![cosmic_coral][cosmic_coral_waka] | `twilight_bronze` ![twilight_bronze][twilight_bronze_waka] |
-| `stellar_indigo` ![stellar_indigo][stellar_indigo_waka] | `ocean_onyx` ![ocean_onyx][ocean_onyx_waka] | `lunar_pearl` ![lunar_pearl][lunar_pearl_waka] |
-| `electric_jade` ![electric_jade][electric_jade_waka] | `dawn_platinum` ![dawn_platinum][dawn_platinum_waka] | `sonic_violet` ![sonic_violet][sonic_violet_waka] |
-| `cosmic_jade` ![cosmic_jade][cosmic_jade_waka] | `neon_platinum` ![neon_platinum][neon_platinum_waka] | `solar_platinum` ![solar_platinum][solar_platinum_waka] |
-| `electric_crimson` ![electric_crimson][electric_crimson_waka] | `midnight_jade` ![midnight_jade][midnight_jade_waka] | `pastel_jade` ![pastel_jade][pastel_jade_waka] |
-| `electric_quartz` ![electric_quartz][electric_quartz_waka] | `crystal_bronze` ![crystal_bronze][crystal_bronze_waka] | `ocean_violet` ![ocean_violet][ocean_violet_waka] |
-| `stellar_onyx` ![stellar_onyx][stellar_onyx_waka] | `forest_violet` ![forest_violet][forest_violet_waka] | `twilight_violet` ![twilight_violet][twilight_violet_waka] |
-| `cosmic_bronze` ![cosmic_bronze][cosmic_bronze_waka] | `dusk_pearl` ![dusk_pearl][dusk_pearl_waka] | `desert_jade` ![desert_jade][desert_jade_waka] |
-| `stellar_jade` ![stellar_jade][stellar_jade_waka] | `dawn_indigo` ![dawn_indigo][dawn_indigo_waka] | `twilight_coral` ![twilight_coral][twilight_coral_waka] |
-| `dawn_gold` ![dawn_gold][dawn_gold_waka] | `quantum_gold` ![quantum_gold][quantum_gold_waka] | `cyber_sapphire` ![cyber_sapphire][cyber_sapphire_waka] |
-| `retro_violet` ![retro_violet][retro_violet_waka] | `pastel_emerald` ![pastel_emerald][pastel_emerald_waka] | `cosmic_crimson` ![cosmic_crimson][cosmic_crimson_waka] |
-| `crystal_emerald` ![crystal_emerald][crystal_emerald_waka] | `cyber_silver` ![cyber_silver][cyber_silver_waka] | `crystal_titanium` ![crystal_titanium][crystal_titanium_waka] |
-| `midnight_ruby` ![midnight_ruby][midnight_ruby_waka] | `cyber_jade` ![cyber_jade][cyber_jade_waka] | `twilight_copper` ![twilight_copper][twilight_copper_waka] |
-| `cosmic_pearl` ![cosmic_pearl][cosmic_pearl_waka] | `lunar_sapphire` ![lunar_sapphire][lunar_sapphire_waka] | `retro_sapphire` ![retro_sapphire][retro_sapphire_waka] |
-| `velvet_topaz` ![velvet_topaz][velvet_topaz_waka] | `velvet_pearl` ![velvet_pearl][velvet_pearl_waka] | `electric_indigo` ![electric_indigo][electric_indigo_waka] |
-| `electric_gold` ![electric_gold][electric_gold_waka] | `forest_ruby` ![forest_ruby][forest_ruby_waka] | `cosmic_platinum` ![cosmic_platinum][cosmic_platinum_waka] |
-| `dawn_coral` ![dawn_coral][dawn_coral_waka] | `neon_jade` ![neon_jade][neon_jade_waka] | `lunar_crimson` ![lunar_crimson][lunar_crimson_waka] |
-| `forest_indigo` ![forest_indigo][forest_indigo_waka] | `twilight_topaz` ![twilight_topaz][twilight_topaz_waka] | `ocean_gold` ![ocean_gold][ocean_gold_waka] |
-| `ocean_quartz` ![ocean_quartz][ocean_quartz_waka] | `crystal_platinum` ![crystal_platinum][crystal_platinum_waka] | `lunar_bronze` ![lunar_bronze][lunar_bronze_waka] |
-| `retro_ruby` ![retro_ruby][retro_ruby_waka] | `retro_indigo` ![retro_indigo][retro_indigo_waka] | `crystal_sapphire` ![crystal_sapphire][crystal_sapphire_waka] |
-| `sonic_sapphire` ![sonic_sapphire][sonic_sapphire_waka] | `sonic_jade` ![sonic_jade][sonic_jade_waka] | `twilight_sapphire` ![twilight_sapphire][twilight_sapphire_waka] |
-| `cosmic_amber` ![cosmic_amber][cosmic_amber_waka] | `lunar_copper` ![lunar_copper][lunar_copper_waka] | `cosmic_violet` ![cosmic_violet][cosmic_violet_waka] |
-| `cyber_emerald` ![cyber_emerald][cyber_emerald_waka] | `velvet_ruby` ![velvet_ruby][velvet_ruby_waka] | `stellar_silver` ![stellar_silver][stellar_silver_waka] |
-| `forest_jade` ![forest_jade][forest_jade_waka] | `cosmic_emerald` ![cosmic_emerald][cosmic_emerald_waka] | `dusk_silver` ![dusk_silver][dusk_silver_waka] |
-| `forest_sapphire` ![forest_sapphire][forest_sapphire_waka] | `midnight_indigo` ![midnight_indigo][midnight_indigo_waka] | `desert_onyx` ![desert_onyx][desert_onyx_waka] |
-| `desert_amethyst` ![desert_amethyst][desert_amethyst_waka] | `dawn_onyx` ![dawn_onyx][dawn_onyx_waka] | `ocean_bronze` ![ocean_bronze][ocean_bronze_waka] |
-| `quantum_silver` ![quantum_silver][quantum_silver_waka] | `midnight_titanium` ![midnight_titanium][midnight_titanium_waka] | `ocean_indigo` ![ocean_indigo][ocean_indigo_waka] |
-| `electric_platinum` ![electric_platinum][electric_platinum_waka] | `velvet_copper` ![velvet_copper][velvet_copper_waka] | `neon_indigo` ![neon_indigo][neon_indigo_waka] |
-| `sonic_quartz` ![sonic_quartz][sonic_quartz_waka] | `velvet_jade` ![velvet_jade][velvet_jade_waka] | `dusk_crimson` ![dusk_crimson][dusk_crimson_waka] |
-| `dusk_violet` ![dusk_violet][dusk_violet_waka] | `velvet_indigo` ![velvet_indigo][velvet_indigo_waka] | `twilight_platinum` ![twilight_platinum][twilight_platinum_waka] |
-| `pastel_platinum` ![pastel_platinum][pastel_platinum_waka] | `twilight_onyx` ![twilight_onyx][twilight_onyx_waka] | `neon_violet` ![neon_violet][neon_violet_waka] |
-| `dawn_sapphire` ![dawn_sapphire][dawn_sapphire_waka] | `forest_emerald` ![forest_emerald][forest_emerald_waka] | `forest_crimson` ![forest_crimson][forest_crimson_waka] |
-| `crystal_pearl` ![crystal_pearl][crystal_pearl_waka] | `ocean_crimson` ![ocean_crimson][ocean_crimson_waka] | `sonic_onyx` ![sonic_onyx][sonic_onyx_waka] |
-| `sonic_copper` ![sonic_copper][sonic_copper_waka] | `electric_emerald` ![electric_emerald][electric_emerald_waka] | `ocean_amethyst` ![ocean_amethyst][ocean_amethyst_waka] |
-| `forest_coral` ![forest_coral][forest_coral_waka] | `quantum_platinum` ![quantum_platinum][quantum_platinum_waka] | `velvet_sapphire` ![velvet_sapphire][velvet_sapphire_waka] |
-| `twilight_quartz` ![twilight_quartz][twilight_quartz_waka] | `retro_onyx` ![retro_onyx][retro_onyx_waka] | `dusk_gold` ![dusk_gold][dusk_gold_waka] |
-| `neon_bronze` ![neon_bronze][neon_bronze_waka] | `cyber_amethyst` ![cyber_amethyst][cyber_amethyst_waka] | `stellar_ruby` ![stellar_ruby][stellar_ruby_waka] |
-| `cyber_ruby` ![cyber_ruby][cyber_ruby_waka] | `stellar_gold` ![stellar_gold][stellar_gold_waka] | `cosmic_topaz` ![cosmic_topaz][cosmic_topaz_waka] |
-| `desert_amber` ![desert_amber][desert_amber_waka] | `electric_sapphire` ![electric_sapphire][electric_sapphire_waka] | `ocean_emerald` ![ocean_emerald][ocean_emerald_waka] |
-| `dusk_bronze` ![dusk_bronze][dusk_bronze_waka] | `cyber_indigo` ![cyber_indigo][cyber_indigo_waka] | `desert_silver` ![desert_silver][desert_silver_waka] |
-| `lunar_platinum` ![lunar_platinum][lunar_platinum_waka] | `twilight_jade` ![twilight_jade][twilight_jade_waka] | `sonic_emerald` ![sonic_emerald][sonic_emerald_waka] |
-| `ocean_coral` ![ocean_coral][ocean_coral_waka] | `cyber_quartz` ![cyber_quartz][cyber_quartz_waka] | `dawn_amber` ![dawn_amber][dawn_amber_waka] |
-| `electric_violet` ![electric_violet][electric_violet_waka] | `dawn_ruby` ![dawn_ruby][dawn_ruby_waka] | `dusk_quartz` ![dusk_quartz][dusk_quartz_waka] |
-| `crystal_crimson` ![crystal_crimson][crystal_crimson_waka] | `midnight_sapphire` ![midnight_sapphire][midnight_sapphire_waka] | `forest_platinum` ![forest_platinum][forest_platinum_waka] |
-| `neon_crimson` ![neon_crimson][neon_crimson_waka] | `velvet_emerald` ![velvet_emerald][velvet_emerald_waka] | `dawn_silver` ![dawn_silver][dawn_silver_waka] |
-| `lunar_jade` ![lunar_jade][lunar_jade_waka] | `solar_silver` ![solar_silver][solar_silver_waka] | `stellar_coral` ![stellar_coral][stellar_coral_waka] |
-| `retro_gold` ![retro_gold][retro_gold_waka] | `cosmic_copper` ![cosmic_copper][cosmic_copper_waka] | `crystal_onyx` ![crystal_onyx][crystal_onyx_waka] |
-| `electric_coral` ![electric_coral][electric_coral_waka] | `desert_gold` ![desert_gold][desert_gold_waka] | `pastel_ruby` ![pastel_ruby][pastel_ruby_waka] |
-| `pastel_amber` ![pastel_amber][pastel_amber_waka] | `cosmic_sapphire` ![cosmic_sapphire][cosmic_sapphire_waka] | `neon_pearl` ![neon_pearl][neon_pearl_waka] |
-| `cyber_topaz` ![cyber_topaz][cyber_topaz_waka] | `lunar_emerald` ![lunar_emerald][lunar_emerald_waka] | `retro_silver` ![retro_silver][retro_silver_waka] |
-| `twilight_ruby` ![twilight_ruby][twilight_ruby_waka] | `ocean_titanium` ![ocean_titanium][ocean_titanium_waka] |  |
+| :---: | :---: | :---: |
+| `default`<br>![WakaTime con default](../profile/themes/default/wakatime.svg) | `white`<br>![WakaTime con white](../profile/themes/white/wakatime.svg) | `default_repocard`<br>![WakaTime con default_repocard](../profile/themes/default_repocard/wakatime.svg) |
+| `transparent`<br>![WakaTime con transparent](../profile/themes/transparent/wakatime.svg) | `shadow_red`<br>![WakaTime con shadow_red](../profile/themes/shadow_red/wakatime.svg) | `shadow_green`<br>![WakaTime con shadow_green](../profile/themes/shadow_green/wakatime.svg) |
+| `shadow_blue`<br>![WakaTime con shadow_blue](../profile/themes/shadow_blue/wakatime.svg) | `dark`<br>![WakaTime con dark](../profile/themes/dark/wakatime.svg) | `radical`<br>![WakaTime con radical](../profile/themes/radical/wakatime.svg) |
+| `merko`<br>![WakaTime con merko](../profile/themes/merko/wakatime.svg) | `gruvbox`<br>![WakaTime con gruvbox](../profile/themes/gruvbox/wakatime.svg) | `gruvbox_light`<br>![WakaTime con gruvbox_light](../profile/themes/gruvbox_light/wakatime.svg) |
+| `tokyonight`<br>![WakaTime con tokyonight](../profile/themes/tokyonight/wakatime.svg) | `onedark`<br>![WakaTime con onedark](../profile/themes/onedark/wakatime.svg) | `cobalt`<br>![WakaTime con cobalt](../profile/themes/cobalt/wakatime.svg) |
+| `synthwave`<br>![WakaTime con synthwave](../profile/themes/synthwave/wakatime.svg) | `highcontrast`<br>![WakaTime con highcontrast](../profile/themes/highcontrast/wakatime.svg) | `dracula`<br>![WakaTime con dracula](../profile/themes/dracula/wakatime.svg) |
+| `prussian`<br>![WakaTime con prussian](../profile/themes/prussian/wakatime.svg) | `monokai`<br>![WakaTime con monokai](../profile/themes/monokai/wakatime.svg) | `vue`<br>![WakaTime con vue](../profile/themes/vue/wakatime.svg) |
+| `vue-dark`<br>![WakaTime con vue-dark](../profile/themes/vue-dark/wakatime.svg) | `shades-of-purple`<br>![WakaTime con shades-of-purple](../profile/themes/shades-of-purple/wakatime.svg) | `nightowl`<br>![WakaTime con nightowl](../profile/themes/nightowl/wakatime.svg) |
+| `buefy`<br>![WakaTime con buefy](../profile/themes/buefy/wakatime.svg) | `blue-green`<br>![WakaTime con blue-green](../profile/themes/blue-green/wakatime.svg) | `algolia`<br>![WakaTime con algolia](../profile/themes/algolia/wakatime.svg) |
+| `great-gatsby`<br>![WakaTime con great-gatsby](../profile/themes/great-gatsby/wakatime.svg) | `darcula`<br>![WakaTime con darcula](../profile/themes/darcula/wakatime.svg) | `bear`<br>![WakaTime con bear](../profile/themes/bear/wakatime.svg) |
+| `solarized-dark`<br>![WakaTime con solarized-dark](../profile/themes/solarized-dark/wakatime.svg) | `solarized-light`<br>![WakaTime con solarized-light](../profile/themes/solarized-light/wakatime.svg) | `chartreuse-dark`<br>![WakaTime con chartreuse-dark](../profile/themes/chartreuse-dark/wakatime.svg) |
+| `nord`<br>![WakaTime con nord](../profile/themes/nord/wakatime.svg) | `gotham`<br>![WakaTime con gotham](../profile/themes/gotham/wakatime.svg) | `material-palenight`<br>![WakaTime con material-palenight](../profile/themes/material-palenight/wakatime.svg) |
+| `graywhite`<br>![WakaTime con graywhite](../profile/themes/graywhite/wakatime.svg) | `vision-friendly-dark`<br>![WakaTime con vision-friendly-dark](../profile/themes/vision-friendly-dark/wakatime.svg) | `ayu-mirage`<br>![WakaTime con ayu-mirage](../profile/themes/ayu-mirage/wakatime.svg) |
+| `midnight-purple`<br>![WakaTime con midnight-purple](../profile/themes/midnight-purple/wakatime.svg) | `calm`<br>![WakaTime con calm](../profile/themes/calm/wakatime.svg) | `flag-india`<br>![WakaTime con flag-india](../profile/themes/flag-india/wakatime.svg) |
+| `omni`<br>![WakaTime con omni](../profile/themes/omni/wakatime.svg) | `react`<br>![WakaTime con react](../profile/themes/react/wakatime.svg) | `jolly`<br>![WakaTime con jolly](../profile/themes/jolly/wakatime.svg) |
+| `maroongold`<br>![WakaTime con maroongold](../profile/themes/maroongold/wakatime.svg) | `yeblu`<br>![WakaTime con yeblu](../profile/themes/yeblu/wakatime.svg) | `blueberry`<br>![WakaTime con blueberry](../profile/themes/blueberry/wakatime.svg) |
+| `slateorange`<br>![WakaTime con slateorange](../profile/themes/slateorange/wakatime.svg) | `kacho_ga`<br>![WakaTime con kacho_ga](../profile/themes/kacho_ga/wakatime.svg) | `outrun`<br>![WakaTime con outrun](../profile/themes/outrun/wakatime.svg) |
+| `ocean_dark`<br>![WakaTime con ocean_dark](../profile/themes/ocean_dark/wakatime.svg) | `city_lights`<br>![WakaTime con city_lights](../profile/themes/city_lights/wakatime.svg) | `github_dark`<br>![WakaTime con github_dark](../profile/themes/github_dark/wakatime.svg) |
+| `github_dark_dimmed`<br>![WakaTime con github_dark_dimmed](../profile/themes/github_dark_dimmed/wakatime.svg) | `discord_old_blurple`<br>![WakaTime con discord_old_blurple](../profile/themes/discord_old_blurple/wakatime.svg) | `aura_dark`<br>![WakaTime con aura_dark](../profile/themes/aura_dark/wakatime.svg) |
+| `panda`<br>![WakaTime con panda](../profile/themes/panda/wakatime.svg) | `noctis_minimus`<br>![WakaTime con noctis_minimus](../profile/themes/noctis_minimus/wakatime.svg) | `cobalt2`<br>![WakaTime con cobalt2](../profile/themes/cobalt2/wakatime.svg) |
+| `swift`<br>![WakaTime con swift](../profile/themes/swift/wakatime.svg) | `aura`<br>![WakaTime con aura](../profile/themes/aura/wakatime.svg) | `apprentice`<br>![WakaTime con apprentice](../profile/themes/apprentice/wakatime.svg) |
+| `moltack`<br>![WakaTime con moltack](../profile/themes/moltack/wakatime.svg) | `codeSTACKr`<br>![WakaTime con codeSTACKr](../profile/themes/codeSTACKr/wakatime.svg) | `rose_pine`<br>![WakaTime con rose_pine](../profile/themes/rose_pine/wakatime.svg) |
+| `catppuccin_latte`<br>![WakaTime con catppuccin_latte](../profile/themes/catppuccin_latte/wakatime.svg) | `catppuccin_mocha`<br>![WakaTime con catppuccin_mocha](../profile/themes/catppuccin_mocha/wakatime.svg) | `date_night`<br>![WakaTime con date_night](../profile/themes/date_night/wakatime.svg) |
+| `one_dark_pro`<br>![WakaTime con one_dark_pro](../profile/themes/one_dark_pro/wakatime.svg) | `rose`<br>![WakaTime con rose](../profile/themes/rose/wakatime.svg) | `holi`<br>![WakaTime con holi](../profile/themes/holi/wakatime.svg) |
+| `neon`<br>![WakaTime con neon](../profile/themes/neon/wakatime.svg) | `blue_navy`<br>![WakaTime con blue_navy](../profile/themes/blue_navy/wakatime.svg) | `calm_pink`<br>![WakaTime con calm_pink](../profile/themes/calm_pink/wakatime.svg) |
+| `ambient_gradient`<br>![WakaTime con ambient_gradient](../profile/themes/ambient_gradient/wakatime.svg) | `neon_emerald`<br>![WakaTime con neon_emerald](../profile/themes/neon_emerald/wakatime.svg) | `sonic_platinum`<br>![WakaTime con sonic_platinum](../profile/themes/sonic_platinum/wakatime.svg) |
+| `stellar_titanium`<br>![WakaTime con stellar_titanium](../profile/themes/stellar_titanium/wakatime.svg) | `solar_coral`<br>![WakaTime con solar_coral](../profile/themes/solar_coral/wakatime.svg) | `twilight_silver`<br>![WakaTime con twilight_silver](../profile/themes/twilight_silver/wakatime.svg) |
+| `stellar_crimson`<br>![WakaTime con stellar_crimson](../profile/themes/stellar_crimson/wakatime.svg) | `pastel_bronze`<br>![WakaTime con pastel_bronze](../profile/themes/pastel_bronze/wakatime.svg) | `quantum_copper`<br>![WakaTime con quantum_copper](../profile/themes/quantum_copper/wakatime.svg) |
+| `stellar_amber`<br>![WakaTime con stellar_amber](../profile/themes/stellar_amber/wakatime.svg) | `cosmic_titanium`<br>![WakaTime con cosmic_titanium](../profile/themes/cosmic_titanium/wakatime.svg) | `stellar_platinum`<br>![WakaTime con stellar_platinum](../profile/themes/stellar_platinum/wakatime.svg) |
+| `retro_coral`<br>![WakaTime con retro_coral](../profile/themes/retro_coral/wakatime.svg) | `retro_platinum`<br>![WakaTime con retro_platinum](../profile/themes/retro_platinum/wakatime.svg) | `sonic_topaz`<br>![WakaTime con sonic_topaz](../profile/themes/sonic_topaz/wakatime.svg) |
+| `velvet_amethyst`<br>![WakaTime con velvet_amethyst](../profile/themes/velvet_amethyst/wakatime.svg) | `velvet_silver`<br>![WakaTime con velvet_silver](../profile/themes/velvet_silver/wakatime.svg) | `cosmic_onyx`<br>![WakaTime con cosmic_onyx](../profile/themes/cosmic_onyx/wakatime.svg) |
+| `retro_amethyst`<br>![WakaTime con retro_amethyst](../profile/themes/retro_amethyst/wakatime.svg) | `forest_topaz`<br>![WakaTime con forest_topaz](../profile/themes/forest_topaz/wakatime.svg) | `stellar_pearl`<br>![WakaTime con stellar_pearl](../profile/themes/stellar_pearl/wakatime.svg) |
+| `solar_quartz`<br>![WakaTime con solar_quartz](../profile/themes/solar_quartz/wakatime.svg) | `pastel_topaz`<br>![WakaTime con pastel_topaz](../profile/themes/pastel_topaz/wakatime.svg) | `twilight_pearl`<br>![WakaTime con twilight_pearl](../profile/themes/twilight_pearl/wakatime.svg) |
+| `cyber_platinum`<br>![WakaTime con cyber_platinum](../profile/themes/cyber_platinum/wakatime.svg) | `retro_amber`<br>![WakaTime con retro_amber](../profile/themes/retro_amber/wakatime.svg) | `solar_onyx`<br>![WakaTime con solar_onyx](../profile/themes/solar_onyx/wakatime.svg) |
+| `retro_topaz`<br>![WakaTime con retro_topaz](../profile/themes/retro_topaz/wakatime.svg) | `velvet_bronze`<br>![WakaTime con velvet_bronze](../profile/themes/velvet_bronze/wakatime.svg) | `electric_titanium`<br>![WakaTime con electric_titanium](../profile/themes/electric_titanium/wakatime.svg) |
+| `stellar_quartz`<br>![WakaTime con stellar_quartz](../profile/themes/stellar_quartz/wakatime.svg) | `midnight_bronze`<br>![WakaTime con midnight_bronze](../profile/themes/midnight_bronze/wakatime.svg) | `pastel_onyx`<br>![WakaTime con pastel_onyx](../profile/themes/pastel_onyx/wakatime.svg) |
+| `dawn_emerald`<br>![WakaTime con dawn_emerald](../profile/themes/dawn_emerald/wakatime.svg) | `dusk_sapphire`<br>![WakaTime con dusk_sapphire](../profile/themes/dusk_sapphire/wakatime.svg) | `dawn_jade`<br>![WakaTime con dawn_jade](../profile/themes/dawn_jade/wakatime.svg) |
+| `stellar_bronze`<br>![WakaTime con stellar_bronze](../profile/themes/stellar_bronze/wakatime.svg) | `forest_copper`<br>![WakaTime con forest_copper](../profile/themes/forest_copper/wakatime.svg) | `solar_bronze`<br>![WakaTime con solar_bronze](../profile/themes/solar_bronze/wakatime.svg) |
+| `lunar_onyx`<br>![WakaTime con lunar_onyx](../profile/themes/lunar_onyx/wakatime.svg) | `electric_amber`<br>![WakaTime con electric_amber](../profile/themes/electric_amber/wakatime.svg) | `retro_copper`<br>![WakaTime con retro_copper](../profile/themes/retro_copper/wakatime.svg) |
+| `crystal_jade`<br>![WakaTime con crystal_jade](../profile/themes/crystal_jade/wakatime.svg) | `dusk_onyx`<br>![WakaTime con dusk_onyx](../profile/themes/dusk_onyx/wakatime.svg) | `lunar_coral`<br>![WakaTime con lunar_coral](../profile/themes/lunar_coral/wakatime.svg) |
+| `dusk_platinum`<br>![WakaTime con dusk_platinum](../profile/themes/dusk_platinum/wakatime.svg) | `pastel_coral`<br>![WakaTime con pastel_coral](../profile/themes/pastel_coral/wakatime.svg) | `solar_indigo`<br>![WakaTime con solar_indigo](../profile/themes/solar_indigo/wakatime.svg) |
+| `dawn_crimson`<br>![WakaTime con dawn_crimson](../profile/themes/dawn_crimson/wakatime.svg) | `quantum_bronze`<br>![WakaTime con quantum_bronze](../profile/themes/quantum_bronze/wakatime.svg) | `cosmic_coral`<br>![WakaTime con cosmic_coral](../profile/themes/cosmic_coral/wakatime.svg) |
+| `twilight_bronze`<br>![WakaTime con twilight_bronze](../profile/themes/twilight_bronze/wakatime.svg) | `stellar_indigo`<br>![WakaTime con stellar_indigo](../profile/themes/stellar_indigo/wakatime.svg) | `ocean_onyx`<br>![WakaTime con ocean_onyx](../profile/themes/ocean_onyx/wakatime.svg) |
+| `lunar_pearl`<br>![WakaTime con lunar_pearl](../profile/themes/lunar_pearl/wakatime.svg) | `electric_jade`<br>![WakaTime con electric_jade](../profile/themes/electric_jade/wakatime.svg) | `dawn_platinum`<br>![WakaTime con dawn_platinum](../profile/themes/dawn_platinum/wakatime.svg) |
+| `sonic_violet`<br>![WakaTime con sonic_violet](../profile/themes/sonic_violet/wakatime.svg) | `cosmic_jade`<br>![WakaTime con cosmic_jade](../profile/themes/cosmic_jade/wakatime.svg) | `neon_platinum`<br>![WakaTime con neon_platinum](../profile/themes/neon_platinum/wakatime.svg) |
+| `solar_platinum`<br>![WakaTime con solar_platinum](../profile/themes/solar_platinum/wakatime.svg) | `electric_crimson`<br>![WakaTime con electric_crimson](../profile/themes/electric_crimson/wakatime.svg) | `midnight_jade`<br>![WakaTime con midnight_jade](../profile/themes/midnight_jade/wakatime.svg) |
+| `pastel_jade`<br>![WakaTime con pastel_jade](../profile/themes/pastel_jade/wakatime.svg) | `electric_quartz`<br>![WakaTime con electric_quartz](../profile/themes/electric_quartz/wakatime.svg) | `crystal_bronze`<br>![WakaTime con crystal_bronze](../profile/themes/crystal_bronze/wakatime.svg) |
+| `ocean_violet`<br>![WakaTime con ocean_violet](../profile/themes/ocean_violet/wakatime.svg) | `stellar_onyx`<br>![WakaTime con stellar_onyx](../profile/themes/stellar_onyx/wakatime.svg) | `forest_violet`<br>![WakaTime con forest_violet](../profile/themes/forest_violet/wakatime.svg) |
+| `twilight_violet`<br>![WakaTime con twilight_violet](../profile/themes/twilight_violet/wakatime.svg) | `cosmic_bronze`<br>![WakaTime con cosmic_bronze](../profile/themes/cosmic_bronze/wakatime.svg) | `dusk_pearl`<br>![WakaTime con dusk_pearl](../profile/themes/dusk_pearl/wakatime.svg) |
+| `desert_jade`<br>![WakaTime con desert_jade](../profile/themes/desert_jade/wakatime.svg) | `stellar_jade`<br>![WakaTime con stellar_jade](../profile/themes/stellar_jade/wakatime.svg) | `dawn_indigo`<br>![WakaTime con dawn_indigo](../profile/themes/dawn_indigo/wakatime.svg) |
+| `twilight_coral`<br>![WakaTime con twilight_coral](../profile/themes/twilight_coral/wakatime.svg) | `dawn_gold`<br>![WakaTime con dawn_gold](../profile/themes/dawn_gold/wakatime.svg) | `quantum_gold`<br>![WakaTime con quantum_gold](../profile/themes/quantum_gold/wakatime.svg) |
+| `cyber_sapphire`<br>![WakaTime con cyber_sapphire](../profile/themes/cyber_sapphire/wakatime.svg) | `retro_violet`<br>![WakaTime con retro_violet](../profile/themes/retro_violet/wakatime.svg) | `pastel_emerald`<br>![WakaTime con pastel_emerald](../profile/themes/pastel_emerald/wakatime.svg) |
+| `cosmic_crimson`<br>![WakaTime con cosmic_crimson](../profile/themes/cosmic_crimson/wakatime.svg) | `crystal_emerald`<br>![WakaTime con crystal_emerald](../profile/themes/crystal_emerald/wakatime.svg) | `cyber_silver`<br>![WakaTime con cyber_silver](../profile/themes/cyber_silver/wakatime.svg) |
+| `crystal_titanium`<br>![WakaTime con crystal_titanium](../profile/themes/crystal_titanium/wakatime.svg) | `midnight_ruby`<br>![WakaTime con midnight_ruby](../profile/themes/midnight_ruby/wakatime.svg) | `cyber_jade`<br>![WakaTime con cyber_jade](../profile/themes/cyber_jade/wakatime.svg) |
+| `twilight_copper`<br>![WakaTime con twilight_copper](../profile/themes/twilight_copper/wakatime.svg) | `cosmic_pearl`<br>![WakaTime con cosmic_pearl](../profile/themes/cosmic_pearl/wakatime.svg) | `lunar_sapphire`<br>![WakaTime con lunar_sapphire](../profile/themes/lunar_sapphire/wakatime.svg) |
+| `retro_sapphire`<br>![WakaTime con retro_sapphire](../profile/themes/retro_sapphire/wakatime.svg) | `velvet_topaz`<br>![WakaTime con velvet_topaz](../profile/themes/velvet_topaz/wakatime.svg) | `velvet_pearl`<br>![WakaTime con velvet_pearl](../profile/themes/velvet_pearl/wakatime.svg) |
+| `electric_indigo`<br>![WakaTime con electric_indigo](../profile/themes/electric_indigo/wakatime.svg) | `electric_gold`<br>![WakaTime con electric_gold](../profile/themes/electric_gold/wakatime.svg) | `forest_ruby`<br>![WakaTime con forest_ruby](../profile/themes/forest_ruby/wakatime.svg) |
+| `cosmic_platinum`<br>![WakaTime con cosmic_platinum](../profile/themes/cosmic_platinum/wakatime.svg) | `dawn_coral`<br>![WakaTime con dawn_coral](../profile/themes/dawn_coral/wakatime.svg) | `neon_jade`<br>![WakaTime con neon_jade](../profile/themes/neon_jade/wakatime.svg) |
+| `lunar_crimson`<br>![WakaTime con lunar_crimson](../profile/themes/lunar_crimson/wakatime.svg) | `forest_indigo`<br>![WakaTime con forest_indigo](../profile/themes/forest_indigo/wakatime.svg) | `twilight_topaz`<br>![WakaTime con twilight_topaz](../profile/themes/twilight_topaz/wakatime.svg) |
+| `ocean_gold`<br>![WakaTime con ocean_gold](../profile/themes/ocean_gold/wakatime.svg) | `ocean_quartz`<br>![WakaTime con ocean_quartz](../profile/themes/ocean_quartz/wakatime.svg) | `crystal_platinum`<br>![WakaTime con crystal_platinum](../profile/themes/crystal_platinum/wakatime.svg) |
+| `lunar_bronze`<br>![WakaTime con lunar_bronze](../profile/themes/lunar_bronze/wakatime.svg) | `retro_ruby`<br>![WakaTime con retro_ruby](../profile/themes/retro_ruby/wakatime.svg) | `retro_indigo`<br>![WakaTime con retro_indigo](../profile/themes/retro_indigo/wakatime.svg) |
+| `crystal_sapphire`<br>![WakaTime con crystal_sapphire](../profile/themes/crystal_sapphire/wakatime.svg) | `sonic_sapphire`<br>![WakaTime con sonic_sapphire](../profile/themes/sonic_sapphire/wakatime.svg) | `sonic_jade`<br>![WakaTime con sonic_jade](../profile/themes/sonic_jade/wakatime.svg) |
+| `twilight_sapphire`<br>![WakaTime con twilight_sapphire](../profile/themes/twilight_sapphire/wakatime.svg) | `cosmic_amber`<br>![WakaTime con cosmic_amber](../profile/themes/cosmic_amber/wakatime.svg) | `lunar_copper`<br>![WakaTime con lunar_copper](../profile/themes/lunar_copper/wakatime.svg) |
+| `cosmic_violet`<br>![WakaTime con cosmic_violet](../profile/themes/cosmic_violet/wakatime.svg) | `cyber_emerald`<br>![WakaTime con cyber_emerald](../profile/themes/cyber_emerald/wakatime.svg) | `velvet_ruby`<br>![WakaTime con velvet_ruby](../profile/themes/velvet_ruby/wakatime.svg) |
+| `stellar_silver`<br>![WakaTime con stellar_silver](../profile/themes/stellar_silver/wakatime.svg) | `forest_jade`<br>![WakaTime con forest_jade](../profile/themes/forest_jade/wakatime.svg) | `cosmic_emerald`<br>![WakaTime con cosmic_emerald](../profile/themes/cosmic_emerald/wakatime.svg) |
+| `dusk_silver`<br>![WakaTime con dusk_silver](../profile/themes/dusk_silver/wakatime.svg) | `forest_sapphire`<br>![WakaTime con forest_sapphire](../profile/themes/forest_sapphire/wakatime.svg) | `midnight_indigo`<br>![WakaTime con midnight_indigo](../profile/themes/midnight_indigo/wakatime.svg) |
+| `desert_onyx`<br>![WakaTime con desert_onyx](../profile/themes/desert_onyx/wakatime.svg) | `desert_amethyst`<br>![WakaTime con desert_amethyst](../profile/themes/desert_amethyst/wakatime.svg) | `dawn_onyx`<br>![WakaTime con dawn_onyx](../profile/themes/dawn_onyx/wakatime.svg) |
+| `ocean_bronze`<br>![WakaTime con ocean_bronze](../profile/themes/ocean_bronze/wakatime.svg) | `quantum_silver`<br>![WakaTime con quantum_silver](../profile/themes/quantum_silver/wakatime.svg) | `midnight_titanium`<br>![WakaTime con midnight_titanium](../profile/themes/midnight_titanium/wakatime.svg) |
+| `ocean_indigo`<br>![WakaTime con ocean_indigo](../profile/themes/ocean_indigo/wakatime.svg) | `electric_platinum`<br>![WakaTime con electric_platinum](../profile/themes/electric_platinum/wakatime.svg) | `velvet_copper`<br>![WakaTime con velvet_copper](../profile/themes/velvet_copper/wakatime.svg) |
+| `neon_indigo`<br>![WakaTime con neon_indigo](../profile/themes/neon_indigo/wakatime.svg) | `sonic_quartz`<br>![WakaTime con sonic_quartz](../profile/themes/sonic_quartz/wakatime.svg) | `velvet_jade`<br>![WakaTime con velvet_jade](../profile/themes/velvet_jade/wakatime.svg) |
+| `dusk_crimson`<br>![WakaTime con dusk_crimson](../profile/themes/dusk_crimson/wakatime.svg) | `dusk_violet`<br>![WakaTime con dusk_violet](../profile/themes/dusk_violet/wakatime.svg) | `velvet_indigo`<br>![WakaTime con velvet_indigo](../profile/themes/velvet_indigo/wakatime.svg) |
+| `twilight_platinum`<br>![WakaTime con twilight_platinum](../profile/themes/twilight_platinum/wakatime.svg) | `pastel_platinum`<br>![WakaTime con pastel_platinum](../profile/themes/pastel_platinum/wakatime.svg) | `twilight_onyx`<br>![WakaTime con twilight_onyx](../profile/themes/twilight_onyx/wakatime.svg) |
+| `neon_violet`<br>![WakaTime con neon_violet](../profile/themes/neon_violet/wakatime.svg) | `dawn_sapphire`<br>![WakaTime con dawn_sapphire](../profile/themes/dawn_sapphire/wakatime.svg) | `forest_emerald`<br>![WakaTime con forest_emerald](../profile/themes/forest_emerald/wakatime.svg) |
+| `forest_crimson`<br>![WakaTime con forest_crimson](../profile/themes/forest_crimson/wakatime.svg) | `crystal_pearl`<br>![WakaTime con crystal_pearl](../profile/themes/crystal_pearl/wakatime.svg) | `ocean_crimson`<br>![WakaTime con ocean_crimson](../profile/themes/ocean_crimson/wakatime.svg) |
+| `sonic_onyx`<br>![WakaTime con sonic_onyx](../profile/themes/sonic_onyx/wakatime.svg) | `sonic_copper`<br>![WakaTime con sonic_copper](../profile/themes/sonic_copper/wakatime.svg) | `electric_emerald`<br>![WakaTime con electric_emerald](../profile/themes/electric_emerald/wakatime.svg) |
+| `ocean_amethyst`<br>![WakaTime con ocean_amethyst](../profile/themes/ocean_amethyst/wakatime.svg) | `forest_coral`<br>![WakaTime con forest_coral](../profile/themes/forest_coral/wakatime.svg) | `quantum_platinum`<br>![WakaTime con quantum_platinum](../profile/themes/quantum_platinum/wakatime.svg) |
+| `velvet_sapphire`<br>![WakaTime con velvet_sapphire](../profile/themes/velvet_sapphire/wakatime.svg) | `twilight_quartz`<br>![WakaTime con twilight_quartz](../profile/themes/twilight_quartz/wakatime.svg) | `retro_onyx`<br>![WakaTime con retro_onyx](../profile/themes/retro_onyx/wakatime.svg) |
+| `dusk_gold`<br>![WakaTime con dusk_gold](../profile/themes/dusk_gold/wakatime.svg) | `neon_bronze`<br>![WakaTime con neon_bronze](../profile/themes/neon_bronze/wakatime.svg) | `cyber_amethyst`<br>![WakaTime con cyber_amethyst](../profile/themes/cyber_amethyst/wakatime.svg) |
+| `stellar_ruby`<br>![WakaTime con stellar_ruby](../profile/themes/stellar_ruby/wakatime.svg) | `cyber_ruby`<br>![WakaTime con cyber_ruby](../profile/themes/cyber_ruby/wakatime.svg) | `stellar_gold`<br>![WakaTime con stellar_gold](../profile/themes/stellar_gold/wakatime.svg) |
+| `cosmic_topaz`<br>![WakaTime con cosmic_topaz](../profile/themes/cosmic_topaz/wakatime.svg) | `desert_amber`<br>![WakaTime con desert_amber](../profile/themes/desert_amber/wakatime.svg) | `electric_sapphire`<br>![WakaTime con electric_sapphire](../profile/themes/electric_sapphire/wakatime.svg) |
+| `ocean_emerald`<br>![WakaTime con ocean_emerald](../profile/themes/ocean_emerald/wakatime.svg) | `dusk_bronze`<br>![WakaTime con dusk_bronze](../profile/themes/dusk_bronze/wakatime.svg) | `cyber_indigo`<br>![WakaTime con cyber_indigo](../profile/themes/cyber_indigo/wakatime.svg) |
+| `desert_silver`<br>![WakaTime con desert_silver](../profile/themes/desert_silver/wakatime.svg) | `lunar_platinum`<br>![WakaTime con lunar_platinum](../profile/themes/lunar_platinum/wakatime.svg) | `twilight_jade`<br>![WakaTime con twilight_jade](../profile/themes/twilight_jade/wakatime.svg) |
+| `sonic_emerald`<br>![WakaTime con sonic_emerald](../profile/themes/sonic_emerald/wakatime.svg) | `ocean_coral`<br>![WakaTime con ocean_coral](../profile/themes/ocean_coral/wakatime.svg) | `cyber_quartz`<br>![WakaTime con cyber_quartz](../profile/themes/cyber_quartz/wakatime.svg) |
+| `dawn_amber`<br>![WakaTime con dawn_amber](../profile/themes/dawn_amber/wakatime.svg) | `electric_violet`<br>![WakaTime con electric_violet](../profile/themes/electric_violet/wakatime.svg) | `dawn_ruby`<br>![WakaTime con dawn_ruby](../profile/themes/dawn_ruby/wakatime.svg) |
+| `dusk_quartz`<br>![WakaTime con dusk_quartz](../profile/themes/dusk_quartz/wakatime.svg) | `crystal_crimson`<br>![WakaTime con crystal_crimson](../profile/themes/crystal_crimson/wakatime.svg) | `midnight_sapphire`<br>![WakaTime con midnight_sapphire](../profile/themes/midnight_sapphire/wakatime.svg) |
+| `forest_platinum`<br>![WakaTime con forest_platinum](../profile/themes/forest_platinum/wakatime.svg) | `neon_crimson`<br>![WakaTime con neon_crimson](../profile/themes/neon_crimson/wakatime.svg) | `velvet_emerald`<br>![WakaTime con velvet_emerald](../profile/themes/velvet_emerald/wakatime.svg) |
+| `dawn_silver`<br>![WakaTime con dawn_silver](../profile/themes/dawn_silver/wakatime.svg) | `lunar_jade`<br>![WakaTime con lunar_jade](../profile/themes/lunar_jade/wakatime.svg) | `solar_silver`<br>![WakaTime con solar_silver](../profile/themes/solar_silver/wakatime.svg) |
+| `stellar_coral`<br>![WakaTime con stellar_coral](../profile/themes/stellar_coral/wakatime.svg) | `retro_gold`<br>![WakaTime con retro_gold](../profile/themes/retro_gold/wakatime.svg) | `cosmic_copper`<br>![WakaTime con cosmic_copper](../profile/themes/cosmic_copper/wakatime.svg) |
+| `crystal_onyx`<br>![WakaTime con crystal_onyx](../profile/themes/crystal_onyx/wakatime.svg) | `electric_coral`<br>![WakaTime con electric_coral](../profile/themes/electric_coral/wakatime.svg) | `desert_gold`<br>![WakaTime con desert_gold](../profile/themes/desert_gold/wakatime.svg) |
+| `pastel_ruby`<br>![WakaTime con pastel_ruby](../profile/themes/pastel_ruby/wakatime.svg) | `pastel_amber`<br>![WakaTime con pastel_amber](../profile/themes/pastel_amber/wakatime.svg) | `cosmic_sapphire`<br>![WakaTime con cosmic_sapphire](../profile/themes/cosmic_sapphire/wakatime.svg) |
+| `neon_pearl`<br>![WakaTime con neon_pearl](../profile/themes/neon_pearl/wakatime.svg) | `cyber_topaz`<br>![WakaTime con cyber_topaz](../profile/themes/cyber_topaz/wakatime.svg) | `lunar_emerald`<br>![WakaTime con lunar_emerald](../profile/themes/lunar_emerald/wakatime.svg) |
+| `retro_silver`<br>![WakaTime con retro_silver](../profile/themes/retro_silver/wakatime.svg) | `twilight_ruby`<br>![WakaTime con twilight_ruby](../profile/themes/twilight_ruby/wakatime.svg) | `ocean_titanium`<br>![WakaTime con ocean_titanium](../profile/themes/ocean_titanium/wakatime.svg) |
 
-
-[default]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=default
-[white]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=white
-[default_repocard]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=default_repocard
-[transparent]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=transparent
-[shadow_red]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=shadow_red
-[shadow_green]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=shadow_green
-[shadow_blue]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=shadow_blue
-[dark]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dark
-[radical]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=radical
-[merko]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=merko
-[gruvbox]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=gruvbox
-[gruvbox_light]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=gruvbox_light
-[tokyonight]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=tokyonight
-[onedark]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=onedark
-[cobalt]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cobalt
-[synthwave]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=synthwave
-[highcontrast]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=highcontrast
-[dracula]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dracula
-[prussian]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=prussian
-[monokai]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=monokai
-[vue]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=vue
-[vue-dark]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=vue-dark
-[shades-of-purple]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=shades-of-purple
-[nightowl]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=nightowl
-[buefy]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=buefy
-[blue-green]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=blue-green
-[algolia]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=algolia
-[great-gatsby]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=great-gatsby
-[darcula]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=darcula
-[bear]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=bear
-[solarized-dark]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=solarized-dark
-[solarized-light]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=solarized-light
-[chartreuse-dark]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=chartreuse-dark
-[nord]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=nord
-[gotham]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=gotham
-[material-palenight]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=material-palenight
-[graywhite]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=graywhite
-[vision-friendly-dark]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=vision-friendly-dark
-[ayu-mirage]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ayu-mirage
-[midnight-purple]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=midnight-purple
-[calm]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=calm
-[flag-india]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=flag-india
-[omni]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=omni
-[react]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=react
-[jolly]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=jolly
-[maroongold]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=maroongold
-[yeblu]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=yeblu
-[blueberry]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=blueberry
-[slateorange]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=slateorange
-[kacho_ga]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=kacho_ga
-[outrun]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=outrun
-[ocean_dark]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_dark
-[city_lights]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=city_lights
-[github_dark]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=github_dark
-[github_dark_dimmed]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=github_dark_dimmed
-[discord_old_blurple]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=discord_old_blurple
-[aura_dark]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=aura_dark
-[panda]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=panda
-[noctis_minimus]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=noctis_minimus
-[cobalt2]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cobalt2
-[swift]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=swift
-[aura]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=aura
-[apprentice]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=apprentice
-[moltack]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=moltack
-[codeSTACKr]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=codeSTACKr
-[rose_pine]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=rose_pine
-[catppuccin_latte]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=catppuccin_latte
-[catppuccin_mocha]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=catppuccin_mocha
-[date_night]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=date_night
-[one_dark_pro]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=one_dark_pro
-[rose]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=rose
-[holi]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=holi
-[neon]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=neon
-[blue_navy]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=blue_navy
-[calm_pink]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=calm_pink
-[ambient_gradient]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ambient_gradient
-[neon_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=neon_emerald
-[sonic_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=sonic_platinum
-[stellar_titanium]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_titanium
-[solar_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=solar_coral
-[twilight_silver]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_silver
-[stellar_crimson]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_crimson
-[pastel_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=pastel_bronze
-[quantum_copper]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=quantum_copper
-[stellar_amber]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_amber
-[cosmic_titanium]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_titanium
-[stellar_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_platinum
-[retro_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_coral
-[retro_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_platinum
-[sonic_topaz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=sonic_topaz
-[velvet_amethyst]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_amethyst
-[velvet_silver]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_silver
-[cosmic_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_onyx
-[retro_amethyst]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_amethyst
-[forest_topaz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_topaz
-[stellar_pearl]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_pearl
-[solar_quartz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=solar_quartz
-[pastel_topaz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=pastel_topaz
-[twilight_pearl]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_pearl
-[cyber_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cyber_platinum
-[retro_amber]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_amber
-[solar_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=solar_onyx
-[retro_topaz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_topaz
-[velvet_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_bronze
-[electric_titanium]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_titanium
-[stellar_quartz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_quartz
-[midnight_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=midnight_bronze
-[pastel_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=pastel_onyx
-[dawn_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_emerald
-[dusk_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dusk_sapphire
-[dawn_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_jade
-[stellar_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_bronze
-[forest_copper]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_copper
-[solar_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=solar_bronze
-[lunar_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=lunar_onyx
-[electric_amber]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_amber
-[retro_copper]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_copper
-[crystal_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=crystal_jade
-[dusk_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dusk_onyx
-[lunar_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=lunar_coral
-[dusk_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dusk_platinum
-[pastel_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=pastel_coral
-[solar_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=solar_indigo
-[dawn_crimson]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_crimson
-[quantum_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=quantum_bronze
-[cosmic_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_coral
-[twilight_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_bronze
-[stellar_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_indigo
-[ocean_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_onyx
-[lunar_pearl]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=lunar_pearl
-[electric_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_jade
-[dawn_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_platinum
-[sonic_violet]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=sonic_violet
-[cosmic_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_jade
-[neon_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=neon_platinum
-[solar_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=solar_platinum
-[electric_crimson]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_crimson
-[midnight_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=midnight_jade
-[pastel_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=pastel_jade
-[electric_quartz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_quartz
-[crystal_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=crystal_bronze
-[ocean_violet]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_violet
-[stellar_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_onyx
-[forest_violet]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_violet
-[twilight_violet]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_violet
-[cosmic_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_bronze
-[dusk_pearl]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dusk_pearl
-[desert_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=desert_jade
-[stellar_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_jade
-[dawn_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_indigo
-[twilight_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_coral
-[dawn_gold]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_gold
-[quantum_gold]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=quantum_gold
-[cyber_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cyber_sapphire
-[retro_violet]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_violet
-[pastel_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=pastel_emerald
-[cosmic_crimson]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_crimson
-[crystal_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=crystal_emerald
-[cyber_silver]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cyber_silver
-[crystal_titanium]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=crystal_titanium
-[midnight_ruby]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=midnight_ruby
-[cyber_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cyber_jade
-[twilight_copper]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_copper
-[cosmic_pearl]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_pearl
-[lunar_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=lunar_sapphire
-[retro_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_sapphire
-[velvet_topaz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_topaz
-[velvet_pearl]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_pearl
-[electric_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_indigo
-[electric_gold]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_gold
-[forest_ruby]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_ruby
-[cosmic_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_platinum
-[dawn_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_coral
-[neon_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=neon_jade
-[lunar_crimson]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=lunar_crimson
-[forest_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_indigo
-[twilight_topaz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_topaz
-[ocean_gold]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_gold
-[ocean_quartz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_quartz
-[crystal_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=crystal_platinum
-[lunar_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=lunar_bronze
-[retro_ruby]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_ruby
-[retro_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_indigo
-[crystal_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=crystal_sapphire
-[sonic_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=sonic_sapphire
-[sonic_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=sonic_jade
-[twilight_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_sapphire
-[cosmic_amber]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_amber
-[lunar_copper]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=lunar_copper
-[cosmic_violet]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_violet
-[cyber_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cyber_emerald
-[velvet_ruby]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_ruby
-[stellar_silver]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_silver
-[forest_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_jade
-[cosmic_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_emerald
-[dusk_silver]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dusk_silver
-[forest_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_sapphire
-[midnight_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=midnight_indigo
-[desert_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=desert_onyx
-[desert_amethyst]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=desert_amethyst
-[dawn_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_onyx
-[ocean_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_bronze
-[quantum_silver]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=quantum_silver
-[midnight_titanium]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=midnight_titanium
-[ocean_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_indigo
-[electric_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_platinum
-[velvet_copper]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_copper
-[neon_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=neon_indigo
-[sonic_quartz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=sonic_quartz
-[velvet_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_jade
-[dusk_crimson]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dusk_crimson
-[dusk_violet]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dusk_violet
-[velvet_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_indigo
-[twilight_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_platinum
-[pastel_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=pastel_platinum
-[twilight_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_onyx
-[neon_violet]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=neon_violet
-[dawn_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_sapphire
-[forest_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_emerald
-[forest_crimson]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_crimson
-[crystal_pearl]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=crystal_pearl
-[ocean_crimson]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_crimson
-[sonic_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=sonic_onyx
-[sonic_copper]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=sonic_copper
-[electric_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_emerald
-[ocean_amethyst]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_amethyst
-[forest_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_coral
-[quantum_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=quantum_platinum
-[velvet_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_sapphire
-[twilight_quartz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_quartz
-[retro_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_onyx
-[dusk_gold]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dusk_gold
-[neon_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=neon_bronze
-[cyber_amethyst]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cyber_amethyst
-[stellar_ruby]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_ruby
-[cyber_ruby]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cyber_ruby
-[stellar_gold]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_gold
-[cosmic_topaz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_topaz
-[desert_amber]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=desert_amber
-[electric_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_sapphire
-[ocean_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_emerald
-[dusk_bronze]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dusk_bronze
-[cyber_indigo]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cyber_indigo
-[desert_silver]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=desert_silver
-[lunar_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=lunar_platinum
-[twilight_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_jade
-[sonic_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=sonic_emerald
-[ocean_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_coral
-[cyber_quartz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cyber_quartz
-[dawn_amber]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_amber
-[electric_violet]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_violet
-[dawn_ruby]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_ruby
-[dusk_quartz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dusk_quartz
-[crystal_crimson]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=crystal_crimson
-[midnight_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=midnight_sapphire
-[forest_platinum]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=forest_platinum
-[neon_crimson]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=neon_crimson
-[velvet_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=velvet_emerald
-[dawn_silver]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=dawn_silver
-[lunar_jade]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=lunar_jade
-[solar_silver]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=solar_silver
-[stellar_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=stellar_coral
-[retro_gold]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_gold
-[cosmic_copper]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_copper
-[crystal_onyx]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=crystal_onyx
-[electric_coral]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=electric_coral
-[desert_gold]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=desert_gold
-[pastel_ruby]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=pastel_ruby
-[pastel_amber]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=pastel_amber
-[cosmic_sapphire]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cosmic_sapphire
-[neon_pearl]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=neon_pearl
-[cyber_topaz]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=cyber_topaz
-[lunar_emerald]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=lunar_emerald
-[retro_silver]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=retro_silver
-[twilight_ruby]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=twilight_ruby
-[ocean_titanium]: https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&hide=issues,prs&cache_seconds=86400&theme=ocean_titanium
-
-
-[default_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=default
-[white_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=white
-[default_repocard_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=default_repocard
-[transparent_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=transparent
-[shadow_red_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=shadow_red
-[shadow_green_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=shadow_green
-[shadow_blue_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=shadow_blue
-[dark_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dark
-[radical_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=radical
-[merko_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=merko
-[gruvbox_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=gruvbox
-[gruvbox_light_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=gruvbox_light
-[tokyonight_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=tokyonight
-[onedark_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=onedark
-[cobalt_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cobalt
-[synthwave_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=synthwave
-[highcontrast_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=highcontrast
-[dracula_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dracula
-[prussian_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=prussian
-[monokai_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=monokai
-[vue_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=vue
-[vue-dark_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=vue-dark
-[shades-of-purple_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=shades-of-purple
-[nightowl_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=nightowl
-[buefy_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=buefy
-[blue-green_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=blue-green
-[algolia_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=algolia
-[great-gatsby_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=great-gatsby
-[darcula_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=darcula
-[bear_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=bear
-[solarized-dark_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=solarized-dark
-[solarized-light_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=solarized-light
-[chartreuse-dark_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=chartreuse-dark
-[nord_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=nord
-[gotham_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=gotham
-[material-palenight_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=material-palenight
-[graywhite_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=graywhite
-[vision-friendly-dark_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=vision-friendly-dark
-[ayu-mirage_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ayu-mirage
-[midnight-purple_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=midnight-purple
-[calm_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=calm
-[flag-india_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=flag-india
-[omni_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=omni
-[react_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=react
-[jolly_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=jolly
-[maroongold_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=maroongold
-[yeblu_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=yeblu
-[blueberry_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=blueberry
-[slateorange_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=slateorange
-[kacho_ga_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=kacho_ga
-[outrun_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=outrun
-[ocean_dark_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_dark
-[city_lights_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=city_lights
-[github_dark_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=github_dark
-[github_dark_dimmed_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=github_dark_dimmed
-[discord_old_blurple_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=discord_old_blurple
-[aura_dark_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=aura_dark
-[panda_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=panda
-[noctis_minimus_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=noctis_minimus
-[cobalt2_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cobalt2
-[swift_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=swift
-[aura_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=aura
-[apprentice_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=apprentice
-[moltack_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=moltack
-[codeSTACKr_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=codeSTACKr
-[rose_pine_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=rose_pine
-[catppuccin_latte_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=catppuccin_latte
-[catppuccin_mocha_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=catppuccin_mocha
-[date_night_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=date_night
-[one_dark_pro_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=one_dark_pro
-[rose_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=rose
-[holi_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=holi
-[neon_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=neon
-[blue_navy_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=blue_navy
-[calm_pink_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=calm_pink
-[ambient_gradient_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ambient_gradient
-[neon_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=neon_emerald
-[sonic_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=sonic_platinum
-[stellar_titanium_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_titanium
-[solar_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=solar_coral
-[twilight_silver_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_silver
-[stellar_crimson_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_crimson
-[pastel_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=pastel_bronze
-[quantum_copper_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=quantum_copper
-[stellar_amber_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_amber
-[cosmic_titanium_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_titanium
-[stellar_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_platinum
-[retro_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_coral
-[retro_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_platinum
-[sonic_topaz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=sonic_topaz
-[velvet_amethyst_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_amethyst
-[velvet_silver_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_silver
-[cosmic_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_onyx
-[retro_amethyst_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_amethyst
-[forest_topaz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_topaz
-[stellar_pearl_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_pearl
-[solar_quartz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=solar_quartz
-[pastel_topaz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=pastel_topaz
-[twilight_pearl_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_pearl
-[cyber_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cyber_platinum
-[retro_amber_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_amber
-[solar_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=solar_onyx
-[retro_topaz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_topaz
-[velvet_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_bronze
-[electric_titanium_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_titanium
-[stellar_quartz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_quartz
-[midnight_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=midnight_bronze
-[pastel_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=pastel_onyx
-[dawn_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_emerald
-[dusk_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dusk_sapphire
-[dawn_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_jade
-[stellar_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_bronze
-[forest_copper_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_copper
-[solar_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=solar_bronze
-[lunar_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=lunar_onyx
-[electric_amber_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_amber
-[retro_copper_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_copper
-[crystal_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=crystal_jade
-[dusk_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dusk_onyx
-[lunar_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=lunar_coral
-[dusk_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dusk_platinum
-[pastel_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=pastel_coral
-[solar_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=solar_indigo
-[dawn_crimson_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_crimson
-[quantum_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=quantum_bronze
-[cosmic_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_coral
-[twilight_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_bronze
-[stellar_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_indigo
-[ocean_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_onyx
-[lunar_pearl_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=lunar_pearl
-[electric_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_jade
-[dawn_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_platinum
-[sonic_violet_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=sonic_violet
-[cosmic_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_jade
-[neon_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=neon_platinum
-[solar_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=solar_platinum
-[electric_crimson_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_crimson
-[midnight_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=midnight_jade
-[pastel_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=pastel_jade
-[electric_quartz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_quartz
-[crystal_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=crystal_bronze
-[ocean_violet_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_violet
-[stellar_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_onyx
-[forest_violet_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_violet
-[twilight_violet_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_violet
-[cosmic_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_bronze
-[dusk_pearl_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dusk_pearl
-[desert_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=desert_jade
-[stellar_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_jade
-[dawn_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_indigo
-[twilight_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_coral
-[dawn_gold_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_gold
-[quantum_gold_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=quantum_gold
-[cyber_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cyber_sapphire
-[retro_violet_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_violet
-[pastel_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=pastel_emerald
-[cosmic_crimson_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_crimson
-[crystal_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=crystal_emerald
-[cyber_silver_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cyber_silver
-[crystal_titanium_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=crystal_titanium
-[midnight_ruby_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=midnight_ruby
-[cyber_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cyber_jade
-[twilight_copper_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_copper
-[cosmic_pearl_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_pearl
-[lunar_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=lunar_sapphire
-[retro_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_sapphire
-[velvet_topaz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_topaz
-[velvet_pearl_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_pearl
-[electric_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_indigo
-[electric_gold_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_gold
-[forest_ruby_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_ruby
-[cosmic_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_platinum
-[dawn_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_coral
-[neon_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=neon_jade
-[lunar_crimson_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=lunar_crimson
-[forest_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_indigo
-[twilight_topaz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_topaz
-[ocean_gold_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_gold
-[ocean_quartz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_quartz
-[crystal_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=crystal_platinum
-[lunar_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=lunar_bronze
-[retro_ruby_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_ruby
-[retro_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_indigo
-[crystal_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=crystal_sapphire
-[sonic_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=sonic_sapphire
-[sonic_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=sonic_jade
-[twilight_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_sapphire
-[cosmic_amber_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_amber
-[lunar_copper_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=lunar_copper
-[cosmic_violet_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_violet
-[cyber_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cyber_emerald
-[velvet_ruby_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_ruby
-[stellar_silver_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_silver
-[forest_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_jade
-[cosmic_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_emerald
-[dusk_silver_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dusk_silver
-[forest_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_sapphire
-[midnight_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=midnight_indigo
-[desert_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=desert_onyx
-[desert_amethyst_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=desert_amethyst
-[dawn_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_onyx
-[ocean_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_bronze
-[quantum_silver_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=quantum_silver
-[midnight_titanium_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=midnight_titanium
-[ocean_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_indigo
-[electric_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_platinum
-[velvet_copper_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_copper
-[neon_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=neon_indigo
-[sonic_quartz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=sonic_quartz
-[velvet_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_jade
-[dusk_crimson_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dusk_crimson
-[dusk_violet_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dusk_violet
-[velvet_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_indigo
-[twilight_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_platinum
-[pastel_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=pastel_platinum
-[twilight_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_onyx
-[neon_violet_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=neon_violet
-[dawn_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_sapphire
-[forest_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_emerald
-[forest_crimson_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_crimson
-[crystal_pearl_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=crystal_pearl
-[ocean_crimson_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_crimson
-[sonic_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=sonic_onyx
-[sonic_copper_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=sonic_copper
-[electric_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_emerald
-[ocean_amethyst_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_amethyst
-[forest_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_coral
-[quantum_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=quantum_platinum
-[velvet_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_sapphire
-[twilight_quartz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_quartz
-[retro_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_onyx
-[dusk_gold_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dusk_gold
-[neon_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=neon_bronze
-[cyber_amethyst_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cyber_amethyst
-[stellar_ruby_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_ruby
-[cyber_ruby_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cyber_ruby
-[stellar_gold_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_gold
-[cosmic_topaz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_topaz
-[desert_amber_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=desert_amber
-[electric_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_sapphire
-[ocean_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_emerald
-[dusk_bronze_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dusk_bronze
-[cyber_indigo_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cyber_indigo
-[desert_silver_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=desert_silver
-[lunar_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=lunar_platinum
-[twilight_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_jade
-[sonic_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=sonic_emerald
-[ocean_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_coral
-[cyber_quartz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cyber_quartz
-[dawn_amber_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_amber
-[electric_violet_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_violet
-[dawn_ruby_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_ruby
-[dusk_quartz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dusk_quartz
-[crystal_crimson_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=crystal_crimson
-[midnight_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=midnight_sapphire
-[forest_platinum_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=forest_platinum
-[neon_crimson_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=neon_crimson
-[velvet_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=velvet_emerald
-[dawn_silver_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=dawn_silver
-[lunar_jade_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=lunar_jade
-[solar_silver_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=solar_silver
-[stellar_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=stellar_coral
-[retro_gold_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_gold
-[cosmic_copper_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_copper
-[crystal_onyx_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=crystal_onyx
-[electric_coral_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=electric_coral
-[desert_gold_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=desert_gold
-[pastel_ruby_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=pastel_ruby
-[pastel_amber_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=pastel_amber
-[cosmic_sapphire_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cosmic_sapphire
-[neon_pearl_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=neon_pearl
-[cyber_topaz_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=cyber_topaz
-[lunar_emerald_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=lunar_emerald
-[retro_silver_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=retro_silver
-[twilight_ruby_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=twilight_ruby
-[ocean_titanium_repo]: https://dev-readme-stats.vercel.app/api/pin/?username=alvar3zjos3&repo=dev-readme-stats&cache_seconds=86400&theme=ocean_titanium
-
-
-[default_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=default
-[white_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=white
-[default_repocard_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=default_repocard
-[transparent_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=transparent
-[shadow_red_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=shadow_red
-[shadow_green_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=shadow_green
-[shadow_blue_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=shadow_blue
-[dark_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dark
-[radical_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=radical
-[merko_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=merko
-[gruvbox_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=gruvbox
-[gruvbox_light_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=gruvbox_light
-[tokyonight_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=tokyonight
-[onedark_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=onedark
-[cobalt_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cobalt
-[synthwave_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=synthwave
-[highcontrast_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=highcontrast
-[dracula_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dracula
-[prussian_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=prussian
-[monokai_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=monokai
-[vue_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=vue
-[vue-dark_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=vue-dark
-[shades-of-purple_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=shades-of-purple
-[nightowl_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=nightowl
-[buefy_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=buefy
-[blue-green_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=blue-green
-[algolia_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=algolia
-[great-gatsby_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=great-gatsby
-[darcula_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=darcula
-[bear_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=bear
-[solarized-dark_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=solarized-dark
-[solarized-light_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=solarized-light
-[chartreuse-dark_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=chartreuse-dark
-[nord_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=nord
-[gotham_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=gotham
-[material-palenight_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=material-palenight
-[graywhite_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=graywhite
-[vision-friendly-dark_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=vision-friendly-dark
-[ayu-mirage_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ayu-mirage
-[midnight-purple_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=midnight-purple
-[calm_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=calm
-[flag-india_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=flag-india
-[omni_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=omni
-[react_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=react
-[jolly_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=jolly
-[maroongold_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=maroongold
-[yeblu_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=yeblu
-[blueberry_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=blueberry
-[slateorange_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=slateorange
-[kacho_ga_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=kacho_ga
-[outrun_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=outrun
-[ocean_dark_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_dark
-[city_lights_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=city_lights
-[github_dark_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=github_dark
-[github_dark_dimmed_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=github_dark_dimmed
-[discord_old_blurple_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=discord_old_blurple
-[aura_dark_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=aura_dark
-[panda_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=panda
-[noctis_minimus_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=noctis_minimus
-[cobalt2_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cobalt2
-[swift_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=swift
-[aura_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=aura
-[apprentice_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=apprentice
-[moltack_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=moltack
-[codeSTACKr_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=codeSTACKr
-[rose_pine_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=rose_pine
-[catppuccin_latte_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=catppuccin_latte
-[catppuccin_mocha_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=catppuccin_mocha
-[date_night_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=date_night
-[one_dark_pro_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=one_dark_pro
-[rose_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=rose
-[holi_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=holi
-[neon_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=neon
-[blue_navy_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=blue_navy
-[calm_pink_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=calm_pink
-[ambient_gradient_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ambient_gradient
-[neon_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=neon_emerald
-[sonic_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=sonic_platinum
-[stellar_titanium_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_titanium
-[solar_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=solar_coral
-[twilight_silver_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_silver
-[stellar_crimson_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_crimson
-[pastel_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=pastel_bronze
-[quantum_copper_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=quantum_copper
-[stellar_amber_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_amber
-[cosmic_titanium_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_titanium
-[stellar_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_platinum
-[retro_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_coral
-[retro_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_platinum
-[sonic_topaz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=sonic_topaz
-[velvet_amethyst_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_amethyst
-[velvet_silver_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_silver
-[cosmic_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_onyx
-[retro_amethyst_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_amethyst
-[forest_topaz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_topaz
-[stellar_pearl_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_pearl
-[solar_quartz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=solar_quartz
-[pastel_topaz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=pastel_topaz
-[twilight_pearl_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_pearl
-[cyber_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cyber_platinum
-[retro_amber_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_amber
-[solar_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=solar_onyx
-[retro_topaz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_topaz
-[velvet_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_bronze
-[electric_titanium_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_titanium
-[stellar_quartz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_quartz
-[midnight_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=midnight_bronze
-[pastel_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=pastel_onyx
-[dawn_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_emerald
-[dusk_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dusk_sapphire
-[dawn_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_jade
-[stellar_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_bronze
-[forest_copper_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_copper
-[solar_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=solar_bronze
-[lunar_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=lunar_onyx
-[electric_amber_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_amber
-[retro_copper_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_copper
-[crystal_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=crystal_jade
-[dusk_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dusk_onyx
-[lunar_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=lunar_coral
-[dusk_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dusk_platinum
-[pastel_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=pastel_coral
-[solar_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=solar_indigo
-[dawn_crimson_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_crimson
-[quantum_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=quantum_bronze
-[cosmic_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_coral
-[twilight_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_bronze
-[stellar_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_indigo
-[ocean_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_onyx
-[lunar_pearl_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=lunar_pearl
-[electric_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_jade
-[dawn_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_platinum
-[sonic_violet_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=sonic_violet
-[cosmic_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_jade
-[neon_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=neon_platinum
-[solar_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=solar_platinum
-[electric_crimson_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_crimson
-[midnight_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=midnight_jade
-[pastel_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=pastel_jade
-[electric_quartz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_quartz
-[crystal_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=crystal_bronze
-[ocean_violet_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_violet
-[stellar_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_onyx
-[forest_violet_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_violet
-[twilight_violet_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_violet
-[cosmic_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_bronze
-[dusk_pearl_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dusk_pearl
-[desert_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=desert_jade
-[stellar_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_jade
-[dawn_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_indigo
-[twilight_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_coral
-[dawn_gold_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_gold
-[quantum_gold_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=quantum_gold
-[cyber_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cyber_sapphire
-[retro_violet_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_violet
-[pastel_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=pastel_emerald
-[cosmic_crimson_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_crimson
-[crystal_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=crystal_emerald
-[cyber_silver_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cyber_silver
-[crystal_titanium_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=crystal_titanium
-[midnight_ruby_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=midnight_ruby
-[cyber_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cyber_jade
-[twilight_copper_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_copper
-[cosmic_pearl_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_pearl
-[lunar_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=lunar_sapphire
-[retro_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_sapphire
-[velvet_topaz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_topaz
-[velvet_pearl_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_pearl
-[electric_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_indigo
-[electric_gold_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_gold
-[forest_ruby_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_ruby
-[cosmic_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_platinum
-[dawn_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_coral
-[neon_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=neon_jade
-[lunar_crimson_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=lunar_crimson
-[forest_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_indigo
-[twilight_topaz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_topaz
-[ocean_gold_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_gold
-[ocean_quartz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_quartz
-[crystal_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=crystal_platinum
-[lunar_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=lunar_bronze
-[retro_ruby_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_ruby
-[retro_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_indigo
-[crystal_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=crystal_sapphire
-[sonic_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=sonic_sapphire
-[sonic_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=sonic_jade
-[twilight_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_sapphire
-[cosmic_amber_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_amber
-[lunar_copper_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=lunar_copper
-[cosmic_violet_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_violet
-[cyber_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cyber_emerald
-[velvet_ruby_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_ruby
-[stellar_silver_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_silver
-[forest_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_jade
-[cosmic_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_emerald
-[dusk_silver_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dusk_silver
-[forest_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_sapphire
-[midnight_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=midnight_indigo
-[desert_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=desert_onyx
-[desert_amethyst_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=desert_amethyst
-[dawn_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_onyx
-[ocean_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_bronze
-[quantum_silver_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=quantum_silver
-[midnight_titanium_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=midnight_titanium
-[ocean_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_indigo
-[electric_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_platinum
-[velvet_copper_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_copper
-[neon_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=neon_indigo
-[sonic_quartz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=sonic_quartz
-[velvet_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_jade
-[dusk_crimson_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dusk_crimson
-[dusk_violet_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dusk_violet
-[velvet_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_indigo
-[twilight_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_platinum
-[pastel_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=pastel_platinum
-[twilight_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_onyx
-[neon_violet_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=neon_violet
-[dawn_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_sapphire
-[forest_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_emerald
-[forest_crimson_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_crimson
-[crystal_pearl_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=crystal_pearl
-[ocean_crimson_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_crimson
-[sonic_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=sonic_onyx
-[sonic_copper_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=sonic_copper
-[electric_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_emerald
-[ocean_amethyst_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_amethyst
-[forest_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_coral
-[quantum_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=quantum_platinum
-[velvet_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_sapphire
-[twilight_quartz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_quartz
-[retro_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_onyx
-[dusk_gold_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dusk_gold
-[neon_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=neon_bronze
-[cyber_amethyst_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cyber_amethyst
-[stellar_ruby_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_ruby
-[cyber_ruby_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cyber_ruby
-[stellar_gold_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_gold
-[cosmic_topaz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_topaz
-[desert_amber_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=desert_amber
-[electric_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_sapphire
-[ocean_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_emerald
-[dusk_bronze_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dusk_bronze
-[cyber_indigo_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cyber_indigo
-[desert_silver_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=desert_silver
-[lunar_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=lunar_platinum
-[twilight_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_jade
-[sonic_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=sonic_emerald
-[ocean_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_coral
-[cyber_quartz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cyber_quartz
-[dawn_amber_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_amber
-[electric_violet_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_violet
-[dawn_ruby_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_ruby
-[dusk_quartz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dusk_quartz
-[crystal_crimson_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=crystal_crimson
-[midnight_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=midnight_sapphire
-[forest_platinum_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=forest_platinum
-[neon_crimson_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=neon_crimson
-[velvet_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=velvet_emerald
-[dawn_silver_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=dawn_silver
-[lunar_jade_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=lunar_jade
-[solar_silver_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=solar_silver
-[stellar_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=stellar_coral
-[retro_gold_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_gold
-[cosmic_copper_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_copper
-[crystal_onyx_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=crystal_onyx
-[electric_coral_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=electric_coral
-[desert_gold_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=desert_gold
-[pastel_ruby_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=pastel_ruby
-[pastel_amber_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=pastel_amber
-[cosmic_sapphire_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cosmic_sapphire
-[neon_pearl_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=neon_pearl
-[cyber_topaz_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=cyber_topaz
-[lunar_emerald_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=lunar_emerald
-[retro_silver_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=retro_silver
-[twilight_ruby_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=twilight_ruby
-[ocean_titanium_lang]: https://dev-readme-stats.vercel.app/api/top-langs/?username=alvar3zjos3&layout=compact&cache_seconds=86400&theme=ocean_titanium
-
-
-[default_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=default
-[white_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=white
-[default_repocard_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=default_repocard
-[transparent_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=transparent
-[shadow_red_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=shadow_red
-[shadow_green_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=shadow_green
-[shadow_blue_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=shadow_blue
-[dark_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dark
-[radical_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=radical
-[merko_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=merko
-[gruvbox_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=gruvbox
-[gruvbox_light_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=gruvbox_light
-[tokyonight_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=tokyonight
-[onedark_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=onedark
-[cobalt_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cobalt
-[synthwave_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=synthwave
-[highcontrast_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=highcontrast
-[dracula_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dracula
-[prussian_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=prussian
-[monokai_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=monokai
-[vue_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=vue
-[vue-dark_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=vue-dark
-[shades-of-purple_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=shades-of-purple
-[nightowl_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=nightowl
-[buefy_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=buefy
-[blue-green_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=blue-green
-[algolia_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=algolia
-[great-gatsby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=great-gatsby
-[darcula_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=darcula
-[bear_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=bear
-[solarized-dark_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=solarized-dark
-[solarized-light_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=solarized-light
-[chartreuse-dark_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=chartreuse-dark
-[nord_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=nord
-[gotham_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=gotham
-[material-palenight_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=material-palenight
-[graywhite_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=graywhite
-[vision-friendly-dark_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=vision-friendly-dark
-[ayu-mirage_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ayu-mirage
-[midnight-purple_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=midnight-purple
-[calm_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=calm
-[flag-india_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=flag-india
-[omni_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=omni
-[react_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=react
-[jolly_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=jolly
-[maroongold_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=maroongold
-[yeblu_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=yeblu
-[blueberry_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=blueberry
-[slateorange_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=slateorange
-[kacho_ga_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=kacho_ga
-[outrun_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=outrun
-[ocean_dark_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_dark
-[city_lights_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=city_lights
-[github_dark_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=github_dark
-[github_dark_dimmed_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=github_dark_dimmed
-[discord_old_blurple_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=discord_old_blurple
-[aura_dark_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=aura_dark
-[panda_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=panda
-[noctis_minimus_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=noctis_minimus
-[cobalt2_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cobalt2
-[swift_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=swift
-[aura_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=aura
-[apprentice_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=apprentice
-[moltack_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=moltack
-[codeSTACKr_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=codeSTACKr
-[rose_pine_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=rose_pine
-[catppuccin_latte_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=catppuccin_latte
-[catppuccin_mocha_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=catppuccin_mocha
-[date_night_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=date_night
-[one_dark_pro_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=one_dark_pro
-[rose_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=rose
-[holi_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=holi
-[neon_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=neon
-[blue_navy_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=blue_navy
-[calm_pink_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=calm_pink
-[ambient_gradient_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ambient_gradient
-[neon_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=neon_emerald
-[sonic_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=sonic_platinum
-[stellar_titanium_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_titanium
-[solar_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=solar_coral
-[twilight_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_silver
-[stellar_crimson_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_crimson
-[pastel_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=pastel_bronze
-[quantum_copper_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=quantum_copper
-[stellar_amber_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_amber
-[cosmic_titanium_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_titanium
-[stellar_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_platinum
-[retro_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_coral
-[retro_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_platinum
-[sonic_topaz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=sonic_topaz
-[velvet_amethyst_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_amethyst
-[velvet_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_silver
-[cosmic_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_onyx
-[retro_amethyst_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_amethyst
-[forest_topaz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_topaz
-[stellar_pearl_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_pearl
-[solar_quartz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=solar_quartz
-[pastel_topaz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=pastel_topaz
-[twilight_pearl_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_pearl
-[cyber_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cyber_platinum
-[retro_amber_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_amber
-[solar_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=solar_onyx
-[retro_topaz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_topaz
-[velvet_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_bronze
-[electric_titanium_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_titanium
-[stellar_quartz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_quartz
-[midnight_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=midnight_bronze
-[pastel_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=pastel_onyx
-[dawn_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_emerald
-[dusk_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dusk_sapphire
-[dawn_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_jade
-[stellar_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_bronze
-[forest_copper_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_copper
-[solar_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=solar_bronze
-[lunar_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=lunar_onyx
-[electric_amber_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_amber
-[retro_copper_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_copper
-[crystal_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=crystal_jade
-[dusk_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dusk_onyx
-[lunar_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=lunar_coral
-[dusk_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dusk_platinum
-[pastel_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=pastel_coral
-[solar_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=solar_indigo
-[dawn_crimson_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_crimson
-[quantum_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=quantum_bronze
-[cosmic_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_coral
-[twilight_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_bronze
-[stellar_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_indigo
-[ocean_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_onyx
-[lunar_pearl_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=lunar_pearl
-[electric_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_jade
-[dawn_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_platinum
-[sonic_violet_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=sonic_violet
-[cosmic_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_jade
-[neon_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=neon_platinum
-[solar_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=solar_platinum
-[electric_crimson_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_crimson
-[midnight_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=midnight_jade
-[pastel_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=pastel_jade
-[electric_quartz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_quartz
-[crystal_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=crystal_bronze
-[ocean_violet_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_violet
-[stellar_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_onyx
-[forest_violet_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_violet
-[twilight_violet_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_violet
-[cosmic_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_bronze
-[dusk_pearl_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dusk_pearl
-[desert_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=desert_jade
-[stellar_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_jade
-[dawn_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_indigo
-[twilight_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_coral
-[dawn_gold_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_gold
-[quantum_gold_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=quantum_gold
-[cyber_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cyber_sapphire
-[retro_violet_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_violet
-[pastel_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=pastel_emerald
-[cosmic_crimson_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_crimson
-[crystal_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=crystal_emerald
-[cyber_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cyber_silver
-[crystal_titanium_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=crystal_titanium
-[midnight_ruby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=midnight_ruby
-[cyber_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cyber_jade
-[twilight_copper_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_copper
-[cosmic_pearl_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_pearl
-[lunar_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=lunar_sapphire
-[retro_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_sapphire
-[velvet_topaz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_topaz
-[velvet_pearl_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_pearl
-[electric_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_indigo
-[electric_gold_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_gold
-[forest_ruby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_ruby
-[cosmic_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_platinum
-[dawn_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_coral
-[neon_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=neon_jade
-[lunar_crimson_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=lunar_crimson
-[forest_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_indigo
-[twilight_topaz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_topaz
-[ocean_gold_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_gold
-[ocean_quartz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_quartz
-[crystal_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=crystal_platinum
-[lunar_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=lunar_bronze
-[retro_ruby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_ruby
-[retro_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_indigo
-[crystal_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=crystal_sapphire
-[sonic_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=sonic_sapphire
-[sonic_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=sonic_jade
-[twilight_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_sapphire
-[cosmic_amber_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_amber
-[lunar_copper_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=lunar_copper
-[cosmic_violet_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_violet
-[cyber_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cyber_emerald
-[velvet_ruby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_ruby
-[stellar_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_silver
-[forest_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_jade
-[cosmic_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_emerald
-[dusk_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dusk_silver
-[forest_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_sapphire
-[midnight_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=midnight_indigo
-[desert_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=desert_onyx
-[desert_amethyst_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=desert_amethyst
-[dawn_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_onyx
-[ocean_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_bronze
-[quantum_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=quantum_silver
-[midnight_titanium_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=midnight_titanium
-[ocean_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_indigo
-[electric_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_platinum
-[velvet_copper_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_copper
-[neon_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=neon_indigo
-[sonic_quartz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=sonic_quartz
-[velvet_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_jade
-[dusk_crimson_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dusk_crimson
-[dusk_violet_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dusk_violet
-[velvet_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_indigo
-[twilight_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_platinum
-[pastel_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=pastel_platinum
-[twilight_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_onyx
-[neon_violet_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=neon_violet
-[dawn_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_sapphire
-[forest_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_emerald
-[forest_crimson_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_crimson
-[crystal_pearl_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=crystal_pearl
-[ocean_crimson_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_crimson
-[sonic_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=sonic_onyx
-[sonic_copper_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=sonic_copper
-[electric_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_emerald
-[ocean_amethyst_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_amethyst
-[forest_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_coral
-[quantum_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=quantum_platinum
-[velvet_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_sapphire
-[twilight_quartz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_quartz
-[retro_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_onyx
-[dusk_gold_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dusk_gold
-[neon_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=neon_bronze
-[cyber_amethyst_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cyber_amethyst
-[stellar_ruby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_ruby
-[cyber_ruby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cyber_ruby
-[stellar_gold_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_gold
-[cosmic_topaz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_topaz
-[desert_amber_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=desert_amber
-[electric_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_sapphire
-[ocean_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_emerald
-[dusk_bronze_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dusk_bronze
-[cyber_indigo_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cyber_indigo
-[desert_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=desert_silver
-[lunar_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=lunar_platinum
-[twilight_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_jade
-[sonic_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=sonic_emerald
-[ocean_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_coral
-[cyber_quartz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cyber_quartz
-[dawn_amber_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_amber
-[electric_violet_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_violet
-[dawn_ruby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_ruby
-[dusk_quartz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dusk_quartz
-[crystal_crimson_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=crystal_crimson
-[midnight_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=midnight_sapphire
-[forest_platinum_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=forest_platinum
-[neon_crimson_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=neon_crimson
-[velvet_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=velvet_emerald
-[dawn_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=dawn_silver
-[lunar_jade_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=lunar_jade
-[solar_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=solar_silver
-[stellar_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=stellar_coral
-[retro_gold_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_gold
-[cosmic_copper_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_copper
-[crystal_onyx_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=crystal_onyx
-[electric_coral_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=electric_coral
-[desert_gold_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=desert_gold
-[pastel_ruby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=pastel_ruby
-[pastel_amber_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=pastel_amber
-[cosmic_sapphire_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cosmic_sapphire
-[neon_pearl_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=neon_pearl
-[cyber_topaz_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=cyber_topaz
-[lunar_emerald_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=lunar_emerald
-[retro_silver_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=retro_silver
-[twilight_ruby_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=twilight_ruby
-[ocean_titanium_waka]: https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&cache_seconds=86400&theme=ocean_titanium
+[↑ Volver a los temas](#temas-disponibles)
+<!-- THEMES:END -->

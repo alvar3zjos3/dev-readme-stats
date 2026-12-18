@@ -1,10 +1,10 @@
 // @ts-check
 
 import { retryer } from "../common/retryer.js";
-import { logger } from "../common/log.js";
+
 import { excludeRepositories } from "../common/envs.js";
-import { CustomError, MissingParamError } from "../common/error.js";
-import { wrapTextMultiline } from "../common/fmt.js";
+import { MissingParamError } from "../common/error.js";
+import { checkUserErrors } from "../common/error.js";
 import { request } from "../common/http.js";
 
 /**
@@ -47,7 +47,7 @@ const fetcher = (variables, token) => {
 };
 
 /**
- * @typedef {import("./types").TopLangData} TopLangData Datos de lenguajes principales.
+ * @typedef {import("./types.js").TopLangData} TopLangData Datos de lenguajes principales.
  */
 
 /**
@@ -71,91 +71,51 @@ const fetchTopLanguages = async (
 
   const res = await retryer(fetcher, { login: username });
 
-  if (res.data.errors) {
-    logger.error(res.data.errors);
-    if (res.data.errors[0].type === "NOT_FOUND") {
-      throw new CustomError(
-        res.data.errors[0].message || "No se pudo obtener el usuario.",
-        CustomError.USER_NOT_FOUND,
-      );
-    }
-    if (res.data.errors[0].message) {
-      throw new CustomError(
-        wrapTextMultiline(res.data.errors[0].message, 90, 1)[0],
-        res.statusText,
-      );
-    }
-    throw new CustomError(
-      "Algo salió mal al intentar recuperar los datos de lenguaje usando la API de GraphQL.",
-      CustomError.GRAPHQL_ERROR,
-    );
+  checkUserErrors(res.data.errors);
+
+  const repoNodes = res.data.data.user.repositories.nodes;
+  if (!Array.isArray(repoNodes)) {
+    throw new Error("Repositorios no válidos");
   }
-
-  let repoNodes = res.data.data.user.repositories.nodes;
-  /** @type {Record<string, boolean>} */
-  let repoToHide = {};
-  const allExcludedRepos = [...exclude_repo, ...excludeRepositories];
-
-  // poblar el mapa repoToHide para búsquedas rápidas
-  // mientras se filtran
-  if (allExcludedRepos) {
-    allExcludedRepos.forEach((repoName) => {
-      repoToHide[repoName] = true;
-    });
-  }
-
-  // filtrar repositorios a ocultar
-  repoNodes = repoNodes
-    .sort((a, b) => b.size - a.size)
-    .filter((name) => !repoToHide[name.name]);
-
-  let repoCount = 0;
-
-  repoNodes = repoNodes
-    .filter((node) => node.languages.edges.length > 0)
-    // aplanar la lista de nodos de lenguaje
-    .reduce((acc, curr) => curr.languages.edges.concat(acc), [])
-    .reduce((acc, prev) => {
-      // obtener el tamaño del lenguaje (bytes)
-      let langSize = prev.size;
-
-      // si ya tenemos el lenguaje en el acumulador
-      // & el nombre del lenguaje actual es igual al anterior
-      // agregar el tamaño al tamaño del lenguaje e incrementar repoCount.
-      if (acc[prev.node.name] && prev.node.name === acc[prev.node.name].name) {
-        langSize = prev.size + acc[prev.node.name].size;
-        repoCount += 1;
-      } else {
-        // restablecer repoCount a 1
-        // el lenguaje debe existir en al menos un repositorio para ser detectado
-        repoCount = 1;
+  const excluded = new Set([...exclude_repo, ...excludeRepositories]);
+  const languages = new Map();
+  for (const repo of repoNodes) {
+    if (excluded.has(repo.name)) {
+      continue;
+    }
+    if (!Array.isArray(repo.languages?.edges)) {
+      throw new Error("Lenguajes no válidos");
+    }
+    for (const { node, size } of repo.languages.edges) {
+      if (
+        typeof node?.name !== "string" ||
+        !node.name ||
+        !Number.isSafeInteger(size) ||
+        size < 0
+      ) {
+        throw new Error("Métrica de lenguaje no válida");
       }
-      return {
-        ...acc,
-        [prev.node.name]: {
-          name: prev.node.name,
-          color: prev.node.color,
-          size: langSize,
-          count: repoCount,
-        },
+      const lang = languages.get(node.name) ?? {
+        name: node.name,
+        color: node.color,
+        count: 0,
+        size: 0,
       };
-    }, {});
-
-  Object.keys(repoNodes).forEach((name) => {
-    // cálculo del índice de comparación
-    repoNodes[name].size =
-      Math.pow(repoNodes[name].size, size_weight) *
-      Math.pow(repoNodes[name].count, count_weight);
-  });
-
-  const topLangs = Object.keys(repoNodes)
-    .sort((a, b) => repoNodes[b].size - repoNodes[a].size)
-    .reduce((result, key) => {
-      result[key] = repoNodes[key];
-      return result;
-    }, {});
-
-  return topLangs;
+      lang.size += size;
+      lang.count++;
+      languages.set(node.name, lang);
+    }
+  }
+  for (const lang of languages.values()) {
+    lang.size =
+      Math.pow(lang.size, size_weight) * Math.pow(lang.count, count_weight);
+    if (!Number.isFinite(lang.size)) {
+      throw new Error("Ponderación de lenguaje no válida");
+    }
+  }
+  return Object.fromEntries(
+    [...languages].sort((a, b) => b[1].size - a[1].size),
+  );
 };
 
 export { fetchTopLanguages };

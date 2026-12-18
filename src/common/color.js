@@ -23,6 +23,7 @@ const isValidHexColor = (hexColor) => {
 const isValidGradient = (colors) => {
   return (
     colors.length > 2 &&
+    /^-?\d+(?:\.\d+)?$/.test(colors[0]) &&
     colors.slice(1).every((color) => isValidHexColor(color))
   );
 };
@@ -92,7 +93,10 @@ const getCardColors = ({
   const isThemeProvided = theme !== null && theme !== undefined;
 
   // @ts-ignore
-  const selectedTheme = isThemeProvided ? themes[theme] : defaultTheme;
+  const selectedTheme =
+    isThemeProvided && Object.hasOwn(themes, theme)
+      ? themes[theme]
+      : defaultTheme;
 
   const defaultBorderColor =
     "border_color" in selectedTheme
@@ -148,3 +152,14 @@ const getCardColors = ({
 };
 
 export { isValidHexColor, isValidGradient, getCardColors };
+
+/**
+ * @param {string | null} value Color de lenguaje externo.
+ * @returns {string} Color seguro para SVG.
+ */
+export const languageColor = (value) =>
+  typeof value === "string" &&
+  value.startsWith("#") &&
+  isValidHexColor(value.slice(1))
+    ? value
+    : "#858585";

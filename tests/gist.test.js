@@ -13,6 +13,7 @@ const gist_data = {
   data: {
     viewer: {
       gist: {
+        isPublic: true,
         description:
           "List of countries and territories in English and Spanish: name, continent, capital, dial code, country codes, TLD, and area in sq km. Lista de países y territorios en Inglés y Español: nombre, continente, capital, código de teléfono, códigos de país, dominio y área en km cuadrados. Updated 2023",
         owner: {

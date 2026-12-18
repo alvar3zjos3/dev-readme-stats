@@ -1,100 +1,77 @@
 // @ts-check
-
 import { CustomError } from "./error.js";
-import { logger } from "./log.js";
+import "./envs.js";
 
-// Variables de script.
+// Las claves pueden tener huecos. Una misma credencial solo se intenta una vez.
+const tokens = [
+  ...new Set(
+    Object.keys(process.env)
+      .filter((name) => /^PAT_[1-9]\d*$/.test(name))
+      .sort((a, b) => Number(a.slice(4)) - Number(b.slice(4)))
+      .map((name) => process.env[name]?.trim())
+      .filter(Boolean),
+  ),
+];
 
-// Cuenta la cantidad de tokens disponibles de la API de GitHub.
-const PATs = Object.keys(process.env).filter((key) =>
-  /PAT_\d*$/.exec(key),
-).length;
-const RETRIES = process.env.NODE_ENV === "test" ? 7 : PATs;
+export const RETRIES = tokens.length;
 
 /**
- * @typedef {import("axios").AxiosResponse} AxiosResponse Axios response.
- * @typedef {(variables: any, token: string, retriesForTests?: number) => Promise<AxiosResponse>} FetcherFunction Fetcher function.
+ * Las cuotas individuales permiten pasar al siguiente token. Un límite
+ * secundario con Retry-After se respeta sin cambiar de identidad.
+ * @param {(variables: any, token: string, index: number) => Promise<import("axios").AxiosResponse>} fetcher Operación idempotente.
+ * @param {unknown} variables Variables de la consulta.
+ * @returns {Promise<import("axios").AxiosResponse>} Respuesta sin mensajes de transporte.
  */
-
-/**
- * Intenta ejecutar la función fetcher hasta que tenga éxito o se alcance el número máximo de reintentos.
- *
- * @param {FetcherFunction} fetcher La función fetcher.
- * @param {any} variables Objeto con argumentos para pasar a la función fetcher.
- * @param {number} retries Cuántas veces reintentar.
- * @returns {Promise<any>} La respuesta de la función fetcher.
- */
-const retryer = async (fetcher, variables, retries = 0) => {
-  if (!RETRIES) {
+export async function retryer(fetcher, variables) {
+  if (!tokens.length) {
     throw new CustomError(
       "No se encontraron tokens de la API de GitHub",
       CustomError.NO_TOKENS,
     );
   }
-
-  if (retries > RETRIES) {
-    throw new CustomError(
-      "Tiempo de inactividad por límite de tasa de la API de GitHub",
-      CustomError.MAX_RETRY,
-    );
+  for (const [index, token] of tokens.entries()) {
+    try {
+      const response = await fetcher(variables, token, index);
+      const errors = response.data?.errors;
+      if (
+        Array.isArray(errors) &&
+        errors.some(
+          (error) =>
+            error?.type === "RATE_LIMITED" ||
+            /rate limit/i.test(error?.message ?? ""),
+        )
+      ) {
+        continue;
+      }
+      return response;
+    } catch (error) {
+      const { status, headers, data } = error?.response ?? {};
+      if (!status) {
+        throw new CustomError(
+          "No se pudo consultar GitHub",
+          CustomError.GRAPHQL_ERROR,
+        );
+      }
+      const exhausted =
+        status === 403 && String(headers?.["x-ratelimit-remaining"]) === "0";
+      if (
+        !headers?.["retry-after"] &&
+        (exhausted ||
+          status === 401 ||
+          data?.message === "Bad credentials" ||
+          data?.message === "Sorry. Your account was suspended.")
+      ) {
+        continue;
+      }
+      throw new CustomError(
+        `Error HTTP de GitHub (${status})`,
+        CustomError.GITHUB_REST_API_ERROR,
+      );
+    }
   }
-
-  try {
-    // intenta traer con el primer token desde RETRIES es 0 index estoy agregando +1
-    let response = await fetcher(
-      variables,
-      // @ts-ignore
-      process.env[`PAT_${retries + 1}`],
-      // utilizado en pruebas para simular limitación de tasa
-      retries,
-    );
-
-    // reacciona tanto a señales de limitación de tasa basadas en tipo como en mensaje.
-    // https://github.com/alvar3zjos3/dev-readme-stats/issues/4425
-    const errors = response?.data?.errors;
-    const errorType = errors?.[0]?.type;
-    const errorMsg = errors?.[0]?.message || "";
-    const isRateLimited =
-      (errors && errorType === "RATE_LIMITED") || /rate limit/i.test(errorMsg);
-
-    // si se alcanza el límite de tasa, aumenta los REINTENTOS y llama recursivamente al retryer
-    // con nombre de usuario y REINTENTOS actuales
-    if (isRateLimited) {
-      logger.log(`PAT_${retries + 1} Failed`);
-      retries++;
-      // devuelve directamente de la función
-      return retryer(fetcher, variables, retries);
-    }
-
-    // finalmente devuelve la respuesta
-    return response;
-  } catch (err) {
-    /** @type {any} */
-    const e = err;
-
-    // error de red/inesperado → dejar que la persona que llama lo trate como un fracaso
-    if (!e?.response) {
-      throw e;
-    }
-
-    // prettier-ignore
-    // también comprobando credenciales incorrectas si algún token se invalida
-    const isBadCredential =
-      e?.response?.data?.message === "Bad credentials";
-    const isAccountSuspended =
-      e?.response?.data?.message === "Sorry. Your account was suspended.";
-
-    if (isBadCredential || isAccountSuspended) {
-      logger.log(`PAT_${retries + 1} Failed`);
-      retries++;
-      // devuelve directamente de la función
-      return retryer(fetcher, variables, retries);
-    }
-
-    // Error HTTP con una respuesta → devuélvelo para que la persona que llama lo maneje
-    return e.response;
-  }
-};
-
-export { retryer, RETRIES };
+  throw new CustomError(
+    "Tiempo de inactividad por límite de tasa de la API de GitHub",
+    CustomError.MAX_RETRY,
+  );
+}
 export default retryer;

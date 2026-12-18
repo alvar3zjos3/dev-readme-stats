@@ -1,4 +1,6 @@
 // @ts-check
+import { validOptions } from "../src/common/options.js";
+import { loadCardData } from "../src/common/card-data.js";
 
 import { renderWakatimeCard } from "../src/cards/wakatime.js";
 import { renderError } from "../src/common/render.js";
@@ -19,6 +21,11 @@ import { themes } from "../themes/index.js";
 
 // @ts-ignore
 export default async (req, res) => {
+  if (!validOptions("wakatime", req.query, false)) {
+    res.setHeader("Content-Type", "image/svg+xml");
+    res.setHeader("Cache-Control", "no-store");
+    return res.send(renderError({ message: "Opciones de tarjeta no válidas" }));
+  }
   const {
     username,
     title_color,
@@ -46,11 +53,9 @@ export default async (req, res) => {
 
   res.setHeader("Content-Type", "image/svg+xml");
 
-  //CORRECCIÓN: sanitizar username y custom_title antes de usarlos
+  // Card codifica el título una sola vez al renderizarlo.
   const safeUsername = username ? encodeHTML(String(username)) : undefined;
-  const safeCustomTitle = custom_title
-    ? encodeHTML(String(custom_title))
-    : undefined;
+  const safeCustomTitle = custom_title ? String(custom_title) : undefined;
   const safeLocale = locale ? encodeHTML(String(locale).toLowerCase()) : null;
 
   /**
@@ -129,7 +134,7 @@ export default async (req, res) => {
 
   try {
     //pasar safeUsername al fetcher, no el valor crudo
-    const stats = await fetchWakatimeStats({
+    const stats = await loadCardData(req, fetchWakatimeStats, {
       username: safeUsername ?? "",
       api_domain,
     });
@@ -152,11 +157,12 @@ export default async (req, res) => {
         hide: parseArray(hide),
         line_height,
         icon_color: safeIconColor,
-        hide_progress,
+        hide_progress: parseBoolean(hide_progress),
         border_radius,
         locale: safeLocale ?? undefined,
         layout,
-        langs_count,
+        langs_count:
+          langs_count === undefined ? undefined : Number(langs_count),
         display_format,
         disable_animations: parseBoolean(disable_animations),
         title_color: safeTitleColor,
