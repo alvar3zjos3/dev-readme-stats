@@ -194,3 +194,14 @@ describe("Card", () => {
     ).toHaveAttribute("stop-color", "#f00");
   });
 });
+
+it("escapa el resumen accesible y conserva el título al ocultar el encabezado", () => {
+  const card = new Card({ defaultTitle: "Mis proyectos", customTitle: "" });
+  card.setHideTitle(true);
+  card.setAccessibilityDescription("C++ & <HTML> 🚀");
+  document.body.innerHTML = card.render("");
+  const image = document.querySelector("svg");
+  expect(image).toHaveAccessibleName("Mis proyectos");
+  expect(image).toHaveAccessibleDescription("C++ & <HTML> 🚀");
+  expect(image.querySelector("desc").children).toHaveLength(0);
+});

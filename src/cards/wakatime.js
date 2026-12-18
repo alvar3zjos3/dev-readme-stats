@@ -439,6 +439,14 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
     },
   });
 
+  card.setAccessibilityDescription(
+    filteredLanguages
+      .map(
+        (lang) =>
+          `${lang.name} ${formatLanguageValue({ lang, display_format })}`,
+      )
+      .join(", "),
+  );
   if (disable_animations) {
     card.disableAnimations();
   }

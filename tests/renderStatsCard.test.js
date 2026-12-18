@@ -58,6 +58,28 @@ describe("Prueba de renderStatsCard", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("conserva tildes y símbolos sin interpretar el nombre como marcado", () => {
+    const name = "José & Zoë <b>🚀</b>";
+    document.body.innerHTML = renderStatsCard({ ...stats, name });
+    const title = "Estadísticas de GitHub de " + name;
+    expect(document.querySelector(".header").textContent).toBe(title);
+    expect(document.querySelector("#titleId").textContent).toBe(title);
+    expect(document.querySelector("b")).toBeNull();
+  });
+
+  it("omite el rango y las métricas ocultas de la descripción accesible", () => {
+    document.body.innerHTML = renderStatsCard(stats, {
+      hide_rank: true,
+      hide: ["stars"],
+      hide_title: true,
+    });
+    const svg = document.querySelector("svg");
+    expect(svg).toHaveAccessibleName("Estadísticas de GitHub de Jose Alvarez");
+    expect(svg).toHaveAccessibleDescription(/últimos 12 meses/);
+    expect(svg.querySelector("desc").textContent).not.toMatch(/Estrellas|A[+]/);
+    expect(svg.querySelector("title").textContent).not.toContain("A+");
+  });
+
   it("debe tener proper name apostrophe", () => {
     document.body.innerHTML = renderStatsCard({ ...stats, name: "Anil Das" });
 

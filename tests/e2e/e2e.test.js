@@ -139,6 +139,11 @@ const requestCard = async (base, route) => {
   const svg = await response.text();
   expect(svg).toContain('data-testid="main-card-body"');
   expect(svg).not.toContain("data-card-error");
+  expect(svg).toContain('aria-labelledby="titleId"');
+  expect(svg).toMatch(/<title id="titleId">[^<]+<\/title>/);
+  if (svg.includes('aria-describedby="descId"')) {
+    expect(svg).toMatch(/<desc id="descId">[^<]+<\/desc>/);
+  }
   return svg;
 };
 

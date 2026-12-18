@@ -569,27 +569,14 @@ const renderStatsCard = (stats, options = {}) => {
         </g>
       </g>`;
 
-  // Etiquetas de accesibilidad
-  const labels = Object.keys(STATS)
-    .filter((key) => !hide.includes(key))
-    .map((key) => {
-      // @ts-ignore
-      const stats = STATS[key];
-      if (key === "commits") {
-        return `${i18n.t("statcard.commits")} ${getTotalCommitsYearLabel(
-          include_all_commits,
-          commits_year,
-          i18n,
-        )} : ${stats.value}`;
-      }
-      return `${stats.label}: ${stats.value}`;
-    })
-    .join(", ");
-
-  card.setAccessibilityLabel({
-    title: `${card.title}, Rank: ${rank.level}`,
-    desc: labels,
-  });
+  // La descripción comparte las etiquetas y la visibilidad de las filas.
+  const labels = Object.entries(STATS)
+    .filter(([key]) => !hide.includes(key))
+    .map(([, stat]) => `${stat.label}: ${stat.value}${stat.unitSymbol ?? ""}`);
+  if (!hide_rank) {
+    labels.push(rank.level);
+  }
+  card.setAccessibilityDescription(labels.join(", "));
 
   return card.render(`
     ${rankCircle}
