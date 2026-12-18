@@ -85,11 +85,24 @@ for (const file of readdirSync(".github/workflows").filter((file) =>
 )) {
   const workflow = load(read(`.github/workflows/${file}`));
   assert(workflow.permissions && workflow.permissions !== "write-all", file);
+  assert(!Object.hasOwn(workflow.on, "pull_request_target"), file);
+  if (workflow.on.workflow_run) {
+    assert.deepEqual(workflow.on.workflow_run.workflows, [
+      load(read(".github/workflows/test.yml")).name,
+    ]);
+    assert.deepEqual(workflow.permissions, {});
+  }
   for (const job of Object.values(workflow.jobs)) {
     assert(job.permissions !== "write-all", file);
     for (const step of job.steps ?? []) {
       if (step.uses) {
         assert.match(step.uses, /@[a-f0-9]{40}$/);
+        if (workflow.on.workflow_run) {
+          assert.match(
+            step.uses,
+            /^(actions\/labeler|step-security\/harden-runner)@/,
+          );
+        }
       }
     }
   }

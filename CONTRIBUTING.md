@@ -35,7 +35,7 @@ El [flujo de pruebas](.github/workflows/test.yml) también compara el motor inst
 
 ## Temas y traducciones
 
-La incorporación de temas nuevos está pausada. El [flujo de cierre](.github/workflows/theme-prs-closer.yml) actúa cuando un PR abierto del proyecto original recibe la etiqueta `themes`. Para personalizar tu perfil, consulta [las opciones de las tarjetas](readme.md#opciones).
+La incorporación de temas nuevos está pausada. Tras las pruebas de un PR, el [etiquetador](.github/workflows/label-pr.yml) usa los metadatos de GitHub sin ejecutar código de la propuesta. Solo tramita ejecuciones asociadas a un único PR abierto y al mismo commit en la rama base `master`. El cierre automático requiere la etiqueta `themes` y que el único archivo cambiado sea `themes/index.js`. Los casos sin asociación inequívoca requieren revisión manual. Para personalizar tu perfil, consulta [las opciones de las tarjetas](readme.md#opciones).
 
 Si corriges un tema existente, ejecuta `npm run theme-readme-gen` y revisa el diff. El generador de [la galería](themes/README.md) sustituye solo el bloque entre `<!-- THEMES:START -->` y `<!-- THEMES:END -->`. Si el documento ya existe y falta un marcador, restáuralo desde el historial. No lo regeneres borrando el archivo.
 
