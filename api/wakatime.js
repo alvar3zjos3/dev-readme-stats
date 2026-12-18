@@ -1,4 +1,5 @@
 // @ts-check
+import { validOptions } from "../src/common/options.js";
 import { loadCardData } from "../src/common/card-data.js";
 
 import { renderWakatimeCard } from "../src/cards/wakatime.js";
@@ -20,6 +21,11 @@ import { themes } from "../themes/index.js";
 
 // @ts-ignore
 export default async (req, res) => {
+  if (!validOptions("wakatime", req.query, false)) {
+    res.setHeader("Content-Type", "image/svg+xml");
+    res.setHeader("Cache-Control", "no-store");
+    return res.send(renderError({ message: "Opciones de tarjeta no válidas" }));
+  }
   const {
     username,
     title_color,
@@ -151,11 +157,12 @@ export default async (req, res) => {
         hide: parseArray(hide),
         line_height,
         icon_color: safeIconColor,
-        hide_progress,
+        hide_progress: parseBoolean(hide_progress),
         border_radius,
         locale: safeLocale ?? undefined,
         layout,
-        langs_count,
+        langs_count:
+          langs_count === undefined ? undefined : Number(langs_count),
         display_format,
         disable_animations: parseBoolean(disable_animations),
         title_color: safeTitleColor,

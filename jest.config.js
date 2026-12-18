@@ -1,6 +1,7 @@
 export default {
   clearMocks: true,
   transform: {},
+  setupFiles: ["<rootDir>/tests/setup-tokens.js"],
   testEnvironment: "jsdom",
   coverageProvider: "v8",
   testPathIgnorePatterns: ["<rootDir>/node_modules/", "<rootDir>/tests/e2e/"],

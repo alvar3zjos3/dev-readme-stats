@@ -73,9 +73,9 @@ const CACHE_TTL = {
 const resolveCacheSeconds = ({ requested, def, min, max }) => {
   let cacheSeconds = clampValue(isNaN(requested) ? def : requested, min, max);
 
-  if (process.env.CACHE_SECONDS) {
-    const envCacheSeconds = parseInt(process.env.CACHE_SECONDS, 10);
-    if (!isNaN(envCacheSeconds)) {
+  if (/^\d+$/.test(process.env.CACHE_SECONDS ?? "")) {
+    const envCacheSeconds = Number(process.env.CACHE_SECONDS);
+    if (Number.isSafeInteger(envCacheSeconds)) {
       cacheSeconds = envCacheSeconds;
     }
   }

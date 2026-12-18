@@ -27,9 +27,9 @@ const data_stats = {
       repositories: {
         totalCount: 5,
         nodes: [
-          { name: "test-repo-1", stargazers: { totalCount: 100 } },
-          { name: "test-repo-2", stargazers: { totalCount: 100 } },
-          { name: "test-repo-3", stargazers: { totalCount: 100 } },
+          { name: "test-repo-1", stargazerCount: 100 },
+          { name: "test-repo-2", stargazerCount: 100 },
+          { name: "test-repo-3", stargazerCount: 100 },
         ],
         pageInfo: {
           hasNextPage: true,
@@ -58,8 +58,8 @@ const data_repo = {
     user: {
       repositories: {
         nodes: [
-          { name: "test-repo-4", stargazers: { totalCount: 50 } },
-          { name: "test-repo-5", stargazers: { totalCount: 50 } },
+          { name: "test-repo-4", stargazerCount: 50 },
+          { name: "test-repo-5", stargazerCount: 50 },
         ],
         pageInfo: {
           hasNextPage: false,
@@ -75,11 +75,11 @@ const data_repo_zero_stars = {
     user: {
       repositories: {
         nodes: [
-          { name: "test-repo-1", stargazers: { totalCount: 100 } },
-          { name: "test-repo-2", stargazers: { totalCount: 100 } },
-          { name: "test-repo-3", stargazers: { totalCount: 100 } },
-          { name: "test-repo-4", stargazers: { totalCount: 0 } },
-          { name: "test-repo-5", stargazers: { totalCount: 0 } },
+          { name: "test-repo-1", stargazerCount: 100 },
+          { name: "test-repo-2", stargazerCount: 100 },
+          { name: "test-repo-3", stargazerCount: 100 },
+          { name: "test-repo-4", stargazerCount: 0 },
+          { name: "test-repo-5", stargazerCount: 0 },
         ],
         pageInfo: {
           hasNextPage: true,
@@ -197,7 +197,7 @@ describe("Prueba de fetchStats", () => {
     mock.onPost("https://api.github.com/graphql").reply(200, error);
 
     await expect(fetchStats("alvar3zjos3")).rejects.toThrow(
-      "No se pudo resolver el usuario con el login de 'noname'.",
+      "Usuario no encontrado",
     );
   });
 
@@ -542,4 +542,32 @@ describe("Integridad de las estadísticas", () => {
       "cursor",
     );
   });
+});
+
+it("acota ambos extremos del año UTC, también en años bisiestos", async () => {
+  await fetchStats("dev", false, [], false, false, false, 2024);
+  const { query, variables } = JSON.parse(mock.history.post[0].data);
+  expect(query).toContain("from: $startTime, to: $endTime");
+  expect(variables).toMatchObject({
+    startTime: "2024-01-01T00:00:00Z",
+    endTime: "2024-12-31T23:59:59Z",
+  });
+});
+it.each([
+  [false, 0],
+  [false, 2020.5],
+  [false, 9999],
+  [true, 2020],
+])("rechaza opciones de commits incompatibles %s %s", async (all, year) => {
+  await expect(
+    fetchStats("dev", all, [], false, false, false, year),
+  ).rejects.toThrow("Año");
+  expect(mock.history.post).toHaveLength(0);
+});
+
+it("usa el contador de estrellas sin consultar identidades", async () => {
+  await fetchStats("dev");
+  const { query } = JSON.parse(mock.history.post[0].data);
+  expect(query).toContain("stargazerCount");
+  expect(query).not.toContain("stargazers {");
 });

@@ -1,11 +1,11 @@
 name: Pruebas
 on:
   push:
-    branches:
-      - master
+    branches: ["**"]
   pull_request:
-    branches:
-      - master
+  workflow_dispatch:
+  schedule:
+    - cron: "37 4 * * 1"
 
 permissions:
   contents: read
@@ -43,6 +43,14 @@ jobs:
       - name: Auditoría de dependencias
         if: matrix.node-version == '26.x'
         run: npm audit
+
+      - name: Comprobar tipos y documentación
+        if: matrix.node-version == '26.x'
+        run: |
+          npm run typecheck
+          npm run check:docs
+          npm run theme-readme-gen
+          git diff --exit-code -- themes/README.md
 
       - name: Ejecutar ESLint
         if: matrix.node-version == '26.x'
@@ -93,3 +101,24 @@ jobs:
       - run: pnpm install --frozen-lockfile --prod --ignore-scripts
         working-directory: .action
       - run: node scripts/check-action.js .action
+      - name: Comprobar la versión de la CLI de Vercel del contenedor
+        if:
+          github.event_name == 'schedule' || github.event_name ==
+          'workflow_dispatch'
+        run: |
+          pinned=$(jq -er '.postCreateCommand | capture("vercel@(?<version>[0-9]+[.][0-9]+[.][0-9]+)$").version' .devcontainer/devcontainer.json)
+          latest=$(npm view vercel@latest version)
+          [[ "$latest" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          if [[ "$pinned" != "$latest" ]]; then
+            echo "::warning file=.devcontainer/devcontainer.json::Revisar Vercel CLI $pinned frente a $latest."
+          fi
+      - name: Comprobar desfases del motor y sus dependencias
+        if:
+          github.event_name == 'schedule' || github.event_name ==
+          'workflow_dispatch'
+        run: |
+          core=.action/node_modules/dev-readme-stats
+          diff -qr src "$core/src"
+          diff -qr api "$core/api"
+          diff -q themes/index.js "$core/themes/index.js"
+          diff -u <(jq -S '.dependencies' package.json) <(jq -S '.dependencies' "$core/package.json")

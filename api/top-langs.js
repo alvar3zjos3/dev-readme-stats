@@ -1,4 +1,5 @@
 // @ts-check
+import { validOptions } from "../src/common/options.js";
 import { loadCardData } from "../src/common/card-data.js";
 
 import { renderTopLanguages } from "../src/cards/top-languages.js";
@@ -20,6 +21,11 @@ import { isLocaleAvailable } from "../src/translations.js";
 
 // @ts-ignore
 export default async (req, res) => {
+  if (!validOptions("top-langs", req.query, false)) {
+    res.setHeader("Content-Type", "image/svg+xml");
+    res.setHeader("Cache-Control", "no-store");
+    return res.send(renderError({ message: "Opciones de tarjeta no válidas" }));
+  }
   const {
     username,
     hide,
@@ -67,46 +73,6 @@ export default async (req, res) => {
       renderError({
         message: "Algo salió mal",
         secondaryMessage: "Lenguaje no encontrado",
-        renderOptions: {
-          title_color,
-          text_color,
-          bg_color,
-          border_color,
-          theme,
-        },
-      }),
-    );
-  }
-
-  if (
-    layout !== undefined &&
-    (typeof layout !== "string" ||
-      !["compact", "normal", "donut", "donut-vertical", "pie"].includes(layout))
-  ) {
-    return res.send(
-      renderError({
-        message: "Algo salió mal",
-        secondaryMessage: "Entrada de layout incorrecta",
-        renderOptions: {
-          title_color,
-          text_color,
-          bg_color,
-          border_color,
-          theme,
-        },
-      }),
-    );
-  }
-
-  if (
-    stats_format !== undefined &&
-    (typeof stats_format !== "string" ||
-      !["bytes", "percentages"].includes(stats_format))
-  ) {
-    return res.send(
-      renderError({
-        message: "Algo salió mal",
-        secondaryMessage: "Entrada de stats_format incorrecta",
         renderOptions: {
           title_color,
           text_color,

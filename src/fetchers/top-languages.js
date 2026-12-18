@@ -3,8 +3,8 @@
 import { retryer } from "../common/retryer.js";
 
 import { excludeRepositories } from "../common/envs.js";
-import { CustomError, MissingParamError } from "../common/error.js";
-import { wrapTextMultiline } from "../common/fmt.js";
+import { MissingParamError } from "../common/error.js";
+import { checkUserErrors } from "../common/error.js";
 import { request } from "../common/http.js";
 
 /**
@@ -47,7 +47,7 @@ const fetcher = (variables, token) => {
 };
 
 /**
- * @typedef {import("./types").TopLangData} TopLangData Datos de lenguajes principales.
+ * @typedef {import("./types.js").TopLangData} TopLangData Datos de lenguajes principales.
  */
 
 /**
@@ -71,24 +71,7 @@ const fetchTopLanguages = async (
 
   const res = await retryer(fetcher, { login: username });
 
-  if (res.data.errors) {
-    if (res.data.errors[0].type === "NOT_FOUND") {
-      throw new CustomError(
-        res.data.errors[0].message || "No se pudo obtener el usuario.",
-        CustomError.USER_NOT_FOUND,
-      );
-    }
-    if (res.data.errors[0].message) {
-      throw new CustomError(
-        wrapTextMultiline(res.data.errors[0].message, 90, 1)[0],
-        res.statusText,
-      );
-    }
-    throw new CustomError(
-      "Algo salió mal al intentar recuperar los datos de lenguaje usando la API de GraphQL.",
-      CustomError.GRAPHQL_ERROR,
-    );
-  }
+  checkUserErrors(res.data.errors);
 
   const repoNodes = res.data.data.user.repositories.nodes;
   if (!Array.isArray(repoNodes)) {

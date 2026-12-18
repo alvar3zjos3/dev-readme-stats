@@ -7,7 +7,11 @@ import { load } from "js-yaml";
 import { themes } from "../themes/index.js";
 
 const yaml = (file) => load(fs.readFileSync(file, "utf8"));
-const { jobs } = yaml(".github/workflows/update-stats.yml");
+const workflow = yaml(".github/workflows/update-stats.yml");
+const { jobs } = workflow;
+assert.deepEqual(workflow.permissions, {});
+assert(workflow.on.schedule.length > 0);
+assert(jobs.generate.if.includes("default_branch"));
 const step = jobs.generate.steps.find((s) => s.id === "cards");
 const [, ref] = step.uses.match(
   /^alvar3zjos3\/dev-readme-stats-action@([a-f0-9]{40})$/,
@@ -45,14 +49,21 @@ if (process.argv[2] === "--ref") {
   );
   assert.equal(
     step.with.token,
-    "${{ matrix.card == 'stats' && secrets.STATS_TOKEN || github.token }}",
+    "${{ github.event_name != 'pull_request' && matrix.card == 'stats' && secrets.STATS_TOKEN || github.token }}",
   );
   assert.deepEqual(jobs.generate.permissions, { contents: "read" });
   assert.deepEqual(jobs.create_pr.permissions, {
     contents: "write",
     "pull-requests": "write",
   });
-  assert.equal(jobs.create_pr.needs, "generate");
+  assert.equal(jobs.verify.needs, "generate");
+  assert.deepEqual(jobs.verify.permissions, { contents: "read" });
+  assert.equal(jobs.create_pr.needs, "verify");
+  assert(jobs.create_pr.if.includes("github.event_name != 'pull_request'"));
+  assert(jobs.create_pr.if.includes("default_branch"));
+  assert.equal(jobs.verify.steps.at(-1).with.name, "verified");
+  assert.equal(jobs.create_pr.steps.at(-2).with.name, "verified");
+  assert.equal(jobs.create_pr.steps.at(-2).with.path, "profile/themes/");
   assert.equal(
     jobs.generate.steps.at(-1).with.path,
     "${{ steps.cards.outputs.path }}/",
@@ -66,6 +77,10 @@ if (process.argv[2] === "--ref") {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "integration-"));
   const stage = path.resolve("scripts/stage-cards.js");
   const readme = fs.readFileSync("readme.md");
+  assert(
+    readme.includes(ref),
+    "El SHA documentado no coincide con update-stats.yml.",
+  );
   const workspace = path.join(tmp, "render");
   const artifact = path.join(workspace, "profile/themes");
   const output = path.join(tmp, "output");
@@ -125,9 +140,22 @@ if (process.argv[2] === "--ref") {
     );
     const sample = path.join(tmp, "profile/themes/default/stats.svg");
     const previous = fs.readFileSync(sample);
-    fs.writeFileSync(path.join(artifact, "default/stats.svg"), "<svg/>");
+    const unchanged = fs.statSync(sample).ino;
+    assert.match(run([stage, artifact], tmp), / 0 cambios\./);
+    assert.equal(fs.statSync(sample).ino, unchanged);
+    const broken = path.join(artifact, "default/stats.svg");
+    fs.writeFileSync(
+      broken,
+      '<svg xmlns="http://www.w3.org/2000/svg"><g data-testid="main-card-body"><text></g></svg>',
+    );
     assert.throws(() => run([stage, artifact], tmp));
     assert.deepEqual(fs.readFileSync(sample), previous);
+    fs.writeFileSync(broken, previous);
+    const missing = path.join(artifact, "white/pin.svg");
+    fs.unlinkSync(missing);
+    assert.throws(() => run([stage, artifact], tmp));
+    assert.deepEqual(fs.readFileSync(sample), previous);
+    assert.equal(fs.statSync(sample).ino, unchanged);
     for (const dir of [tmp, workspace]) {
       assert.deepEqual(fs.readFileSync(path.join(dir, "readme.md")), readme);
     }

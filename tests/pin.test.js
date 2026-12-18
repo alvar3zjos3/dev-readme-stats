@@ -14,9 +14,7 @@ const data_repo = {
     username: "alvar3zjos3",
     name: "convoychat",
     isPrivate: false,
-    stargazers: {
-      totalCount: 38000,
-    },
+    stargazerCount: 38000,
     description: "Help us take over the world! React + TS + GraphQL Chat App",
     primaryLanguage: {
       color: "#2b7489",
@@ -61,7 +59,7 @@ describe("Prueba de /api/pin", () => {
       // @ts-ignore
       renderRepoCard({
         ...data_repo.repository,
-        starCount: data_repo.repository.stargazers.totalCount,
+        starCount: data_repo.repository.stargazerCount,
       }),
     );
   });
@@ -92,7 +90,7 @@ describe("Prueba de /api/pin", () => {
         // @ts-ignore
         {
           ...data_repo.repository,
-          starCount: data_repo.repository.stargazers.totalCount,
+          starCount: data_repo.repository.stargazerCount,
         },
         { ...req.query },
       ),

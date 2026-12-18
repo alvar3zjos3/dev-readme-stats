@@ -4,13 +4,14 @@
     "features": {
         "ghcr.io/devcontainers/features/node:2": { "version": "26" }
     },
-    "forwardPorts": [3000],
+    "forwardPorts": [3000, 9000],
     "portsAttributes": {
-        "3000": { "label": "HTTP" }
+        "3000": { "label": "Vercel" },
+        "9000": { "label": "Express" }
     },
     "appPort": [],
 
-    "postCreateCommand": "npm ci --ignore-scripts && npm install -g vercel@69.4.0",
+    "postCreateCommand": "npm ci --ignore-scripts && npm install -g --ignore-scripts vercel@69.5.0",
 
     "customizations": {
         "vscode": {

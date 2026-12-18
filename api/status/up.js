@@ -1,124 +1,47 @@
 // @ts-check
-
-/**
- * @file Contains a simple cloud function that can be used to check if the PATs are still
- * functional.
- *
- * @description This function is currently rate limited to 1 request per 5 minutes.
- */
-
 import { request } from "../../src/common/http.js";
-import retryer from "../../src/common/retryer.js";
-import { logger } from "../../src/common/log.js";
+import { retryer } from "../../src/common/retryer.js";
 
-export const RATE_LIMIT_SECONDS = 60 * 5; // 1 request per 5 minutes
+// Es el TTL del CDN, no una garantía de limitación por cliente.
+export const RATE_LIMIT_SECONDS = 5 * 60;
 
-/**
- * Simple uptime check fetcher for the PATs.
- *
- * @param {any} variables Fetcher variables.
- * @param {string} token GitHub token.
- * @returns {Promise<import('axios').AxiosResponse>} The response.
- */
-const uptimeFetcher = (variables, token) => {
-  return request(
-    {
-      query: `
-        query {
-          rateLimit {
-              remaining
-          }
-        }
-        `,
-      variables,
-    },
-    {
-      Authorization: `bearer ${token}`,
-    },
+const fetchQuota = (variables, token) =>
+  request(
+    { query: "query { rateLimit { remaining } }", variables },
+    { Authorization: `bearer ${token}` },
   );
-};
 
 /**
- * @typedef {{
- *  schemaVersion: number;
- *  label: string;
- *  message: "up" | "down";
- *  color: "brightgreen" | "red";
- *  isError: boolean
- * }} ShieldsResponse Shields.io response object.
+ * Publica solo la disponibilidad agregada, sin identidad ni cuotas.
+ * @param {{query: {type?: unknown}}} req Solicitud.
+ * @param {{setHeader: Function, send: Function}} res Respuesta.
+ * @returns {Promise<void>} Escribe una única respuesta.
  */
-
-/**
- * Creates Json response that can be used for shields.io dynamic card generation.
- *
- * @param {boolean} up Whether the PATs are up or not.
- * @returns {ShieldsResponse}  Dynamic shields.io JSON response object.
- *
- * @see https://shields.io/endpoint.
- */
-const shieldsUptimeBadge = (up) => {
-  const schemaVersion = 1;
-  const isError = true;
-  const label = "Instancia pública";
-  const message = up ? "up" : "down";
-  const color = up ? "brightgreen" : "red";
-  return {
-    schemaVersion,
-    label,
-    message,
-    color,
-    isError,
-  };
-};
-
-/**
- * Cloud function that returns whether the PATs are still functional.
- *
- * @param {any} req The request.
- * @param {any} res The response.
- * @returns {Promise<void>} Nothing.
- */
-export default async (req, res) => {
-  let { type } = req.query;
-  type = type ? type.toLowerCase() : "boolean";
-
-  res.setHeader("Content-Type", "application/json");
-
+export default async function status(req, res) {
+  const type =
+    typeof req.query.type === "string" ? req.query.type.toLowerCase() : "";
+  let up = false;
   try {
-    let PATsValid = true;
-    try {
-      await retryer(uptimeFetcher, {});
-    } catch (err) {
-      // Resolve eslint no-unused-vars
-      err;
-
-      PATsValid = false;
-    }
-
-    if (PATsValid) {
-      res.setHeader(
-        "Cache-Control",
-        `max-age=0, s-maxage=${RATE_LIMIT_SECONDS}`,
-      );
-    } else {
-      res.setHeader("Cache-Control", "no-store");
-    }
-
-    switch (type) {
-      case "shields":
-        res.send(shieldsUptimeBadge(PATsValid));
-        break;
-      case "json":
-        res.send({ up: PATsValid });
-        break;
-      default:
-        res.send(PATsValid);
-        break;
-    }
+    const { data } = await retryer(fetchQuota, {});
+    const remaining = data.data?.rateLimit?.remaining;
+    up = !data.errors && Number.isSafeInteger(remaining) && remaining > 0;
   } catch {
-    // Return fail boolean if something went wrong.
-    logger.error("Error al consultar el estado de GitHub");
-    res.setHeader("Cache-Control", "no-store");
-    res.send("No se pudo consultar GitHub");
+    // Una consulta no verificable nunca se considera saludable.
   }
-};
+  res.setHeader("Content-Type", "application/json");
+  res.setHeader(
+    "Cache-Control",
+    up ? `max-age=0, s-maxage=${RATE_LIMIT_SECONDS}` : "no-store",
+  );
+  if (type === "shields") {
+    res.send({
+      schemaVersion: 1,
+      label: "Instancia pública",
+      message: up ? "up" : "down",
+      color: up ? "brightgreen" : "red",
+      isError: !up,
+    });
+  } else {
+    res.send(type === "json" ? { up } : up);
+  }
+}

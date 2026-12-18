@@ -68,8 +68,12 @@ describe("Límites de red", () => {
   it("no acepta una respuesta incompleta de WakaTime como actividad cero", async () => {
     mock.onGet().reply(200, { data: {} });
     await expect(
-      fetchWakatimeStats({ username: "dev", api_domain: "invalid.example" }),
+      fetchWakatimeStats({ username: "dev", api_domain: "wakatime.com" }),
     ).rejects.toThrow();
+    await expect(
+      fetchWakatimeStats({ username: "dev", api_domain: "invalid.example" }),
+    ).rejects.toThrow("Dominio");
+    expect(mock.history.get).toHaveLength(1);
     expect(mock.history.get[0].url).toMatch(/^https:\/\/wakatime\.com\//);
   });
 });

@@ -3,7 +3,7 @@
 import toEmoji from "emoji-name-map";
 
 /**
- * Devuelve un booleano si el valor es "true" o "false", de lo contrario devuelve el valor tal como está.
+ * Devuelve un booleano si el valor es "true" o "false", para otros valores devuelve undefined.
  *
  * @param {string | boolean} value El valor a analizar.
  * @returns {boolean | undefined } El valor analizado.
@@ -45,8 +45,7 @@ const parseArray = (str) => {
  * @returns {number} El número fijado.
  */
 const clampValue = (number, min, max) => {
-  // @ts-ignore
-  if (Number.isNaN(parseInt(number, 10))) {
+  if (!Number.isFinite(Number(number))) {
     return min;
   }
   return Math.max(min, Math.min(number, max));
@@ -66,22 +65,22 @@ const lowercaseTrim = (name) => name.toLowerCase().trim();
  * @template T Objeto de idioma.
  * @param {Array<T>} arr Arreglo de lenguajes.
  * @param {number} perChunk Cantidad de lenguajes por columna.
- * @returns {Array<T>} Arreglo de lenguajes dividido en dos columnas.
+ * @returns {T[][]} Arreglo de lenguajes dividido en dos columnas.
  */
 const chunkArray = (arr, perChunk) => {
+  /** @type {T[][]} */
+  const chunks = [];
   return arr.reduce((resultArray, item, index) => {
     const chunkIndex = Math.floor(index / perChunk);
 
     if (!resultArray[chunkIndex]) {
-      // @ts-ignore
       resultArray[chunkIndex] = []; // comienza un nuevo fragmento
     }
 
-    // @ts-ignore
     resultArray[chunkIndex].push(item);
 
     return resultArray;
-  }, []);
+  }, chunks);
 };
 
 /**
@@ -99,20 +98,6 @@ const parseEmojis = (str) => {
   });
 };
 
-/**
- * Obtiene la diferencia en minutos entre dos fechas.
- *
- * @param {Date} d1 Primera fecha.
- * @param {Date} d2 Segunda fecha.
- * @returns {number} Cantidad de minutos entre las dos fechas.
- */
-const dateDiff = (d1, d2) => {
-  const date1 = new Date(d1);
-  const date2 = new Date(d2);
-  const diff = date1.getTime() - date2.getTime();
-  return Math.round(diff / (1000 * 60));
-};
-
 export {
   parseBoolean,
   parseArray,
@@ -120,5 +105,4 @@ export {
   lowercaseTrim,
   chunkArray,
   parseEmojis,
-  dateDiff,
 };

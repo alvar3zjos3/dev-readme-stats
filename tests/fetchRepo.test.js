@@ -8,7 +8,7 @@ const data_repo = {
   repository: {
     name: "convoychat",
     isPrivate: false,
-    stargazers: { totalCount: 38000 },
+    stargazerCount: 38000,
     description: "Help us take over the world! React + TS + GraphQL Chat App",
     primaryLanguage: {
       color: "#2b7489",
@@ -62,4 +62,12 @@ describe("Prueba de fetchRepo", () => {
       "Repositorio no encontrado",
     );
   });
+});
+
+it("pide solo el contador público necesario para el pin", async () => {
+  mock.onPost().reply(200, data_user);
+  await fetchRepo("dev", "convoychat");
+  const { query } = JSON.parse(mock.history.post[0].data);
+  expect(query).toContain("stargazerCount");
+  expect(query).not.toContain("stargazers {");
 });

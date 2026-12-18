@@ -8,6 +8,7 @@ const gist_data = {
   data: {
     viewer: {
       gist: {
+        isPublic: true,
         description:
           "List of countries and territories in English and Spanish: name, continent, capital, dial code, country codes, TLD, and area in sq km. Lista de países y territorios en Inglés y Español: nombre, continente, capital, código de teléfono, códigos de país, dominio y área en km cuadrados. Updated 2023",
         owner: {
@@ -105,7 +106,7 @@ describe("Prueba de fetchGist", () => {
     mock.onPost("https://api.github.com/graphql").reply(200, gist_errors_data);
 
     await expect(fetchGist("bbfce31e0217a3689c8d961a356cb10d")).rejects.toThrow(
-      "Some test GraphQL error",
+      "No se pudo consultar GitHub",
     );
   });
 
@@ -115,3 +116,12 @@ describe("Prueba de fetchGist", () => {
     );
   });
 });
+
+it.each([false, null, undefined])(
+  "exige un gist explícitamente público (%s)",
+  async (isPublic) => {
+    const gist = { ...gist_data.data.viewer.gist, isPublic };
+    mock.onPost().reply(200, { data: { viewer: { gist } } });
+    await expect(fetchGist("abcd")).rejects.toThrow("Gist no encontrado");
+  },
+);

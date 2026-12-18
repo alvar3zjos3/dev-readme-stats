@@ -1,110 +1,52 @@
-# Contribuir a [dev-readme-stats](https://github.com/alvar3zjos3/dev-readme-stats)
+# Contribuir a Dev Readme Stats
 
-¡Agradecemos tu aporte! Queremos que contribuir a este proyecto sea lo más sencillo y transparente posible, ya sea:
-
-- Reportando [un problema](https://github.com/alvar3zjos3/dev-readme-stats/issues/new?assignees=&labels=bug&template=bug_report.yml).
-- [Discutiendo](https://github.com/alvar3zjos3/dev-readme-stats/discussions) el estado actual del código.
-- Enviando [una corrección](https://github.com/alvar3zjos3/dev-readme-stats/compare).
-- Proponiendo [nuevas funciones](https://github.com/alvar3zjos3/dev-readme-stats/issues/new?assignees=&labels=enhancement&template=feature_request.yml).
-- Convirtiéndote en mantenedor.
-
-> [!NOTE]
-> Este proyecto es un fork localizado de [github-readme-stats](https://github.com/anuraghazra/github-readme-stats). Consulta el archivo [LICENSE](./LICENSE) para la atribución correspondiente.
-
-## Todos los cambios se realizan mediante pull requests
-
-Los pull requests son la mejor forma de proponer cambios. Damos la bienvenida a tus PR:
-
-1. Haz fork del repositorio y crea tu rama desde `master`.
-2. Si añades código que debe probarse, incluye pruebas de ejemplo.
-3. Si cambias las APIs, actualiza la documentación.
-4. Envía el pull request.
+Crea una rama desde `master`, incluye pruebas para el comportamiento que cambies y abre un PR. Respeta el [Código de conducta](CODE_OF_CONDUCT.md) y la [licencia MIT](LICENSE). Para comunicar una vulnerabilidad sigue la [política de seguridad](SECURITY.md).
 
 ## Desarrollo local
 
-Para ejecutar y probar **dev-readme-stats**, sigue estos pasos (asegúrate de tener una cuenta en [Vercel](https://vercel.com/)):
-
-1. Instala [Vercel CLI](https://vercel.com/download).
-2. Haz fork del repositorio y clona el código en tu máquina local.
-3. Ejecuta `npm ci` en la raíz del repositorio.
-4. Ejecuta `vercel` en la raíz y sigue los pasos del asistente.
-5. Ejecuta `vercel dev` para iniciar el servidor de desarrollo en <http://localhost:9000>.
-6. Crea un archivo `.env` en la raíz con `NODE_ENV=development` para desactivar la caché en local.
-7. Las tarjetas estarán disponibles en `http://localhost:9000/api?username=alvar3zjos3`.
-
-**Alternativa con Express:**
+Usa Node.js 26 LTS, indicado en [`.nvmrc`](.nvmrc). Los mínimos de las ramas compatibles figuran en [`package.json`](package.json). La instalación de CI omite los scripts del ciclo de vida, incluida la activación de Husky. Las pruebas utilizan credenciales ficticias y respuestas simuladas.
 
 ```bash
-npm ci
-node express.js
+npm ci --ignore-scripts
+npm run typecheck
+npm run lint
+npm run format:check
+npm test -- --maxWorkers=2
+npm run test:e2e -- --runInBand
+npm run bench
+npm run check:docs
+npm audit
 ```
 
-Las tarjetas estarán en `http://localhost:9000/api?username=alvar3zjos3`.
+El [contenedor de desarrollo](.devcontainer/devcontainer.json) instala la CLI nativa de Vercel para Ubuntu con una versión fija y los scripts de instalación desactivados. El flujo de pruebas compara esa versión con la estable de npm los lunes y en ejecuciones manuales. Si aparece un aviso, comprueba la nueva CLI con `vercel --version` antes de actualizar la configuración del contenedor.
 
-> [!NOTE]
-> Puedes depurar el código en [VS Code](https://code.visualstudio.com/) con [Node.js: Attach to process](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_setting-up-an-attach-configuration) o depurar pruebas con la [extensión Jest para VS Code](https://marketplace.visualstudio.com/items?itemName=Orta.vscode-jest).
+El chequeo de tipos usa `checkJs` sin emitir archivos para `api`, `src` y `express.js`. Se usa TypeScript 6.0.3 por el intervalo admitido por las herramientas de ESLint. Revisa las versiones forzadas de `glob`, `minimatch` y `jsdom` cuando sus dependientes acepten las versiones corregidas sin ellas.
 
-## Verificar la integración
+Para probar tarjetas en Express, ejecuta `node express.js` con las variables de [despliegue](readme.md#despliegue) adecuadas. Usa `NODE_ENV=development` para desactivar la caché. El [flujo manual de despliegue](.github/workflows/e2e-test.yml) solo ejecuta las comprobaciones HTTPS si la variable de repositorio `VERCEL_PREVIEW_URL` apunta a un origen accesible sin credenciales.
 
-Usa Node.js 26 LTS (`.nvmrc`). CI también prueba las ramas compatibles de Node 22 y 24. Ejecuta `npm ci --ignore-scripts`, `npm test`, `npm run test:e2e`, `npm run lint`, `npm run format:check`, `npm run bench` y `npm audit`. Los overrides de desarrollo para glob, minimatch y jsdom evitan versiones vulnerables o deprecadas. Retíralos cuando Jest y sus dependencias admitan las versiones corregidas sin ellos.
+## Integración con la Action
 
-El motor de este repositorio se fija en `dev-readme-stats-action` por commit y SHA-512. Para actualizarlo, integra primero los cambios del motor preservando el commit fijado, revisa el lockfile de la Action y verifica su CI. Después actualiza el SHA de la Action en `update-stats.yml` y los enlaces de documentación. Revisa las propuestas de Dependabot antes de fusionarlas.
+1. Si cambias `src/`, `api/`, `themes/index.js` o las dependencias de ejecución, prueba primero el motor. Publica el commit en una rama y conserva su historial durante el merge.
+2. En [el productor](https://github.com/alvar3zjos3/dev-readme-stats-action), fija el commit revisado del motor en `package.json`, actualiza el enlace de su README y regenera `pnpm-lock.yaml` con `pnpm install --ignore-scripts`. Revisa la integridad del archivo y los resultados de CI.
+3. En el consumidor fija el SHA de 40 caracteres de la Action en [update-stats.yml](.github/workflows/update-stats.yml) y en el enlace de [la guía de uso](readme.md#github-actions). Revisa las propuestas de Dependabot con el mismo criterio.
+4. Si se reescriben los commits durante el merge, vuelve a fijar los SHA y repite las pruebas. Comprueba en CI el despliegue y el PR de datos por separado.
 
-Para repetir la prueba de contrato, extrae el SHA con `node scripts/check-action.js --ref`. En un checkout independiente de ese commit del productor ejecuta `pnpm install --frozen-lockfile --prod --ignore-scripts`. Vuelve aquí y ejecuta `node scripts/check-action.js ../dev-readme-stats-action`. El arnés usa datos sintéticos, comprueba los cuatro tipos y valida el catálogo completo en un espacio temporal. `npm run test:e2e` comprueba las cinco rutas de Express con peticiones HTTP en bucle local y datos simulados. Al definir la variable de repositorio `VERCEL_PREVIEW_URL`, el flujo manual comprueba además las respuestas del despliegue HTTPS. Requiere una instancia accesible desde el runner que pueda consultar los datos de las cinco tarjetas.
+Ejecuta `node scripts/check-action.js --ref` desde esta raíz. En un checkout independiente del productor situado en ese commit instala con `pnpm install --frozen-lockfile --prod --ignore-scripts`. Vuelve aquí y ejecuta `node scripts/check-action.js ../dev-readme-stats-action`. El arnés verifica los cuatro lotes, la idempotencia, archivos ausentes o dañados y el README en un directorio temporal.
 
-`npm run theme-readme-gen` solo regenera el bloque delimitado por `<!-- THEMES:START -->` y `<!-- THEMES:END -->` de `themes/README.md`. Conserva ambos marcadores al editar el documento. Si faltan en un archivo existente, recupera los delimitadores desde el historial y revisa el diff.
+El [flujo de pruebas](.github/workflows/test.yml) también compara el motor instalado con los archivos locales al ejecutarse manualmente y los lunes a las 04:37 UTC. Un desfase exige revisar los cambios del motor y actualizar ambos repositorios en orden. La generación de tarjetas usa una programación independiente y abre un PR para revisión.
 
-## Contribución de temas
+## Temas y traducciones
 
-Actualmente hemos pausado la adición de nuevos temas para reducir el esfuerzo de mantenimiento. Los pull requests que añadan temas nuevos serán cerrados.
+La incorporación de temas nuevos está pausada. Tras las pruebas de un PR, el [etiquetador](.github/workflows/label-pr.yml) usa los metadatos de GitHub sin ejecutar código de la propuesta. Solo tramita ejecuciones asociadas a un único PR abierto y al mismo commit en la rama base `master`. El cierre automático requiere la etiqueta `themes` y que el único archivo cambiado sea `themes/index.js`. Los casos sin asociación inequívoca requieren revisión manual. Para personalizar tu perfil, consulta [las opciones de las tarjetas](readme.md#opciones).
 
-> [!NOTE]
-> Si solo necesitas un tema para uso personal, usa las opciones de [personalización](./readme.md#personalización-general) en lugar de añadirlo a la colección del proyecto.
+Si corriges un tema existente, ejecuta `npm run theme-readme-gen` y revisa el diff. El generador de [la galería](themes/README.md) sustituye solo el bloque entre `<!-- THEMES:START -->` y `<!-- THEMES:END -->`. Si el documento ya existe y falta un marcador, restáuralo desde el historial. No lo regeneres borrando el archivo.
 
-## Contribución de traducciones
+Para incorporar un idioma añade sus entradas en [las traducciones](src/translations.js), actualiza la [lista de códigos](readme.md#idiomas-disponibles) y comprueba el renderizado.
 
-Dev Readme Stats soporta múltiples idiomas. Si falta el tuyo, puedes contribuir. Consulta los idiomas soportados en la [documentación](./readme.md#idiomas-disponibles).
+## Diagnóstico
 
-Para añadir un idioma, edita [src/translations.js](./src/translations.js) y agrega una propiedad en cada objeto, usando el código ISO 639-1 como clave y la cadena traducida como valor.
+- Si falla una consulta de GitHub, comprueba los permisos y la cuota. Para `stats` se puede configurar `STATS_TOKEN` con el mínimo acceso de lectura. No amplíes los permisos del trabajo de generación para solucionar un fallo al abrir un PR.
+- Si falla la creación del PR, comprueba en **Settings → Actions → General → Workflow permissions** que se permite a Actions crear PRs. Solo `create_pr` usa escritura en este flujo.
+- Si faltan tiempos, revisa la visibilidad del perfil público de WakaTime. Si aparecen lenguajes de terceros, revisa las reglas Linguist en `.gitattributes` del repositorio de origen.
 
-## Licencia de las contribuciones
-
-Al enviar cambios, aceptas que tus aportes quedan bajo la misma [Licencia MIT](https://choosealicense.com/licenses/mit/) del proyecto. Contacta a los mantenedores si tienes dudas al respecto.
-
-## Reportar problemas con GitHub Issues
-
-Usamos GitHub Issues para rastrear errores públicos. Abre [un nuevo issue](https://github.com/alvar3zjos3/dev-readme-stats/issues/new/choose) para reportar un bug.
-
----
-
-## Errores técnicos y Solución de problemas
-
-A continuación se detallan los errores de implementación más comunes y su análisis técnico. Revisa esta sección antes de abrir un Issue.
-
-**1. La API de GitHub devuelve "Maximum retries exceeded" o 403 Forbidden**
-- **Causa:** La API GraphQL de GitHub impone un límite estricto de puntos por hora (generalmente 5,000). En instancias públicas y compartidas, los tokens configurados se agotan rápidamente por el volumen de tráfico.
-- **Solución:** Recomendamos desplegar tu propia instancia. Para un uso intensivo, la API soporta balanceo de carga: define múltiples tokens en tus variables de entorno (`PAT_1`, `PAT_2`, `PAT_3`, etc.) y el backend los rotará automáticamente cuando uno alcance el límite de tasa.
-
-**2. El flujo de GitHub Actions falla al intentar crear el Pull Request**
-- **Causa:** El runner de CI/CD está siendo rechazado con un error tipo `fatal: could not read Username` o `403 Resource not accessible by integration`. Esto se debe a los cambios de seguridad modernos de GitHub Actions que limitan los permisos de escritura del token del runner por defecto.
-- **Solución:** Configura los permisos explícitos en tu archivo YAML añadiendo el bloque `permissions: contents: write` y `pull-requests: write`. Adicionalmente, verifica a nivel de repositorio (**Settings → Actions → General → Workflow permissions**) que la opción *"Allow GitHub Actions to create and approve pull requests"* esté habilitada.
-
-**3. La tarjeta de lenguajes suma porcentajes de código de terceros o autogenerado**
-- **Causa:** La métrica de lenguajes se extrae usando *GitHub Linguist*. Si tienes un repositorio público en el que subiste bibliotecas compiladas, vendor files (como distribuciones de React, librerías en C o CSS de frameworks), Linguist los identificará como tu propio código, distorsionando las estadísticas.
-- **Solución:** El parámetro en la URL `&hide=html,css` solo oculta el resultado en el frontend. La solución técnica correcta es crear un archivo `.gitattributes` en los repositorios infractores indicando explícitamente a GitHub que ignore esos directorios. Ejemplo: `vendor/** linguist-vendored=true`.
-
-**4. Discrepancia masiva en el conteo total de "Private Commits"**
-- **Causa:** Para que las estadísticas incluyan actividad privada, la instancia necesita un Personal Access Token (PAT) con alcance (`scope`) de acceso a `repo`. Además, GraphQL no exportará tus nodos privados si la configuración de tu cuenta no lo permite.
-- **Solución:** Verifica primero que la opción *"Include private contributions on my profile"* esté activada en la configuración pública de tu perfil de GitHub. Luego, asegúrate de utilizar una instancia auto-alojada donde el `PAT_1` proporcionado posea los permisos correctos.
-
-**5. La tarjeta WakaTime devuelve "User not found" o SVG en blanco**
-- **Causa:** La tarjeta se nutre directamente de los webhooks públicos de WakaTime. Si sus endpoints no están expuestos, nuestra API fallará silenciosamente o en 404 al no encontrar los nodos de datos.
-- **Solución:** Ve a la configuración de WakaTime y asegúrate de que **todas** las métricas estén publicadas: marca tanto *"Display code time publicly"* como *"Display languages, editors, os, categories publicly"*. Nota: Tras este cambio, la API de WakaTime puede tardar varias horas en consolidar y exponer los datos históricos para que nuestra API los pueda leer.
-
-### Criterios para un buen reporte de error en Issues
-
-Si el problema no está descrito arriba, agradecemos que incluyas:
-- Descripción clara del error en el renderizado SVG o comportamiento de la API.
-- Carga útil (payload) esperada vs la obtenida.
-- La URL exacta que estás utilizando para generar la tarjeta.
-- Qué pasos tomaste para aislar el error (por ejemplo, probar en la instancia pública vs en entorno de desarrollo local).
+Para [reportar un fallo funcional](https://github.com/alvar3zjos3/dev-readme-stats/issues/new/choose), indica la tarjeta, el SHA, las opciones sin datos sensibles, el resultado esperado y los pasos de reproducción.
