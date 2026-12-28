@@ -28,7 +28,7 @@ const RANK_GAP = 20;
  * @param {object} params Objeto que contiene los parámetros de createTextNode.
  * @param {string} params.icon El icono a mostrar.
  * @param {string} params.label La etiqueta a mostrar.
- * @param {number} params.value El valor a mostrar.
+ * @param {number|string} params.value Cantidad o porcentaje con precisión fija.
  * @param {string} params.id El id de la estadística.
  * @param {string=} params.unitSymbol El símbolo de unidad de la estadística.
  * @param {number} params.index El índice de la estadística.
@@ -57,7 +57,7 @@ const createTextNode = ({
       ? clampValue(numberPrecision, 0, 2)
       : undefined;
   const kValue =
-    numberFormat.toLowerCase() === "long" || id === "prs_merged_percentage"
+    numberFormat.toLowerCase() === "long" || typeof value === "string"
       ? value
       : kFormatter(value, precision);
   const staggerDelay = (index + 3) * 150;
