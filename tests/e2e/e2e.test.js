@@ -160,6 +160,24 @@ const requestCard = async (base, route) => {
   return svg;
 };
 
+const checkErrorHeaders = async (base) => {
+  const response = await fetch(
+    new URL("/api?username=alvar3zjos3&card_width=NaN", base),
+    {
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    },
+  );
+  expect(response.status).toBe(200);
+  expect(response.headers.get("content-type")).toMatch(/^image\/svg\+xml/);
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+  expect(response.headers.get("content-security-policy")).toContain(
+    "default-src 'none'",
+  );
+  expect(await response.text()).toContain('data-card-error="true"');
+};
+
 describe("Express y motor SVG por HTTP", () => {
   let server;
   let base;
@@ -240,6 +258,8 @@ describe("Express y motor SVG por HTTP", () => {
     mock.restore();
     await new Promise((resolve) => server.close(resolve));
   });
+  test("protege las tarjetas de error antes de consultar al proveedor", () =>
+    checkErrorHeaders(base));
   test("rechaza entradas duplicadas o incompatibles antes de enviar peticiones externas", async () => {
     const before = mock.history.post.length;
     for (const params of [
@@ -288,6 +308,11 @@ if (process.env.VERCEL_PREVIEW_URL) {
   if (preview.protocol !== "https:" || preview.username || preview.password) {
     throw new Error("Se requiere una URL HTTPS sin credenciales.");
   }
+  test(
+    "despliegue de las cabeceras de seguridad",
+    () => checkErrorHeaders(preview),
+    15000,
+  );
   // Las métricas en vivo varían. Validar formato, tipo y ausencia de errores.
   test.each(cases)(
     "despliegue de %s",

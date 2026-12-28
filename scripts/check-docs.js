@@ -38,6 +38,10 @@ const anchors = new Map(
 let linkCount = 0;
 for (const file of docs) {
   const text = read(file);
+  assert.doesNotMatch(
+    text,
+    /dev-readme-stats\/(?:blob\/|raw\/)?master\/profile\/themes\//,
+  );
   for (const [, command] of text.matchAll(/\bnpm run ([a-z0-9:-]+)/gi)) {
     assert(
       Object.hasOwn(scripts, command),
@@ -79,6 +83,11 @@ const names = Object.keys(themes);
 assert(readme.includes(availableLocales.join(", ")));
 assert(readme.includes(`${names.length} temas`));
 const gallery = read("themes/README.md");
+assert.doesNotMatch(
+  gallery.replace(/```[\s\S]*?```/g, ""),
+  /!\[[^\]]*\]\(https:\/\/dev-readme-stats\.vercel\.app\/api/,
+  "Usa enlaces en la galería para evitar la carga simultánea de todas las tarjetas",
+);
 const links = Array.from(
   gallery.matchAll(
     /\[(?:`([\w-]+)`)\]\((https:\/\/dev-readme-stats\.vercel\.app\/api[^)]+)\)/g,
