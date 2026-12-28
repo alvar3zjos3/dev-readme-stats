@@ -34,6 +34,7 @@ const guardAccess = ({ res, id, type, colors }) => {
       : NOT_WHITELISTED_USERNAME_MESSAGE;
 
   if (Array.isArray(currentWhitelist) && !currentWhitelist.includes(id)) {
+    res.setHeader("Cache-Control", "no-store");
     const result = res.send(
       renderError({
         message: notWhitelistedMsg,
@@ -52,6 +53,7 @@ const guardAccess = ({ res, id, type, colors }) => {
     currentWhitelist === undefined &&
     blacklist.includes(id)
   ) {
+    res.setHeader("Cache-Control", "no-store");
     const result = res.send(
       renderError({
         message: BLACKLISTED_MESSAGE,

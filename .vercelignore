@@ -7,9 +7,12 @@ coverage
 scripts
 tests
 .env
+.env.*
+vercel_token
+.action
 **/*.md
 **/*.svg
 .eslintrc.json
 .prettierignore
-.pretterrc.json
+.prettierrc.json
 codecov.yml

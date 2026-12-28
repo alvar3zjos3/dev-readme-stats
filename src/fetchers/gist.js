@@ -1,7 +1,7 @@
 // @ts-check
 
 import { retryer } from "../common/retryer.js";
-import { MissingParamError } from "../common/error.js";
+import { CustomError, MissingParamError } from "../common/error.js";
 import { request } from "../common/http.js";
 
 const QUERY = `
@@ -96,7 +96,7 @@ const fetchGist = async (id) => {
     throw new Error("No se pudo consultar GitHub");
   }
   if (res.data.data?.viewer?.gist?.isPublic !== true) {
-    throw new Error("Gist no encontrado");
+    throw new CustomError("Gist no encontrado", CustomError.GIST_NOT_FOUND);
   }
   const data = res.data.data.viewer.gist;
   if (

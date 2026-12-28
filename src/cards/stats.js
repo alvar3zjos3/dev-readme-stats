@@ -387,7 +387,7 @@ const renderStatsCard = (stats, options = {}) => {
   if (visible.length === 0 && hide_rank) {
     throw new CustomError(
       "No se pudo renderizar la tarjeta de estadísticas.",
-      "Se requiere estadísticas o rango.",
+      CustomError.EMPTY_STATS,
     );
   }
 

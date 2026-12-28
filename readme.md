@@ -31,8 +31,8 @@
 </p>
 
 <p align="center">
-  <a href="#-tarjeta-de-estadísticas-de-github"><img width="414" alt="Estadísticas de Jose Alvarez con el tema radical" src="./profile/themes/radical/stats.svg" /></a>
-  <a href="#-tarjeta-de-lenguajes-principales"><img width="314" alt="Lenguajes principales con el tema radical" src="./profile/themes/radical/top-langs.svg" /></a>
+  <a href="#-tarjeta-de-estadísticas-de-github"><img width="414" alt="Estadísticas de Jose Alvarez con el tema radical" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical" /></a>
+  <a href="#-tarjeta-de-lenguajes-principales"><img width="314" alt="Lenguajes principales con el tema radical" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;theme=radical" /></a>
 </p>
 
 <p align="center">
@@ -99,7 +99,7 @@ Copia esta línea en el `README.md` de tu perfil y cambia `alvar3zjos3` por tu u
 
 La instancia pública comparte la cuota de GitHub. GitHub también almacena las imágenes en caché, por lo que un cambio puede tardar en verse. Puedes consultar el [estado del servicio](https://dev-readme-stats.vercel.app/api/status/up?type=json) o [desplegar tu instancia](#despliegue).
 
-Las vistas previas con rutas locales corresponden a archivos guardados en el repositorio. Parte de las estadísticas se recuperó de la [captura del 25 de junio de 2026](https://github.com/alvar3zjos3/dev-readme-stats/commit/3ef89f16fb729235f5ee55a8272fc815f706e60c). Los enlaces a la API consultan los datos disponibles al renovarse la caché.
+Cada vista previa enlaza con la API. En la [galería de temas](themes/README.md) puedes abrir solo las tarjetas que te interesen.
 
 </details>
 
@@ -111,12 +111,12 @@ Muestra tus estrellas, commits, pull requests, incidencias, repositorios a los q
 
 <table>
 <tr>
-<td align="center" width="50%"><b>default</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=default"><img alt="stats · default" src="./profile/themes/default/stats.svg" /></a></td>
-<td align="center" width="50%"><b>radical</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical"><img alt="stats · radical" src="./profile/themes/radical/stats.svg" /></a></td>
+<td align="center" width="50%"><b>default</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=default"><img alt="stats · default" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=default" /></a></td>
+<td align="center" width="50%"><b>radical</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical"><img alt="stats · radical" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical" /></a></td>
 </tr>
 <tr>
-<td align="center" width="50%"><b>tokyonight</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight"><img alt="stats · tokyonight" src="./profile/themes/tokyonight/stats.svg" /></a></td>
-<td align="center" width="50%"><b>dracula</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dracula"><img alt="stats · dracula" src="./profile/themes/dracula/stats.svg" /></a></td>
+<td align="center" width="50%"><b>tokyonight</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight"><img alt="stats · tokyonight" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight" /></a></td>
+<td align="center" width="50%"><b>dracula</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dracula"><img alt="stats · dracula" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dracula" /></a></td>
 </tr>
 </table>
 
@@ -190,7 +190,7 @@ Muestra los lenguajes detectados por GitHub Linguist en tus repositorios propios
 
 <table>
 <tr>
-<td align="center" width="50%"><b>compact</b><br><a href="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=compact&amp;theme=tokyonight"><img alt="top-langs · compact" src="./profile/themes/tokyonight/top-langs.svg" /></a></td>
+<td align="center" width="50%"><b>compact</b><br><a href="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=compact&amp;theme=tokyonight"><img alt="top-langs · compact" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;theme=tokyonight" /></a></td>
 <td align="center" width="50%"><b>normal</b><br><a href="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=normal&amp;theme=tokyonight"><img alt="top-langs · normal" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;layout=normal&amp;theme=tokyonight" /></a></td>
 </tr>
 <tr>
@@ -245,8 +245,8 @@ Comparte el tiempo que dedicas a cada lenguaje. Usa tu nombre de usuario de [Wak
 
 <table>
 <tr>
-<td align="center" width="50%"><b>cobalt</b><br><a href="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=cobalt"><img alt="wakatime · cobalt" src="./profile/themes/cobalt/wakatime.svg" /></a></td>
-<td align="center" width="50%"><b>dracula</b><br><a href="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=dracula"><img alt="wakatime · dracula" src="./profile/themes/dracula/wakatime.svg" /></a></td>
+<td align="center" width="50%"><b>cobalt</b><br><a href="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=cobalt"><img alt="wakatime · cobalt" src="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=cobalt" /></a></td>
+<td align="center" width="50%"><b>dracula</b><br><a href="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=dracula"><img alt="wakatime · dracula" src="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=dracula" /></a></td>
 </tr>
 </table>
 
@@ -280,7 +280,7 @@ Enlaza un proyecto público de un usuario o una organización. Sustituye el prop
 [![Dev Readme Stats](https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&repo=dev-readme-stats&show_owner=true&theme=radical)](https://github.com/alvar3zjos3/dev-readme-stats)
 ```
 
-[![Vista previa del repositorio](./profile/themes/radical/pin.svg)](https://github.com/alvar3zjos3/dev-readme-stats)
+[![Vista previa del repositorio](https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&repo=dev-readme-stats&show_owner=true&theme=radical)](https://github.com/alvar3zjos3/dev-readme-stats)
 
 `description_lines_count` permite mostrar hasta tres líneas de descripción. Con `show_owner=true` se incluye el propietario.
 
@@ -319,24 +319,24 @@ Prueba uno de estos temas en tu perfil. Pulsa en la imagen para abrir su URL o e
 
 <table>
 <tr>
-<td align="center" width="33%"><b>default</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=default"><img alt="stats · default" src="./profile/themes/default/stats.svg" /></a></td>
-<td align="center" width="33%"><b>white</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=white"><img alt="stats · white" src="./profile/themes/white/stats.svg" /></a></td>
-<td align="center" width="33%"><b>dark</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dark"><img alt="stats · dark" src="./profile/themes/dark/stats.svg" /></a></td>
+<td align="center" width="33%"><b>default</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=default"><img alt="stats · default" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=default" /></a></td>
+<td align="center" width="33%"><b>white</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=white"><img alt="stats · white" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=white" /></a></td>
+<td align="center" width="33%"><b>dark</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dark"><img alt="stats · dark" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dark" /></a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><b>radical</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical"><img alt="stats · radical" src="./profile/themes/radical/stats.svg" /></a></td>
-<td align="center" width="33%"><b>merko</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=merko"><img alt="stats · merko" src="./profile/themes/merko/stats.svg" /></a></td>
-<td align="center" width="33%"><b>gruvbox</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=gruvbox"><img alt="stats · gruvbox" src="./profile/themes/gruvbox/stats.svg" /></a></td>
+<td align="center" width="33%"><b>radical</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical"><img alt="stats · radical" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=radical" /></a></td>
+<td align="center" width="33%"><b>merko</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=merko"><img alt="stats · merko" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=merko" /></a></td>
+<td align="center" width="33%"><b>gruvbox</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=gruvbox"><img alt="stats · gruvbox" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=gruvbox" /></a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><b>tokyonight</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight"><img alt="stats · tokyonight" src="./profile/themes/tokyonight/stats.svg" /></a></td>
-<td align="center" width="33%"><b>onedark</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=onedark"><img alt="stats · onedark" src="./profile/themes/onedark/stats.svg" /></a></td>
-<td align="center" width="33%"><b>cobalt</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=cobalt"><img alt="stats · cobalt" src="./profile/themes/cobalt/stats.svg" /></a></td>
+<td align="center" width="33%"><b>tokyonight</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight"><img alt="stats · tokyonight" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight" /></a></td>
+<td align="center" width="33%"><b>onedark</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=onedark"><img alt="stats · onedark" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=onedark" /></a></td>
+<td align="center" width="33%"><b>cobalt</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=cobalt"><img alt="stats · cobalt" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=cobalt" /></a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><b>synthwave</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=synthwave"><img alt="stats · synthwave" src="./profile/themes/synthwave/stats.svg" /></a></td>
-<td align="center" width="33%"><b>dracula</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dracula"><img alt="stats · dracula" src="./profile/themes/dracula/stats.svg" /></a></td>
-<td align="center" width="33%"><b>nord</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=nord"><img alt="stats · nord" src="./profile/themes/nord/stats.svg" /></a></td>
+<td align="center" width="33%"><b>synthwave</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=synthwave"><img alt="stats · synthwave" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=synthwave" /></a></td>
+<td align="center" width="33%"><b>dracula</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dracula"><img alt="stats · dracula" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=dracula" /></a></td>
+<td align="center" width="33%"><b>nord</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=nord"><img alt="stats · nord" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=nord" /></a></td>
 </tr>
 </table>
 
@@ -354,8 +354,8 @@ El elemento `<picture>` permite que GitHub elija la tarjeta adecuada según el m
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/themes/default/stats.svg">
-  <img alt="Estadísticas adaptadas al tema de GitHub" src="./profile/themes/white/stats.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=default">
+  <img alt="Estadísticas adaptadas al tema de GitHub" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=white">
 </picture>
 
 ### Degradados
@@ -396,8 +396,8 @@ Si el espacio es estrecho, la segunda imagen pasa a la línea siguiente. Cambia 
 ```
 
 <p align="center">
-  <img width="414" alt="Estadísticas con tokyonight" src="./profile/themes/tokyonight/stats.svg">
-  <img width="314" alt="Lenguajes con tokyonight" src="./profile/themes/tokyonight/top-langs.svg">
+  <img width="414" alt="Estadísticas con tokyonight" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight">
+  <img width="314" alt="Lenguajes con tokyonight" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;theme=tokyonight">
 </p>
 
 ### Combinaciones de ejemplo
@@ -408,7 +408,7 @@ Si el espacio es estrecho, la segunda imagen pasa a la línea siguiente. Cambia 
 <td align="center" width="50%"><b>Borde redondeado</b><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight&amp;border_color=70a5fd&amp;border_radius=22"><img alt="stats · Borde redondeado" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=tokyonight&amp;border_color=70a5fd&amp;border_radius=22" /></a></td>
 </tr>
 <tr>
-<td align="center" width="50%"><b>Proyecto destacado</b><br><a href="https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&amp;repo=dev-readme-stats&amp;show_owner=true&amp;theme=gruvbox"><img alt="pin · Proyecto destacado" src="./profile/themes/gruvbox/pin.svg" /></a></td>
+<td align="center" width="50%"><b>Proyecto destacado</b><br><a href="https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&amp;repo=dev-readme-stats&amp;show_owner=true&amp;theme=gruvbox"><img alt="pin · Proyecto destacado" src="https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&amp;repo=dev-readme-stats&amp;show_owner=true&amp;theme=gruvbox" /></a></td>
 <td align="center" width="50%"><b>Tiempo por lenguaje</b><br><a href="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=dracula&amp;layout=compact&amp;display_format=percent"><img alt="wakatime · Tiempo por lenguaje" src="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=dracula&amp;layout=compact&amp;display_format=percent" /></a></td>
 </tr>
 </table>
@@ -448,14 +448,13 @@ Si prefieres que el perfil muestre archivos guardados en Git, usa [Dev Readme St
 El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/c0c7e316e7aa23716f9de1cbecc02bbf7233fce6/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
 
 <details>
-<summary>⚙️ Cómo se generan las 1.104 tarjetas de esta galería</summary>
+<summary>¿Usabas una imagen de la antigua carpeta de temas?</summary>
 
-[Generar todas las tarjetas y temas](.github/workflows/update-stats.yml) se ejecuta los lunes a las 05:23 UTC en este repositorio y admite ejecución manual desde la rama predeterminada. El horario es el programado, GitHub puede retrasar la ejecución. En los forks la programación está deshabilitada. Los PR que cambian el flujo, el catálogo o los validadores ejecutan la generación y la verificación de solo lectura sin usar el secreto del perfil ni abrir otro PR.
+Desde la v1.1.0, las tarjetas se generan bajo demanda. Si tu perfil ya usa la API o guarda sus propias imágenes con la Action, puedes conservar la configuración actual.
 
-1. Cuatro trabajos con `contents: read` invocan la Action fijada por SHA. `card` vale `stats`, `top-langs`, `pin` o `wakatime`. El usuario predeterminado es el propietario del repositorio. El pin utiliza `repo=dev-readme-stats&show_owner=true`. WakaTime requiere el mismo nombre de usuario y las métricas públicas.
-2. Con `all_themes: "true"` cada trabajo comparte una lectura entre los temas del motor. El output `path` apunta a `profile/themes`. Solo `stats` puede usar el secreto opcional `STATS_TOKEN` si el token del trabajo carece de acceso a las contribuciones. WakaTime no recibe credenciales de GitHub.
-3. Tras los cuatro éxitos, `verify` descarga los artefactos en un directorio temporal. [El validador](scripts/stage-cards.js) comprueba los 276 temas y los 1.104 SVG antes de sustituir archivos. Solo `create_pr` recibe el artefacto validado para su publicación y dispone de `contents: write` y `pull-requests: write`. El PR se limita a `profile/themes/*/*.svg`.
-4. Si el catálogo está incompleto o una tarjeta contiene un error, la publicación se detiene. Cada sustitución es atómica por archivo. Un fallo de disco durante los cambios de nombre invalida el trabajo y se descarta el espacio temporal. El proceso no edita este README.
+Si enlazabas a un archivo de la rama `master` de este proyecto, abre la [galería](themes/README.md), elige la tarjeta y el tema, copia el enlace y sustituye `alvar3zjos3` por tu usuario. Para una tarjeta de repositorio, cambia también `repo`. Si necesitas una imagen histórica, puedes [consultar la última colección guardada](https://github.com/alvar3zjos3/dev-readme-stats/tree/964c47c8590a2cabc8d10b6832f3864987224d43/profile/themes).
+
+La integración continua comprueba las cuatro familias de la galería en un directorio temporal. La Action admite generar un solo SVG o un lote con `all_themes`. Cada usuario elige qué archivos guardar.
 
 Una respuesta HTTP 200 puede ser una tarjeta de error. Al consumir la API directamente, comprueba el marcador `data-card-error` además del estado HTTP. La Action verifica el XML, las referencias externas y el cuerpo de la tarjeta.
 
@@ -484,7 +483,7 @@ El servidor expone las cinco rutas de tarjetas en `http://localhost:9000/api` y 
 | `FETCH_MULTI_PAGE_STARS` | Con `true` solicita más páginas hasta agotar repositorios, encontrar cero estrellas o alcanzar el límite de seguridad de 100 páginas. La paginación incompleta se rechaza. |
 | `CACHE_SECONDS` | Sobrescribe el TTL de respuestas correctas. `0` desactiva la caché. `NODE_ENV=development` también la desactiva. |
 
-La [política de caché](src/common/cache.js) fija por defecto un día para estadísticas y WakaTime, seis días para lenguajes, diez para repositorios y dos para gists. `cache_seconds` se limita al intervalo de cada tarjeta. En Vercel, `/api/status/up?type=json` informa de la disponibilidad agregada y `type=shields` sirve para insignias. Se retiró `/api/status/pat-info` para preservar la privacidad de las credenciales.
+La [política de caché](src/common/cache.js) fija por defecto un día para estadísticas y WakaTime, seis días para lenguajes, diez para repositorios y dos para gists. `cache_seconds` se limita al intervalo de cada tarjeta. Las tarjetas de error usan `Cache-Control: no-store` y mensajes públicos sin detalles del proveedor. En Vercel, `/api/status/up?type=json` informa de la disponibilidad agregada y `type=shields` sirve para insignias. Se retiró `/api/status/pat-info` para preservar la privacidad de las credenciales.
 
 Usa los permisos mínimos y revisa qué métricas pueden hacerse públicas, especialmente si una credencial lee repositorios privados. Consulta [Seguridad](SECURITY.md), [Contribución](CONTRIBUTING.md) y el [Código de conducta](CODE_OF_CONDUCT.md).
 

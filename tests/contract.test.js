@@ -3,8 +3,6 @@ import { expect, it } from "@jest/globals";
 import { validOptions } from "../src/common/options.js";
 import { validateSvg } from "../src/common/svg.js";
 import { loadCardData } from "../src/common/card-data.js";
-import fs from "node:fs";
-import { themes } from "../themes/index.js";
 
 it.each([
   ["stats", { commits_year: 2000, include_all_commits: true }],
@@ -32,14 +30,6 @@ it.each([
   const svg = `<svg xmlns="http://www.w3.org/2000/svg"><g data-testid="main-card-body">${body}</g></svg>`;
   expect(() => validateSvg(svg)).toThrow();
 });
-it("valida todos los archivos publicados con el mismo analizador que la Action", () => {
-  for (const theme of Object.keys(themes)) {
-    for (const card of ["stats", "top-langs", "pin", "wakatime"]) {
-      const path = `profile/themes/${theme}/${card}.svg`;
-      validateSvg(fs.readFileSync(path, "utf8"));
-    }
-  }
-}, 30000);
 it("aísla datos entre lotes y entre 1000 renderizados consecutivos", async () => {
   let requests = 0;
   const read = async () => ({ metrics: [++requests] });

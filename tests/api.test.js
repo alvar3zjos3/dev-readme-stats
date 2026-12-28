@@ -16,6 +16,15 @@ import { renderStatsCard } from "../src/cards/stats.js";
 import { renderError } from "../src/common/render.js";
 import { CACHE_TTL, DURATIONS } from "../src/common/cache.js";
 
+const svgHeaders = [
+  ["Content-Type", "image/svg+xml"],
+  ["X-Content-Type-Options", "nosniff"],
+  [
+    "Content-Security-Policy",
+    "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
+  ],
+];
+
 /**
  * @type {import("../src/fetchers/stats").StatsData}
  */
@@ -197,7 +206,7 @@ describe("Prueba de /api/", () => {
     await api(req, res);
 
     expect(res.setHeader.mock.calls).toEqual([
-      ["Content-Type", "image/svg+xml"],
+      ...svgHeaders,
       [
         "Cache-Control",
         `max-age=${CACHE_TTL.STATS_CARD.DEFAULT}, ` +
@@ -213,7 +222,7 @@ describe("Prueba de /api/", () => {
     await api(req, res);
 
     expect(res.setHeader.mock.calls).toEqual([
-      ["Content-Type", "image/svg+xml"],
+      ...svgHeaders,
       [
         "Cache-Control",
         `max-age=${cache_seconds}, ` +
@@ -223,19 +232,10 @@ describe("Prueba de /api/", () => {
     ]);
   });
 
-  it("debe establecer shorter cache when error", async () => {
+  it("evita almacenar errores en navegadores y cachés compartidas", async () => {
     const { req, res } = faker({}, error);
     await api(req, res);
-
-    expect(res.setHeader.mock.calls).toEqual([
-      ["Content-Type", "image/svg+xml"],
-      [
-        "Cache-Control",
-        `max-age=${CACHE_TTL.ERROR}, ` +
-          `s-maxage=${CACHE_TTL.ERROR}, ` +
-          `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
-      ],
-    ]);
+    expect(res.setHeader).toHaveBeenLastCalledWith("Cache-Control", "no-store");
   });
 
   it("debe correctamente set cache using CACHE_SECONDS env variable", async () => {
@@ -246,7 +246,7 @@ describe("Prueba de /api/", () => {
     await api(req, res);
 
     expect(res.setHeader.mock.calls).toEqual([
-      ["Content-Type", "image/svg+xml"],
+      ...svgHeaders,
       [
         "Cache-Control",
         `max-age=${cacheSeconds}, ` +
@@ -263,7 +263,7 @@ describe("Prueba de /api/", () => {
     await api(req, res);
 
     expect(res.setHeader.mock.calls).toEqual([
-      ["Content-Type", "image/svg+xml"],
+      ...svgHeaders,
       [
         "Cache-Control",
         "no-cache, no-store, must-revalidate, max-age=0, s-maxage=0",
@@ -279,7 +279,7 @@ describe("Prueba de /api/", () => {
       await api(req, res);
 
       expect(res.setHeader.mock.calls).toEqual([
-        ["Content-Type", "image/svg+xml"],
+        ...svgHeaders,
         [
           "Cache-Control",
           `max-age=${CACHE_TTL.STATS_CARD.MAX}, ` +
@@ -295,7 +295,7 @@ describe("Prueba de /api/", () => {
       await api(req, res);
 
       expect(res.setHeader.mock.calls).toEqual([
-        ["Content-Type", "image/svg+xml"],
+        ...svgHeaders,
         [
           "Cache-Control",
           `max-age=${CACHE_TTL.STATS_CARD.MIN}, ` +
@@ -310,7 +310,7 @@ describe("Prueba de /api/", () => {
       await api(req, res);
 
       expect(res.setHeader.mock.calls).toEqual([
-        ["Content-Type", "image/svg+xml"],
+        ...svgHeaders,
         [
           "Cache-Control",
           `max-age=${CACHE_TTL.STATS_CARD.MIN}, ` +

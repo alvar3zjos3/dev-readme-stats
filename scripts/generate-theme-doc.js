@@ -11,7 +11,7 @@ if (!names.length || !names.every((name) => /^[\w-]+$/.test(name))) {
   throw new Error("Catálogo de temas no válido");
 }
 
-// Las vistas previas son los mismos artefactos revisados que publica el flujo.
+// Los enlaces evitan solicitar todas las tarjetas al abrir la galería.
 const cards = [
   ["Estadísticas", "stats"],
   ["Tarjeta de Repositorio", "pin"],
@@ -22,18 +22,22 @@ const columns = 3;
 /**
  * Genera las filas de vistas previas sin duplicar la lista de temas.
  * @param {string} label Título de la sección.
- * @param {string} card Nombre de archivo sin extensión.
+ * @param {string} card Identificador de la tarjeta.
  * @returns {string[]} Líneas Markdown de una tarjeta.
  */
 function gallery(label, card) {
+  const endpoint = card === "stats" ? "/api" : `/api/${card}`;
+  const url = new URL(endpoint, "https://dev-readme-stats.vercel.app");
+  url.searchParams.set("username", "alvar3zjos3");
+  if (card === "pin") {
+    url.searchParams.set("repo", "dev-readme-stats");
+    url.searchParams.set("show_owner", "true");
+  }
   const rows = [];
   for (let i = 0; i < names.length; i += columns) {
     const cells = names
       .slice(i, i + columns)
-      .map(
-        (name) =>
-          `\`${name}\`<br>![${label} con ${name}](../profile/themes/${name}/${card}.svg)`,
-      );
+      .map((name) => `[\`${name}\`](${url}&theme=${name})`);
     while (cells.length < columns) {
       cells.push("");
     }
@@ -54,7 +58,7 @@ function gallery(label, card) {
 const generated = [
   "## Temas disponibles",
   "",
-  `Elige entre ${names.length} temas. Copia el nombre que aparece sobre cada tarjeta y añádelo a tu URL, por ejemplo \`&theme=shadow_red\`.`,
+  `Elige entre ${names.length} temas. Pulsa en un nombre para ver la tarjeta. Copia el nombre del tema y añádelo a tu URL, por ejemplo \`&theme=shadow_red\`.`,
   "",
   "[Estadísticas](#estadísticas) · [Repositorios](#tarjeta-de-repositorio) · [Lenguajes](#lenguajes-principales) · [WakaTime](#wakatime) · [Personalización](../readme.md#temas)",
   "",
@@ -62,7 +66,7 @@ const generated = [
   "![Mis estadísticas](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=shadow_red)",
   "```",
   "",
-  "Las vistas previas son SVG guardados en el repositorio. Los mismos temas funcionan con [gists públicos](../readme.md#pin-de-gist).",
+  "La API genera el SVG cuando abres cada enlace. Los mismos temas funcionan con [gists públicos](../readme.md#pin-de-gist).",
   "",
   ...cards.flatMap(([label, card]) => gallery(label, card)),
 ].join("\n");

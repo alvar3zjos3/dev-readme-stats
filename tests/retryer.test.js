@@ -106,3 +106,12 @@ it.each([{}, { "x-ratelimit-remaining": "0", "retry-after": "60" }])(
     expect(read).toHaveBeenCalledTimes(1);
   },
 );
+
+it("respeta Retry-After de GraphQL sin cambiar de credencial", async () => {
+  const read = jest.fn().mockResolvedValue({
+    headers: { "retry-after": "120" },
+    data: { errors: [{ type: "RATE_LIMITED" }] },
+  });
+  await expect(retryer(read, {})).rejects.toMatchObject({ type: "MAX_RETRY" });
+  expect(read).toHaveBeenCalledTimes(1);
+});

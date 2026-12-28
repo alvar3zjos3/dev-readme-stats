@@ -10,10 +10,9 @@ import {
   CACHE_TTL,
   resolveCacheSeconds,
   setCacheHeaders,
-  setErrorCacheHeaders,
 } from "../src/common/cache.js";
 import { guardAccess } from "../src/common/access.js";
-import { MissingParamError } from "../src/common/error.js";
+import { sendCardError, setSvgHeaders } from "../src/common/response.js";
 import { parseArray, parseBoolean } from "../src/common/ops.js";
 import { encodeHTML } from "../src/common/html.js";
 import { isValidHexColor } from "../src/common/color.js";
@@ -21,8 +20,8 @@ import { themes } from "../themes/index.js";
 
 // @ts-ignore
 export default async (req, res) => {
+  setSvgHeaders(res);
   if (!validOptions("wakatime", req.query, false)) {
-    res.setHeader("Content-Type", "image/svg+xml");
     res.setHeader("Cache-Control", "no-store");
     return res.send(renderError({ message: "Opciones de tarjeta no válidas" }));
   }
@@ -50,8 +49,6 @@ export default async (req, res) => {
     display_format,
     disable_animations,
   } = req.query;
-
-  res.setHeader("Content-Type", "image/svg+xml");
 
   // Card codifica el título una sola vez al renderizarlo.
   const safeUsername = username ? encodeHTML(String(username)) : undefined;
@@ -123,6 +120,7 @@ export default async (req, res) => {
 
   //usar safeLocale ya sanitizado
   if (safeLocale && !isLocaleAvailable(safeLocale)) {
+    res.setHeader("Cache-Control", "no-store");
     return res.send(
       renderError({
         message: "Algo salió mal",
@@ -174,17 +172,6 @@ export default async (req, res) => {
       }),
     );
   } catch (err) {
-    setErrorCacheHeaders(res);
-    // Nunca reflejamos datos del error al cliente para evitar XSS
-    return res.send(
-      renderError({
-        message: "Algo salió mal",
-        secondaryMessage:
-          err instanceof MissingParamError
-            ? "Falta un parámetro requerido"
-            : "Por favor, intenta más tarde",
-        renderOptions,
-      }),
-    );
+    return sendCardError(res, err, renderOptions);
   }
 };

@@ -30,12 +30,12 @@ Para probar tarjetas en Express, ejecuta `node express.js` con las variables de 
 
 1. Si cambias `src/`, `api/`, `themes/index.js` o las dependencias de ejecución, prueba primero el motor. Publica el commit en una rama y conserva su historial durante el merge.
 2. En [el productor](https://github.com/alvar3zjos3/dev-readme-stats-action), fija el commit revisado del motor en `package.json`, actualiza el enlace de su README y regenera `pnpm-lock.yaml` con `pnpm install --ignore-scripts`. Revisa la integridad del archivo y los resultados de CI.
-3. En el consumidor fija el SHA de 40 caracteres de la Action en [update-stats.yml](.github/workflows/update-stats.yml) y en el ejemplo YAML y el enlace de [la guía de uso](readme.md#github-actions). Revisa las propuestas de Dependabot con el mismo criterio.
-4. Si se reescriben los commits durante el merge, vuelve a fijar los SHA y repite las pruebas. Comprueba en CI el despliegue y el PR de datos por separado.
+3. En Stats fija el SHA de 40 caracteres de la Action en el ejemplo YAML y el enlace de [la guía de uso](readme.md#github-actions). Usa una fusión que conserve el commit revisado.
+4. Si cambia un SHA al fusionar, vuelve a fijarlo y repite las pruebas. Comprueba también el despliegue de la API.
 
-Ejecuta `node scripts/check-action.js --ref` desde esta raíz. En un checkout independiente del productor situado en ese commit instala con `pnpm install --frozen-lockfile --prod --ignore-scripts`. Vuelve aquí y ejecuta `node scripts/check-action.js ../dev-readme-stats-action`. El arnés verifica los cuatro lotes, la idempotencia, archivos ausentes o dañados y el README en un directorio temporal.
+Ejecuta `node scripts/check-action.js --ref` desde esta raíz. En una copia independiente de la Action situada en ese commit instala con `pnpm install --frozen-lockfile --prod --ignore-scripts`. Vuelve aquí y ejecuta `node scripts/check-action.js ../dev-readme-stats-action`. La prueba valida cada SVG de los cuatro lotes, el número de consultas y la tarjeta individual del README. Los archivos temporales se eliminan al terminar.
 
-El [flujo de pruebas](.github/workflows/test.yml) también compara el motor instalado con los archivos locales al ejecutarse manualmente y los lunes a las 04:37 UTC. Un desfase exige revisar los cambios del motor y actualizar ambos repositorios en orden. La generación de tarjetas usa una programación independiente y abre un PR para revisión.
+El [flujo de pruebas](.github/workflows/test.yml) compara el motor instalado con los archivos locales al revisar un PR, en la rama principal, en las ejecuciones manuales y cada lunes. La galería contiene enlaces a la API. No añadas imágenes generadas a `profile/themes/`.
 
 ## Temas y traducciones
 
@@ -47,8 +47,7 @@ Para incorporar un idioma añade sus entradas en [las traducciones](src/translat
 
 ## Diagnóstico
 
-- Si falla una consulta de GitHub, comprueba los permisos y la cuota. Para `stats` se puede configurar `STATS_TOKEN` con el mínimo acceso de lectura. No amplíes los permisos del trabajo de generación para solucionar un fallo al abrir un PR.
-- Si falla la creación del PR, comprueba en **Settings → Actions → General → Workflow permissions** que se permite a Actions crear PRs. Solo `create_pr` usa escritura en este flujo.
+- Si falla una consulta de GitHub, comprueba los permisos y la cuota. Guarda los tokens de lectura en las variables privadas de Vercel o en un archivo `.env` local. Evita incluirlos en enlaces, registros o capturas.
 - Si faltan tiempos, revisa la visibilidad del perfil público de WakaTime. Si aparecen lenguajes de terceros, revisa las reglas Linguist en `.gitattributes` del repositorio de origen.
 
 Para [reportar un fallo funcional](https://github.com/alvar3zjos3/dev-readme-stats/issues/new/choose), indica la tarjeta, el SHA, las opciones sin datos sensibles, el resultado esperado y los pasos de reproducción.

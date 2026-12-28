@@ -12,7 +12,6 @@ const DAY = 24 * HOUR;
 const DURATIONS = {
   ONE_MINUTE: MIN,
   FIVE_MINUTES: 5 * MIN,
-  TEN_MINUTES: 10 * MIN,
   FIFTEEN_MINUTES: 15 * MIN,
   THIRTY_MINUTES: 30 * MIN,
 
@@ -57,7 +56,6 @@ const CACHE_TTL = {
     MIN: DURATIONS.TWELVE_HOURS,
     MAX: DURATIONS.TWO_DAY,
   },
-  ERROR: DURATIONS.TEN_MINUTES,
 };
 
 /**
@@ -118,36 +116,4 @@ const setCacheHeaders = (res, cacheSeconds) => {
   );
 };
 
-/**
- * Establece los encabezados Cache-Control para respuestas de error en el objeto de respuesta.
- *
- * @param {any} res El objeto de respuesta.
- */
-const setErrorCacheHeaders = (res) => {
-  const envCacheSeconds = process.env.CACHE_SECONDS
-    ? parseInt(process.env.CACHE_SECONDS, 10)
-    : NaN;
-  if (
-    (!isNaN(envCacheSeconds) && envCacheSeconds < 1) ||
-    process.env.NODE_ENV === "development"
-  ) {
-    disableCaching(res);
-    return;
-  }
-
-  // Utiliza un período de caché más bajo para errores.
-  res.setHeader(
-    "Cache-Control",
-    `max-age=${CACHE_TTL.ERROR}, ` +
-      `s-maxage=${CACHE_TTL.ERROR}, ` +
-      `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
-  );
-};
-
-export {
-  resolveCacheSeconds,
-  setCacheHeaders,
-  setErrorCacheHeaders,
-  DURATIONS,
-  CACHE_TTL,
-};
+export { resolveCacheSeconds, setCacheHeaders, DURATIONS, CACHE_TTL };

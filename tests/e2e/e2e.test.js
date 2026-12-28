@@ -10,6 +10,9 @@ import { renderStatsCard } from "../../src/cards/stats.js";
 import { renderTopLanguages } from "../../src/cards/top-languages.js";
 import { renderWakatimeCard } from "../../src/cards/wakatime.js";
 
+import { validateSvg } from "../../src/common/svg.js";
+import { themes } from "../../themes/index.js";
+
 const REPO = "curly-fiesta";
 const USER = "catelinemnemosyne";
 const STATS_CARD_USER = "e2eninja";
@@ -104,6 +107,16 @@ const GIST_DATA = {
   starsCount: 1,
   forksCount: 0,
 };
+
+test("valida en memoria las cinco tarjetas con cada tema del catálogo", () => {
+  for (const theme of Object.keys(themes)) {
+    validateSvg(renderStatsCard(STATS_DATA, { theme }));
+    validateSvg(renderRepoCard(REPOSITORY_DATA, { theme }));
+    validateSvg(renderTopLanguages(LANGS_DATA, { theme }));
+    validateSvg(renderWakatimeCard(WAKATIME_DATA, { theme }));
+    validateSvg(renderGistCard(GIST_DATA, { theme }));
+  }
+}, 30000);
 
 const cases = [
   [

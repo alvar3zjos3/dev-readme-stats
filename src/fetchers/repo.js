@@ -1,6 +1,6 @@
 // @ts-check
 
-import { MissingParamError } from "../common/error.js";
+import { CustomError, MissingParamError } from "../common/error.js";
 import { request } from "../common/http.js";
 import { retryer } from "../common/retryer.js";
 
@@ -71,7 +71,10 @@ const fetchRepo = async (username, reponame) => {
   const res = await retryer(fetcher, { login: username, repo: reponame });
   const repo = res.data.data?.repository;
   if (res.data.errors?.length || !repo || repo.isPrivate !== false) {
-    throw new Error("Repositorio no encontrado");
+    throw new CustomError(
+      "Repositorio no encontrado",
+      CustomError.REPO_NOT_FOUND,
+    );
   }
   if (
     typeof repo.name !== "string" ||
