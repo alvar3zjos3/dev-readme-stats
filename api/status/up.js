@@ -5,6 +5,11 @@ import { retryer } from "../../src/common/retryer.js";
 // Es el TTL del CDN, no una garantía de limitación por cliente.
 export const RATE_LIMIT_SECONDS = 5 * 60;
 
+/**
+ * @param {object} variables Variables de GraphQL.
+ * @param {string} token Credencial de lectura.
+ * @returns {Promise<import("axios").AxiosResponse>} Respuesta del proveedor.
+ */
 const fetchQuota = (variables, token) =>
   request(
     { query: "query { rateLimit { remaining } }", variables },
@@ -13,7 +18,7 @@ const fetchQuota = (variables, token) =>
 
 /**
  * Publica solo la disponibilidad agregada, sin identidad ni cuotas.
- * @param {{query: {type?: unknown}}} req Solicitud.
+ * @param {{query: Record<string, unknown>}} req Solicitud.
  * @param {{setHeader: Function, send: Function}} res Respuesta.
  * @returns {Promise<void>} Escribe una única respuesta.
  */

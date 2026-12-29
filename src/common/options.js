@@ -1,3 +1,7 @@
+// @ts-check
+import { themes } from "../../themes/index.js";
+import { parseArray, parseBoolean } from "./ops.js";
+
 // El contrato estricto de la Action detecta también errores tipográficos.
 // La API web admite parámetros adicionales de caché de clientes externos.
 const common = [
@@ -11,6 +15,7 @@ const common = [
   "theme",
   "title_color",
 ];
+/** @type {Record<import("./card-request.js").CardName, string[]>} */
 const fields = {
   stats: [
     "username",
@@ -83,6 +88,7 @@ const flags = new Set([
   "disable_animations",
   "hide_progress",
 ]);
+/** @type {Record<string, [number, number]>} */
 const boundedNumbers = {
   card_width: [1, 10000],
   line_height: [1, 1000],
@@ -94,6 +100,7 @@ const boundedNumbers = {
   size_weight: [0, 100],
   count_weight: [0, 100],
 };
+/** @type {Record<string, string[]>} */
 const choices = {
   rank_icon: ["default", "github", "percentile"],
   number_format: ["short", "long"],
@@ -102,61 +109,54 @@ const choices = {
   stats_format: ["bytes", "percentages"],
 };
 /**
- * Rechaza estructuras anidadas, opciones ambiguas y tamaños no representables.
- * @param {string} card Tarjeta solicitada.
- * @param {Record<string, unknown>} query Opciones ya decodificadas.
- * @param {boolean} strict Rechazar también claves adicionales.
- * @returns {boolean} Todas las opciones se pueden procesar.
+ * @param {string} name Identificador recibido de un consumidor externo.
+ * @returns {name is import("./card-request.js").CardName} Pertenece al catálogo.
  */
-export function validOptions(card, query, strict = true) {
-  if (
-    !Object.hasOwn(fields, card) ||
-    !query ||
-    Array.isArray(query) ||
-    typeof query !== "object"
-  ) {
-    return false;
+function isCardName(name) {
+  return Object.hasOwn(fields, name);
+}
+
+/**
+ * Convierte los parámetros una sola vez. Solo se copian campos de la ruta.
+ * @template {import("./card-request.js").CardName} K
+ * @param {K} card Tipo de tarjeta.
+ * @param {Record<string, unknown>} query Parámetros decodificados.
+ * @param {boolean} strict Rechazar claves desconocidas.
+ * @returns {import("./card-request.js").CardQuery<K> | null} Opciones normalizadas.
+ */
+export function parseCardOptions(card, query, strict) {
+  if (!query || Array.isArray(query) || typeof query !== "object") {
+    return null;
   }
-  if (
-    query.commits_year !== undefined &&
-    String(query.include_all_commits).toLowerCase() === "true"
-  ) {
-    return false;
+  /** @type {Record<string, string | boolean | number | string[]>} */
+  const result = {};
+  if (card === "wakatime") {
+    result.theme = "dark";
   }
   for (const [key, raw] of Object.entries(query)) {
     if (
       key in Object.prototype ||
       !["string", "boolean", "number"].includes(typeof raw)
     ) {
-      return false;
+      return null;
     }
     if (!common.includes(key) && !fields[card].includes(key)) {
       if (strict) {
-        return false;
+        return null;
       }
       continue;
     }
     const value = String(raw);
     if (value.length > 4096 || /[\u0000-\u001f]/u.test(value)) {
-      return false;
+      return null;
     }
-    if (flags.has(key) && !/^(true|false)$/i.test(value)) {
-      return false;
-    }
-    if (Object.hasOwn(choices, key) && !choices[key].includes(value)) {
-      return false;
-    }
-    if (
-      key === "layout" &&
-      !(
-        card === "wakatime"
-          ? ["compact", "normal"]
-          : ["compact", "normal", "pie", "donut", "donut-vertical"]
-      ).includes(value)
-    ) {
-      return false;
-    }
-    if (Object.hasOwn(boundedNumbers, key)) {
+    if (flags.has(key)) {
+      const flag = parseBoolean(value);
+      if (flag === undefined) {
+        return null;
+      }
+      result[key] = flag;
+    } else if (Object.hasOwn(boundedNumbers, key)) {
       const [min, max] = boundedNumbers[key];
       const decimal = ["size_weight", "count_weight", "border_radius"].includes(
         key,
@@ -166,9 +166,56 @@ export function validOptions(card, query, strict = true) {
         Number(value) < min ||
         Number(value) > max
       ) {
-        return false;
+        return null;
       }
+      result[key] = Number(value);
+    } else if (key === "cache_seconds") {
+      if (!/^-?\d+$/.test(value) || !Number.isSafeInteger(Number(value))) {
+        return null;
+      }
+      result[key] = Number(value);
+    } else if (key === "theme") {
+      if (Object.hasOwn(themes, value)) {
+        result[key] = value;
+      } else if (value && card !== "wakatime") {
+        result[key] = "default";
+      }
+    } else if (key === "locale") {
+      result[key] = value.toLowerCase();
+    } else if (["hide", "show", "exclude_repo"].includes(key)) {
+      result[key] = parseArray(value);
+    } else {
+      if (Object.hasOwn(choices, key) && !choices[key].includes(value)) {
+        return null;
+      }
+      if (
+        key === "layout" &&
+        !(
+          card === "wakatime"
+            ? ["compact", "normal"]
+            : ["compact", "normal", "pie", "donut", "donut-vertical"]
+        ).includes(value)
+      ) {
+        return null;
+      }
+      result[key] = value;
     }
   }
-  return true;
+  if (
+    result.commits_year !== undefined &&
+    result.include_all_commits === true
+  ) {
+    return null;
+  }
+  return /** @type {import("./card-request.js").CardQuery<K>} */ (result);
+}
+
+/**
+ * @param {string} card Tarjeta solicitada.
+ * @param {Record<string, unknown>} query Parámetros de la tarjeta.
+ * @param {boolean} strict Rechazar claves adicionales en la Action.
+ * @returns {boolean} Opciones admitidas por el motor.
+ */
+export function validOptions(card, query, strict = true) {
+  return isCardName(card) && parseCardOptions(card, query, strict) !== null;
 }

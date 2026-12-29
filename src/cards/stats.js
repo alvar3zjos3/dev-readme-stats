@@ -292,6 +292,7 @@ const renderStatsCard = (stats, options = {}) => {
   });
 
   // Metadatos para crear nodos de texto con la función createTextNode
+  /** @type {Record<string, {icon: string, label: string, value: number|string, id: string, unitSymbol?: string}>} */
   const STATS = {};
 
   STATS.stars = {

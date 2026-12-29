@@ -44,14 +44,14 @@ const fetcher = async (variables, token) => {
 };
 
 /**
- * @typedef {{ name: string; language: { name: string; }, size: number }} GistFile Gist file.
+ * @typedef {{ name: string; language: { name: string; } | null, size: number }} GistFile Gist file.
  */
 
 /**
  * Esta función calcula el lenguaje primario de un gist por tamaño de archivos.
  *
  * @param {GistFile[]} files Archivos.
- * @returns {string} Lenguaje primario.
+ * @returns {string | null} Lenguaje primario.
  */
 const calculatePrimaryLanguage = (files) => {
   /** @type {Record<string, number>} */
@@ -99,11 +99,13 @@ const fetchGist = async (id) => {
     throw new CustomError("Gist no encontrado", CustomError.GIST_NOT_FOUND);
   }
   const data = res.data.data.viewer.gist;
+  /** @type {GistFile[]} */
+  const files = data.files;
   if (
     typeof data.owner?.login !== "string" ||
     !Array.isArray(data.files) ||
     !data.files.length ||
-    data.files.some(
+    files.some(
       (file) =>
         typeof file?.name !== "string" ||
         !file.name ||

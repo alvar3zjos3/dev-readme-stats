@@ -365,7 +365,7 @@ describe("Prueba de /api/", () => {
     expect(res.send).toHaveBeenCalledWith(
       renderError({
         message: "Este nombre de usuario está en la lista negra",
-        secondaryMessage: "Por favor, desplega tu propia instancia",
+        secondaryMessage: "Por favor, despliega tu propia instancia",
         renderOptions: { show_repo_link: false },
       }),
     );

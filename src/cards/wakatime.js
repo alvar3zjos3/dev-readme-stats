@@ -2,22 +2,11 @@
 
 import { Card } from "../common/Card.js";
 import { encodeHTML } from "../common/html.js";
-import { getCardColors, languageColor as safeColor } from "../common/color.js";
+import { getCardColors, colorForLanguage } from "../common/color.js";
 import { I18n } from "../common/I18n.js";
-import { clampValue, lowercaseTrim } from "../common/ops.js";
+import { lowercaseTrim } from "../common/ops.js";
 import { createProgressNode, flexLayout } from "../common/render.js";
 import { wakatimeCardLocales } from "../translations.js";
-
-/** Import language colors.
- *
- * @description Here we use the workaround found in
- * https://stackoverflow.com/questions/66726365/how-should-i-import-json-in-node
- * since vercel is using v16.14.0 which does not yet support json imports without the
- * --experimental-json-modules flag.
- */
-import { createRequire } from "module";
-const require = createRequire(import.meta.url);
-const languageColors = require("../common/languageColors.json"); // now works
 
 const DEFAULT_CARD_WIDTH = 495;
 const MIN_CARD_WIDTH = 250;
@@ -71,8 +60,7 @@ const formatLanguageValue = ({ display_format, lang }) => {
  * @returns {string} The compact layout language SVG node.
  */
 const createCompactLangNode = ({ lang, x, y, display_format }) => {
-  // @ts-ignore
-  const color = safeColor(languageColors[lang.name]);
+  const color = colorForLanguage(lang.name);
   const value = formatLanguageValue({ display_format, lang });
 
   return `
@@ -140,15 +128,13 @@ const createTextNode = ({
 }) => {
   const staggerDelay = (index + 3) * 150;
   const cardProgress = hideProgress
-    ? null
+    ? ""
     : createProgressNode({
         x: 110,
         y: 4,
-        progress: percent,
+        progress: Number(percent.toFixed(2)),
         color: progressBarColor,
         width: progressBarWidth,
-        // @ts-ignore
-        name: label,
         progressBarBackgroundColor,
         delay: staggerDelay + 300,
       });
@@ -167,24 +153,19 @@ const createTextNode = ({
 };
 
 /**
- * Recalculating percentages so that, compact layout's progress bar does not break when
- * hiding languages.
- *
- * @param {WakaTimeLang[]} languages The languages array.
- * @returns {void} The recalculated languages array.
+ * Reparte el ancho entre los lenguajes visibles sin modificar los datos de origen.
+ * @param {WakaTimeLang[]} languages Lenguajes que se van a mostrar.
+ * @returns {WakaTimeLang[]} Porcentajes calculados sobre la selección.
  */
 const recalculatePercentages = (languages) => {
-  const totalSum = languages.reduce(
-    (totalSum, language) => totalSum + language.percent,
-    0,
-  );
-  if (totalSum === 0) {
-    return;
+  const total = languages.reduce((sum, language) => sum + language.percent, 0);
+  if (!total) {
+    return languages;
   }
-  const weight = +(100 / totalSum).toFixed(2);
-  languages.forEach((language) => {
-    language.percent = +(language.percent * weight).toFixed(2);
-  });
+  return languages.map((language) => ({
+    ...language,
+    percent: (language.percent / total) * 100,
+  }));
 };
 
 /**
@@ -281,10 +262,11 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
     );
   }
 
-  // Since the percentages are sorted in descending order, we can just
-  // slice from the beginning without sorting.
-  languages = languages.slice(0, langs_count);
-  recalculatePercentages(languages);
+  const filteredLanguages = recalculatePercentages(
+    languages
+      .filter((language) => language.hours || language.minutes)
+      .slice(0, langs_count),
+  );
 
   const i18n = new I18n({
     locale,
@@ -292,8 +274,6 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
   });
 
   const lheight = parseInt(String(line_height), 10);
-
-  const langsCount = clampValue(langs_count, 1, langs_count);
 
   // returns theme based colors with proper overrides and defaults
   const { titleColor, textColor, iconColor, bgColor, borderColor } =
@@ -306,12 +286,6 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
       theme,
     });
 
-  const filteredLanguages = languages
-    .filter((language) => language.hours || language.minutes)
-    .slice(0, langsCount);
-
-  // Calculate the card height depending on how many items there are
-  // but if rank circle is visible clamp the minimum height to `150`
   let height = Math.max(45 + (filteredLanguages.length + 1) * lheight, 150);
 
   const cssStyles = getStyles({
@@ -327,25 +301,20 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
     height =
       90 + Math.round(filteredLanguages.length / 2) * DEFAULT_LINE_HEIGHT;
 
-    // progressOffset holds the previous language's width and used to offset the next language
-    // so that we can stack them one after another, like this: [--][----][---]
-    let progressOffset = 0;
+    const barWidth = width - 2 * COMPACT_LAYOUT_PROGRESSBAR_PADDING;
+    let progressOffset = COMPACT_LAYOUT_PROGRESSBAR_PADDING;
     const compactProgressBar = filteredLanguages
       .map((language) => {
-        const progress =
-          ((width - COMPACT_LAYOUT_PROGRESSBAR_PADDING) * language.percent) /
-          100;
-
-        // @ts-ignore
-        const languageColor = safeColor(languageColors[language.name]);
+        const progress = (barWidth * language.percent) / 100;
+        const languageColor = colorForLanguage(language.name);
 
         const output = `
           <rect
             mask="url(#rect-mask)"
             data-testid="lang-progress"
-            x="${progressOffset}"
+            x="${Number(progressOffset.toFixed(4))}"
             y="0"
-            width="${progress}"
+            width="${Number(progress.toFixed(4))}"
             height="8"
             fill="${languageColor}"
           />
@@ -357,7 +326,7 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
 
     finalLayout = `
       <mask id="rect-mask">
-      <rect x="${COMPACT_LAYOUT_PROGRESSBAR_PADDING}" y="0" width="${width - 2 * COMPACT_LAYOUT_PROGRESSBAR_PADDING}" height="8" fill="white" rx="5" />
+      <rect x="${COMPACT_LAYOUT_PROGRESSBAR_PADDING}" y="0" width="${barWidth}" height="8" fill="white" rx="5" />
       </mask>
       ${compactProgressBar}
       ${
@@ -369,7 +338,6 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
               card_width: normalizedWidth,
             }).join("")
           : noCodingActivityNode({
-              // @ts-ignore
               color: textColor,
               text: stats.is_coding_activity_visible
                 ? stats.is_other_usage_visible
@@ -389,9 +357,7 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
               value: formatLanguageValue({ display_format, lang: language }),
               index,
               percent: language.percent,
-              // @ts-ignore
               progressBarColor: titleColor,
-              // @ts-ignore
               progressBarBackgroundColor: textColor,
               hideProgress: hide_progress,
               progressBarWidth: normalizedWidth - TOTAL_TEXT_WIDTH,
@@ -399,7 +365,6 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
           })
         : [
             noCodingActivityNode({
-              // @ts-ignore
               color: textColor,
               text: stats.is_coding_activity_visible
                 ? stats.is_other_usage_visible

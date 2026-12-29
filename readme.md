@@ -307,9 +307,9 @@ Añade opciones a la URL con `&`. Si el título lleva espacios o símbolos, codi
 | `theme` | [Tema integrado](themes/README.md), por ejemplo `tokyonight`. |
 | `locale` | [Idioma de las etiquetas](#idiomas-disponibles). Si lo omites, se usa español. |
 | `title_color`, `text_color` | Colores del título y el texto en hexadecimal sin `#`. |
-| `bg_color` | Fondo liso, transparente o con degradado. |
+| `bg_color` | Fondo liso, transparente o con degradado, por ejemplo `45,112233,445566`. El texto, los iconos y el borde admiten colores sólidos. |
 | `border_color`, `border_radius`, `hide_border` | Color, radio y visibilidad del borde. |
-| `cache_seconds` | Duración de la caché dentro de los límites de la tarjeta y del servidor. |
+| `cache_seconds` | Segundos enteros. El servidor aplica los límites de cada tarjeta y rechaza valores con unidades o decimales. |
 
 `icon_color` se aplica a estadísticas, repositorios, gists y WakaTime. Al usar la Action, pasa las opciones como query string u objeto JSON serializado. La Action rechaza las claves desconocidas. La API tolera parámetros extra simples.
 
@@ -471,7 +471,7 @@ npm ci --omit=dev --ignore-scripts
 node express.js
 ```
 
-El servidor expone las cinco rutas de tarjetas en `http://localhost:9000/api` y sus subrutas. Puedes cambiar el puerto con `PORT`. [La preparación de despliegue](.github/workflows/deploy-prep.yml) ajusta el límite de las funciones de 10 a 15 segundos en la rama `vercel` del proyecto original.
+El servidor expone las cinco rutas de tarjetas en `http://localhost:9000/api` y sus subrutas. Consulta el estado en `/api/status/up?type=json`. Puedes cambiar el puerto con `PORT`. [La preparación de despliegue](.github/workflows/deploy-prep.yml) ajusta el límite de las funciones de 10 a 15 segundos en la rama `vercel` del proyecto original.
 
 ### Variables de entorno disponibles
 

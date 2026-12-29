@@ -188,7 +188,9 @@ describe("Express y motor SVG por HTTP", () => {
     mock.onPost("https://api.github.com/graphql").reply((config) => {
       const { query } = JSON.parse(config.data);
       let data;
-      if (query.includes("query gistInfo")) {
+      if (query.includes("rateLimit")) {
+        data = { rateLimit: { remaining: 20 } };
+      } else if (query.includes("query gistInfo")) {
         data = {
           viewer: {
             gist: {
@@ -260,12 +262,40 @@ describe("Express y motor SVG por HTTP", () => {
   });
   test("protege las tarjetas de error antes de consultar al proveedor", () =>
     checkErrorHeaders(base));
+  test("Express publica la disponibilidad agregada del servicio", async () => {
+    const response = await fetch(new URL("/api/status/up?type=json", base));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ up: true });
+  });
+  test.each(cases)(
+    "%s admite un fondo degradado y reserva el texto para colores sólidos",
+    async (_, route) => {
+      const svg = await requestCard(
+        base,
+        route + "&bg_color=45,112233,445566&title_color=45,fff,aaa&locale=ES",
+      );
+      expect(svg).toContain("<linearGradient");
+      validateSvg(svg);
+    },
+  );
+  test.each(cases)(
+    "%s conserva el SVG de error si el color del título es un degradado",
+    async (_, route) => {
+      const res = await fetch(
+        new URL(route + "&locale=invalido&title_color=45,fff,aaa", base),
+      );
+      expect(res.status).toBe(200);
+      expect(res.headers.get("cache-control")).toContain("no-store");
+      expect(await res.text()).toContain('data-card-error="true"');
+    },
+  );
   test("rechaza entradas duplicadas o incompatibles antes de enviar peticiones externas", async () => {
     const before = mock.history.post.length;
     for (const params of [
       "username=x&username=y",
       "username=x&commits_year=2020&include_all_commits=true",
       "username=x&card_width=NaN",
+      "username=x&cache_seconds=86400seg",
     ]) {
       const res = await fetch(`${base}/api?${params}`);
       expect(res.headers.get("cache-control")).toBe("no-store");

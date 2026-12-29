@@ -121,11 +121,11 @@ const statsFetcher = async ({
   startTime,
 }) => {
   let stats;
-  let hasNextPage = true;
+
   let endCursor = null;
   const MAX_PAGES = 100;
   const cursors = new Set();
-  while (hasNextPage) {
+  for (;;) {
     const variables = {
       login: username,
       after: endCursor,
@@ -157,26 +157,25 @@ const statsFetcher = async ({
 
     // La consulta ordena por estrellas. Al encontrar un cero ya no queda nada que sumar.
 
-    hasNextPage =
+    const hasNextPage =
       process.env.FETCH_MULTI_PAGE_STARS === "true" &&
       repoNodes.every((node) => node.stargazerCount > 0) &&
       res.data.data.user.repositories.pageInfo.hasNextPage;
     endCursor = pageInfo.endCursor;
-    if (hasNextPage) {
-      if (
-        !repoNodes.length ||
-        typeof endCursor !== "string" ||
-        !endCursor ||
-        cursors.has(endCursor) ||
-        cursors.size + 1 >= MAX_PAGES
-      ) {
-        throw new Error("Paginación incompleta o repetida");
-      }
-      cursors.add(endCursor);
+    if (!hasNextPage) {
+      return stats;
     }
+    if (
+      !repoNodes.length ||
+      typeof endCursor !== "string" ||
+      !endCursor ||
+      cursors.has(endCursor) ||
+      cursors.size + 1 >= MAX_PAGES
+    ) {
+      throw new Error("Paginación incompleta o repetida");
+    }
+    cursors.add(endCursor);
   }
-
-  return stats;
 };
 
 /**
@@ -319,13 +318,12 @@ const fetchStats = async (
   const allExcludedRepos = [...exclude_repo, ...excludeRepositories];
   const repoToHide = new Set(allExcludedRepos);
 
-  stats.totalStars = user.repositories.nodes
-    .filter((data) => {
-      return !repoToHide.has(data.name);
-    })
-    .reduce((prev, curr) => {
-      return prev + curr.stargazerCount;
-    }, 0);
+  stats.totalStars = 0;
+  for (const repo of user.repositories.nodes) {
+    if (!repoToHide.has(repo.name)) {
+      stats.totalStars += repo.stargazerCount;
+    }
+  }
 
   if (
     typeof stats.name !== "string" ||

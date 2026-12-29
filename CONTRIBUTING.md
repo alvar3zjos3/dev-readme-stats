@@ -20,11 +20,15 @@ npm audit
 
 El [contenedor de desarrollo](.devcontainer/devcontainer.json) instala la CLI nativa de Vercel para Ubuntu con una versión fija y los scripts de instalación desactivados. El flujo de pruebas compara esa versión con la estable de npm los lunes y en ejecuciones manuales. Si aparece un aviso, comprueba la nueva CLI con `vercel --version` antes de actualizar la configuración del contenedor.
 
-El chequeo de tipos usa `checkJs` sin emitir archivos para `api`, `src` y `express.js`. El comando `npm run typecheck` invoca el compilador de TypeScript 7 instalado con el alias `@typescript/native`. ESLint aún necesita la API de TypeScript 6, por lo que ambas versiones se instalan solo para desarrollo. Al actualizarlas, comprueba la compatibilidad con `npm ci --ignore-scripts --strict-peer-deps` y `npm ls typescript @typescript/native`.
+El chequeo de tipos usa `checkJs` y `strict` sin emitir archivos para `api`, `src` y `express.js`. El comando `npm run typecheck` invoca el compilador de TypeScript 7 instalado con el alias `@typescript/native`. ESLint aún necesita la API de TypeScript 6, por lo que ambas versiones se instalan solo para desarrollo. Al actualizarlas, comprueba la compatibilidad con `npm ci --ignore-scripts --strict-peer-deps` y `npm ls typescript @typescript/native`.
 
 Revisa las versiones forzadas de `glob`, `minimatch` y `jsdom` cuando sus dependientes acepten las versiones corregidas sin ellas.
 
 Para probar tarjetas en Express, ejecuta `node express.js` con las variables de [despliegue](readme.md#despliegue) adecuadas. Usa `NODE_ENV=development` para desactivar la caché. El [flujo manual de despliegue](.github/workflows/e2e-test.yml) solo ejecuta las comprobaciones HTTPS si la variable de repositorio `VERCEL_PREVIEW_URL` apunta a un origen accesible sin credenciales.
+
+## Rutas de tarjetas
+
+Las cinco rutas de tarjetas comparten [el controlador HTTP](src/common/card-handler.js). Para incorporar una opción añade su tipo en [las opciones del renderizador](src/cards/types.d.ts) o en [las entradas de la API](src/common/card-request.d.ts), según corresponda. Declara los valores permitidos y su conversión en [el analizador](src/common/options.js). Prueba el resultado por HTTP y mediante la Action.
 
 ## Integración con la Action
 

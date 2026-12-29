@@ -1,131 +1,23 @@
 // @ts-check
-import { validOptions } from "../src/common/options.js";
+import { cardHandler } from "../src/common/card-handler.js";
 import { loadCardData } from "../src/common/card-data.js";
-
 import { renderTopLanguages } from "../src/cards/top-languages.js";
-import { guardAccess } from "../src/common/access.js";
-import {
-  CACHE_TTL,
-  resolveCacheSeconds,
-  setCacheHeaders,
-} from "../src/common/cache.js";
-import { sendCardError, setSvgHeaders } from "../src/common/response.js";
-import { parseArray, parseBoolean } from "../src/common/ops.js";
-import { renderError } from "../src/common/render.js";
 import { fetchTopLanguages } from "../src/fetchers/top-languages.js";
-import { isLocaleAvailable } from "../src/translations.js";
 
-// @ts-ignore
-export default async (req, res) => {
-  setSvgHeaders(res);
-  if (!validOptions("top-langs", req.query, false)) {
-    res.setHeader("Cache-Control", "no-store");
-    return res.send(renderError({ message: "Opciones de tarjeta no válidas" }));
-  }
+export default cardHandler("top-langs", async (req, options) => {
   const {
+    username = "",
+    exclude_repo = [],
+    size_weight,
+    count_weight,
+  } = options;
+  const data = await loadCardData(
+    req,
+    fetchTopLanguages,
     username,
-    hide,
-    hide_title,
-    hide_border,
-    card_width,
-    title_color,
-    text_color,
-    bg_color,
-    theme,
-    cache_seconds,
-    layout,
-    langs_count,
     exclude_repo,
     size_weight,
     count_weight,
-    custom_title,
-    locale,
-    border_radius,
-    border_color,
-    disable_animations,
-    hide_progress,
-    stats_format,
-  } = req.query;
-
-  const access = guardAccess({
-    res,
-    id: username,
-    type: "username",
-    colors: {
-      title_color,
-      text_color,
-      bg_color,
-      border_color,
-      theme,
-    },
-  });
-  if (!access.isPassed) {
-    return access.result;
-  }
-
-  if (locale && !isLocaleAvailable(locale)) {
-    res.setHeader("Cache-Control", "no-store");
-    return res.send(
-      renderError({
-        message: "Algo salió mal",
-        secondaryMessage: "Lenguaje no encontrado",
-        renderOptions: {
-          title_color,
-          text_color,
-          bg_color,
-          border_color,
-          theme,
-        },
-      }),
-    );
-  }
-
-  try {
-    const topLangs = await loadCardData(
-      req,
-      fetchTopLanguages,
-      username,
-      parseArray(exclude_repo),
-      size_weight,
-      count_weight,
-    );
-    const cacheSeconds = resolveCacheSeconds({
-      requested: parseInt(cache_seconds, 10),
-      def: CACHE_TTL.TOP_LANGS_CARD.DEFAULT,
-      min: CACHE_TTL.TOP_LANGS_CARD.MIN,
-      max: CACHE_TTL.TOP_LANGS_CARD.MAX,
-    });
-
-    setCacheHeaders(res, cacheSeconds);
-
-    return res.send(
-      renderTopLanguages(topLangs, {
-        custom_title,
-        hide_title: parseBoolean(hide_title),
-        hide_border: parseBoolean(hide_border),
-        card_width: parseInt(card_width, 10),
-        hide: parseArray(hide),
-        title_color,
-        text_color,
-        bg_color,
-        theme,
-        layout,
-        langs_count,
-        border_radius,
-        border_color,
-        locale: locale ? locale.toLowerCase() : null,
-        disable_animations: parseBoolean(disable_animations),
-        hide_progress: parseBoolean(hide_progress),
-        stats_format,
-      }),
-    );
-  } catch (err) {
-    return sendCardError(res, err, {
-      title_color,
-      text_color,
-      bg_color,
-      border_color,
-      theme,
-    });
-  }
-};
+  );
+  return renderTopLanguages(data, options);
+});
