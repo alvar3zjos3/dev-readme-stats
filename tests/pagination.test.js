@@ -121,3 +121,38 @@ it("no inicia otra página al consumir el tiempo de la tarjeta", async () => {
   });
   expect(mock.history.get).toHaveLength(0);
 });
+
+it("rechaza un total que cambia entre páginas", async () => {
+  mock
+    .onPost()
+    .replyOnce(200, page([repo("a")], "siguiente", 2))
+    .onPost()
+    .replyOnce(200, page([repo("b"), repo("c")], null, 3));
+  await expect(fetchTopLanguages("dev")).rejects.toThrow(
+    "Paginación no válida",
+  );
+  expect(mock.history.post).toHaveLength(2);
+});
+
+it.each([
+  null,
+  { isPrivate: true, languages: connection([lang("CSS")], null, 2) },
+])(
+  "descarta los datos si el repositorio desaparece o pasa a privado (%#)",
+  async (node) => {
+    mock
+      .onPost()
+      .replyOnce(
+        200,
+        page([
+          repo("a", { languages: connection([lang("JS")], "siguiente", 2) }),
+        ]),
+      )
+      .onPost()
+      .replyOnce(200, { data: { node } });
+    await expect(fetchTopLanguages("dev")).rejects.toThrow(
+      "Repositorio no disponible",
+    );
+    expect(mock.history.post).toHaveLength(2);
+  },
+);

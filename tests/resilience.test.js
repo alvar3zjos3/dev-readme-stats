@@ -159,3 +159,15 @@ describe("Métricas y salida SVG", () => {
     ).not.toMatch(/NaN|Infinity/);
   });
 });
+
+it.each([
+  [{}, { "x-ratelimit-remaining": "0" }],
+  [{ message: "You have exceeded a secondary rate limit" }, {}],
+])(
+  "deriva el 429 de cuota al gestor sin repetir la lectura (%#)",
+  async (data, headers) => {
+    mock.onPost().reply(429, data, headers);
+    await expect(read()).rejects.toMatchObject({ response: { status: 429 } });
+    expect(mock.history.post).toHaveLength(1);
+  },
+);

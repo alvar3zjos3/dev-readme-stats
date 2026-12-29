@@ -191,3 +191,33 @@ it.each(["desconocido", "__proto__", "constructor"])(
     expect(read).not.toHaveBeenCalled();
   },
 );
+
+it.each([403, 429])(
+  "respeta el límite secundario HTTP %i en ambos grupos",
+  async (status) => {
+    jest.useFakeTimers();
+    const read = jest
+      .fn()
+      .mockRejectedValueOnce({
+        response: {
+          status,
+          headers: { "retry-after": "90" },
+          data: { message: "secondary rate limit" },
+        },
+      })
+      .mockResolvedValue({ data: { ok: true } });
+    await expect(retryer(read, {})).rejects.toMatchObject({
+      type: "MAX_RETRY",
+    });
+    jest.advanceTimersByTime(89999);
+    await expect(retryer(read, {}, "search")).rejects.toMatchObject({
+      type: "MAX_RETRY",
+    });
+    expect(read).toHaveBeenCalledTimes(1);
+    jest.advanceTimersByTime(1);
+    await expect(retryer(read, {}, "search")).resolves.toMatchObject({
+      data: { ok: true },
+    });
+    expect(read.mock.calls.map((call) => call[2])).toEqual([0, 0]);
+  },
+);
