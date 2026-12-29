@@ -262,6 +262,80 @@ describe("Express y motor SVG por HTTP", () => {
   });
   test("protege las tarjetas de error antes de consultar al proveedor", () =>
     checkErrorHeaders(base));
+  test.each(cases)(
+    "%s revalida el SVG y distingue los cambios de tema",
+    async (name, route) => {
+      const url = new URL(route, base);
+      const first = await fetch(url);
+      const tag = first.headers.get("etag");
+      expect(tag).toMatch(/^W\/"[A-Za-z0-9_-]{43}"$/);
+      const ttl = ["stats", "wakatime"].includes(name) ? 21600 : 86400;
+      expect(first.headers.get("cache-control")).toBe(
+        `max-age=${ttl}, s-maxage=${ttl}, stale-while-revalidate=300`,
+      );
+      const original = await first.text();
+      const headers = { "If-None-Match": `"anterior", ${tag.slice(2)}` };
+      const unchanged = await fetch(url, { headers });
+      expect(unchanged.status).toBe(304);
+      expect(unchanged.headers.get("etag")).toBe(tag);
+      expect(unchanged.headers.get("cache-control")).toBe(
+        first.headers.get("cache-control"),
+      );
+      expect(await unchanged.text()).toBe("");
+      const head = await fetch(url, {
+        method: "HEAD",
+        headers: { "If-None-Match": tag },
+      });
+      expect(head.status).toBe(304);
+      expect(await head.text()).toBe("");
+      url.searchParams.set("theme", "radical");
+      const updated = await fetch(url, { headers });
+      expect(updated.status).toBe(200);
+      expect(updated.headers.get("etag")).not.toBe(tag);
+      expect(await updated.text()).not.toBe(original);
+    },
+  );
+  test("una estrella nueva cambia la etiqueta de la misma URL", async () => {
+    const url = new URL(cases[3][1], base);
+    const first = await fetch(url);
+    const original = await first.text();
+    const previous = REPOSITORY_DATA.stargazerCount;
+    try {
+      REPOSITORY_DATA.stargazerCount++;
+      const updated = await fetch(url, {
+        headers: { "If-None-Match": first.headers.get("etag") },
+      });
+      expect(updated.status).toBe(200);
+      expect(updated.headers.get("etag")).not.toBe(first.headers.get("etag"));
+      expect(await updated.text()).not.toBe(original);
+    } finally {
+      REPOSITORY_DATA.stargazerCount = previous;
+    }
+  });
+  test("el comodín solo valida imágenes correctas con caché", async () => {
+    const headers = { "If-None-Match": "*" };
+    const url = new URL(cases[0][1], base);
+    expect((await fetch(url, { headers })).status).toBe(304);
+    const error = await fetch(url + "&locale=invalido", { headers });
+    expect(error.status).toBe(200);
+    expect(error.headers.has("etag")).toBe(false);
+    expect(await error.text()).toContain('data-card-error="true"');
+    const before = process.env.CACHE_SECONDS;
+    try {
+      process.env.CACHE_SECONDS = "0";
+      const result = await fetch(url, { headers });
+      expect(result.status).toBe(200);
+      expect(result.headers.get("cache-control")).toContain("no-store");
+      expect(result.headers.has("etag")).toBe(false);
+      validateSvg(await result.text());
+    } finally {
+      if (before === undefined) {
+        delete process.env.CACHE_SECONDS;
+      } else {
+        process.env.CACHE_SECONDS = before;
+      }
+    }
+  });
   test("Express publica la disponibilidad agregada del servicio", async () => {
     const response = await fetch(new URL("/api/status/up?type=json", base));
     expect(response.status).toBe(200);

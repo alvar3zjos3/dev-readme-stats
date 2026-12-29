@@ -200,7 +200,7 @@ describe("Prueba de /api/gist", () => {
       "Cache-Control",
       `max-age=${CACHE_TTL.GIST_CARD.DEFAULT}, ` +
         `s-maxage=${CACHE_TTL.GIST_CARD.DEFAULT}, ` +
-        `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
+        `stale-while-revalidate=${DURATIONS.FIVE_MINUTES}`,
     );
   });
 });

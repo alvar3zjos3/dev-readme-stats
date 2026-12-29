@@ -483,7 +483,18 @@ El servidor expone las cinco rutas de tarjetas en `http://localhost:9000/api` y 
 | `FETCH_MULTI_PAGE_STARS` | Con `true` solicita más páginas hasta agotar repositorios, encontrar cero estrellas o alcanzar el límite de seguridad de 100 páginas. La paginación incompleta se rechaza. |
 | `CACHE_SECONDS` | Sobrescribe el TTL de respuestas correctas. `0` desactiva la caché. `NODE_ENV=development` también la desactiva. |
 
-La [política de caché](src/common/cache.js) fija por defecto un día para estadísticas y WakaTime, seis días para lenguajes, diez para repositorios y dos para gists. `cache_seconds` se limita al intervalo de cada tarjeta. Las tarjetas de error usan `Cache-Control: no-store` y mensajes públicos sin detalles del proveedor. En Vercel, `/api/status/up?type=json` informa de la disponibilidad agregada y `type=shields` sirve para insignias. Se retiró `/api/status/pat-info` para preservar la privacidad de las credenciales.
+### Actualización de las tarjetas
+
+| Tarjeta | Caché predeterminada | Intervalo de `cache_seconds` |
+| --- | --- | --- |
+| Estadísticas y WakaTime | 6 horas | 3.600 a 172.800 segundos |
+| Lenguajes, repositorios y gists | 24 horas | 21.600 a 864.000 segundos |
+
+La [política de caché](src/common/cache.js) ajusta los valores al intervalo de cada tarjeta. Al vencer el plazo, la caché puede servir la imagen anterior hasta cinco minutos mientras la renueva. GitHub también almacena imágenes en su propio proxy y controla cuándo vuelve a solicitarlas.
+
+Las respuestas SVG correctas con caché incluyen una etiqueta `ETag`. Si tu cliente ya tiene la imagen, puede enviar ese valor en `If-None-Match` al repetir una petición `GET` o `HEAD`. Si coincide, recibe `304` sin cuerpo. Si la imagen cambió, un `GET` devuelve `200` con el SVG actualizado y otra etiqueta. Esto ahorra transferencia. Cuando la solicitud llega al motor, este consulta los datos antes de comparar la imagen.
+
+Las tarjetas de error usan `Cache-Control: no-store` y mensajes públicos sin detalles del proveedor. En Vercel, `/api/status/up?type=json` informa de la disponibilidad agregada y `type=shields` sirve para insignias. Se retiró `/api/status/pat-info` para preservar la privacidad de las credenciales.
 
 Usa los permisos mínimos y revisa qué métricas pueden hacerse públicas, especialmente si una credencial lee repositorios privados. Consulta [Seguridad](SECURITY.md), [Contribución](CONTRIBUTING.md) y el [Código de conducta](CODE_OF_CONDUCT.md).
 

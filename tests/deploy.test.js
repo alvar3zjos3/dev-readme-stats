@@ -1,5 +1,6 @@
 /** @jest-environment node */
 import { afterEach, beforeEach, expect, it } from "@jest/globals";
+import { nodeFileTrace } from "@vercel/nft";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -44,44 +45,34 @@ it("no modifica archivos a través de enlaces", () => {
   expect(fs.readFileSync(original)).toEqual(fs.readFileSync("vercel.json"));
 });
 
-it("arranca las cinco tarjetas con los recursos declarados en Vercel", () => {
-  fs.copyFileSync("vercel.json", file);
-  const config = JSON.parse(fs.readFileSync(file, "utf8"));
-  const { includeFiles } = config.functions["api/*.js"];
-  expect(includeFiles).toBe("src/common/languageColors.json");
-
-  // Aísla el código del árbol de trabajo para detectar recursos omitidos.
-  fs.copyFileSync("package.json", path.join(dir, "package.json"));
-  fs.symlinkSync(
-    path.resolve("node_modules"),
-    path.join(dir, "node_modules"),
-    "junction",
-  );
-  for (const folder of ["api", "src", "themes"]) {
-    fs.cpSync(folder, path.join(dir, folder), {
-      recursive: true,
-      filter: (source) =>
-        fs.statSync(source).isDirectory() || source.endsWith(".js"),
-    });
-  }
-  fs.copyFileSync(includeFiles, path.join(dir, includeFiles));
-  execFileSync(
-    process.execPath,
-    [
-      "--input-type=module",
-      "-e",
-      `
-    import assert from "node:assert/strict";
-    for (const name of ["index", "pin", "gist", "top-langs", "wakatime"]) {
-      const {default: handler} = await import("./api/" + name + ".js");
-      const svg = await handler(
-        { query: { locale: "invalido" } },
-        { setHeader() {}, send: (image) => image },
-      );
-      assert.match(svg, /data-card-error="true"/);
+it.each(["index", "pin", "gist", "top-langs", "wakatime"])(
+  "arranca %s solo con las dependencias detectadas por Vercel",
+  async (name) => {
+    const entry = `api/${name}.js`;
+    const { fileList } = await nodeFileTrace([entry]);
+    expect(fileList.has("src/common/languageColors.json")).toBe(true);
+    for (const source of fileList) {
+      const target = path.join(dir, source);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(source, target);
     }
-  `,
-    ],
-    { cwd: dir, env: { NODE_ENV: "production" } },
-  );
-}, 15000);
+    execFileSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `
+          import assert from "node:assert/strict";
+          import handler from "./${entry}";
+          const svg = await handler(
+            { query: { locale: "invalido" } },
+            { setHeader() {}, send: (image) => image },
+          );
+          assert.match(svg, /data-card-error="true"/);
+        `,
+      ],
+      { cwd: dir, env: { NODE_ENV: "production" } },
+    );
+  },
+  15000,
+);

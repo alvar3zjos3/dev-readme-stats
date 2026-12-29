@@ -15,6 +15,7 @@ const DURATIONS = {
   FIFTEEN_MINUTES: 15 * MIN,
   THIRTY_MINUTES: 30 * MIN,
 
+  ONE_HOUR: HOUR,
   TWO_HOURS: 2 * HOUR,
   FOUR_HOURS: 4 * HOUR,
   SIX_HOURS: 6 * HOUR,
@@ -32,28 +33,28 @@ const DURATIONS = {
  */
 const CACHE_TTL = {
   STATS_CARD: {
-    DEFAULT: DURATIONS.ONE_DAY,
-    MIN: DURATIONS.TWELVE_HOURS,
+    DEFAULT: DURATIONS.SIX_HOURS,
+    MIN: DURATIONS.ONE_HOUR,
     MAX: DURATIONS.TWO_DAY,
   },
   TOP_LANGS_CARD: {
-    DEFAULT: DURATIONS.SIX_DAY,
-    MIN: DURATIONS.TWO_DAY,
+    DEFAULT: DURATIONS.ONE_DAY,
+    MIN: DURATIONS.SIX_HOURS,
     MAX: DURATIONS.TEN_DAY,
   },
   PIN_CARD: {
-    DEFAULT: DURATIONS.TEN_DAY,
-    MIN: DURATIONS.ONE_DAY,
+    DEFAULT: DURATIONS.ONE_DAY,
+    MIN: DURATIONS.SIX_HOURS,
     MAX: DURATIONS.TEN_DAY,
   },
   GIST_CARD: {
-    DEFAULT: DURATIONS.TWO_DAY,
-    MIN: DURATIONS.ONE_DAY,
+    DEFAULT: DURATIONS.ONE_DAY,
+    MIN: DURATIONS.SIX_HOURS,
     MAX: DURATIONS.TEN_DAY,
   },
   WAKATIME_CARD: {
-    DEFAULT: DURATIONS.ONE_DAY,
-    MIN: DURATIONS.TWELVE_HOURS,
+    DEFAULT: DURATIONS.SIX_HOURS,
+    MIN: DURATIONS.ONE_HOUR,
     MAX: DURATIONS.TWO_DAY,
   },
 };
@@ -100,20 +101,22 @@ const disableCaching = (res) => {
  * Establece los encabezados Cache-Control en el objeto de respuesta.
  *
  * @param {Pick<import("./card-request.js").CardResponse, "setHeader">} res El objeto de respuesta.
- * @param {number} cacheSeconds Los segundos de caché a establecer en los encabezados.
+ * @param {number} cacheSeconds Duración de la caché.
+ * @returns {boolean} Si la respuesta admite revalidación.
  */
 const setCacheHeaders = (res, cacheSeconds) => {
   if (cacheSeconds < 1 || process.env.NODE_ENV === "development") {
     disableCaching(res);
-    return;
+    return false;
   }
 
   res.setHeader(
     "Cache-Control",
     `max-age=${cacheSeconds}, ` +
       `s-maxage=${cacheSeconds}, ` +
-      `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
+      `stale-while-revalidate=${Math.min(cacheSeconds, DURATIONS.FIVE_MINUTES)}`,
   );
+  return true;
 };
 
 export { resolveCacheSeconds, setCacheHeaders, DURATIONS, CACHE_TTL };

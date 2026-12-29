@@ -211,7 +211,7 @@ describe("Prueba de /api/", () => {
         "Cache-Control",
         `max-age=${CACHE_TTL.STATS_CARD.DEFAULT}, ` +
           `s-maxage=${CACHE_TTL.STATS_CARD.DEFAULT}, ` +
-          `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
+          `stale-while-revalidate=${DURATIONS.FIVE_MINUTES}`,
       ],
     ]);
   });
@@ -227,7 +227,7 @@ describe("Prueba de /api/", () => {
         "Cache-Control",
         `max-age=${cache_seconds}, ` +
           `s-maxage=${cache_seconds}, ` +
-          `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
+          `stale-while-revalidate=${DURATIONS.FIVE_MINUTES}`,
       ],
     ]);
   });
@@ -251,7 +251,7 @@ describe("Prueba de /api/", () => {
         "Cache-Control",
         `max-age=${cacheSeconds}, ` +
           `s-maxage=${cacheSeconds}, ` +
-          `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
+          `stale-while-revalidate=${DURATIONS.FIVE_MINUTES}`,
       ],
     ]);
   });
@@ -284,7 +284,7 @@ describe("Prueba de /api/", () => {
           "Cache-Control",
           `max-age=${CACHE_TTL.STATS_CARD.MAX}, ` +
             `s-maxage=${CACHE_TTL.STATS_CARD.MAX}, ` +
-            `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
+            `stale-while-revalidate=${DURATIONS.FIVE_MINUTES}`,
         ],
       ]);
     }
@@ -300,7 +300,7 @@ describe("Prueba de /api/", () => {
           "Cache-Control",
           `max-age=${CACHE_TTL.STATS_CARD.MIN}, ` +
             `s-maxage=${CACHE_TTL.STATS_CARD.MIN}, ` +
-            `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
+            `stale-while-revalidate=${DURATIONS.FIVE_MINUTES}`,
         ],
       ]);
     }
@@ -315,7 +315,7 @@ describe("Prueba de /api/", () => {
           "Cache-Control",
           `max-age=${CACHE_TTL.STATS_CARD.MIN}, ` +
             `s-maxage=${CACHE_TTL.STATS_CARD.MIN}, ` +
-            `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
+            `stale-while-revalidate=${DURATIONS.FIVE_MINUTES}`,
         ],
       ]);
     }

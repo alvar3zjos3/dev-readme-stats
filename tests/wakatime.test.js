@@ -140,7 +140,7 @@ describe("Prueba de /api/wakatime", () => {
       "Cache-Control",
       `max-age=${CACHE_TTL.WAKATIME_CARD.DEFAULT}, ` +
         `s-maxage=${CACHE_TTL.WAKATIME_CARD.DEFAULT}, ` +
-        `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
+        `stale-while-revalidate=${DURATIONS.FIVE_MINUTES}`,
     );
   });
 });
