@@ -70,7 +70,10 @@ export async function retryer(fetcher, variables, resource = "graphql") {
       CustomError.NO_TOKENS,
     );
   }
-  const group = resets[resource];
+  if (resource !== "search" && resource !== "graphql") {
+    throw new TypeError("Grupo de cuota no válido");
+  }
+  const group = resource === "search" ? resets.search : resets.graphql;
   for (const [index, token] of tokens.entries()) {
     if (pausedUntil > Date.now()) {
       break;

@@ -180,3 +180,14 @@ it("un límite secundario sin fecha detiene la rotación al menos un minuto", as
   jest.advanceTimersByTime(1);
   await retryer(read, {});
 });
+
+it.each(["desconocido", "__proto__", "constructor"])(
+  "rechaza grupos de cuota ajenos al catálogo (%s) antes de consultar",
+  async (resource) => {
+    const read = jest.fn();
+    await expect(retryer(read, {}, resource)).rejects.toThrow(
+      "Grupo de cuota no válido",
+    );
+    expect(read).not.toHaveBeenCalled();
+  },
+);
