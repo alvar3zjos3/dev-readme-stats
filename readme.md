@@ -438,14 +438,14 @@ Si prefieres que el perfil muestre archivos guardados en Git, usa [Dev Readme St
 ```yaml
 - name: Generar mis estadísticas
   id: tarjeta
-  uses: alvar3zjos3/dev-readme-stats-action@d7f8edee4dba3fb2f566e1388552db44c0931578
+  uses: alvar3zjos3/dev-readme-stats-action@82aa0bd34f93b7ab0e70f3863b51d5f277edd6b0
   with:
     card: stats
     options: theme=radical
     path: profile/stats.svg
 ```
 
-El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/d7f8edee4dba3fb2f566e1388552db44c0931578/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
+El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/82aa0bd34f93b7ab0e70f3863b51d5f277edd6b0/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
 
 <details>
 <summary>¿Usabas una imagen de la antigua carpeta de temas?</summary>
