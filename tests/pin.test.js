@@ -235,7 +235,7 @@ describe("Prueba de /api/pin", () => {
       "Cache-Control",
       `max-age=${CACHE_TTL.PIN_CARD.DEFAULT}, ` +
         `s-maxage=${CACHE_TTL.PIN_CARD.DEFAULT}, ` +
-        `stale-while-revalidate=${DURATIONS.ONE_DAY}`,
+        `stale-while-revalidate=${DURATIONS.FIVE_MINUTES}`,
     );
   });
 });

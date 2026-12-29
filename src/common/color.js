@@ -1,6 +1,6 @@
 // @ts-check
 
-import { createRequire } from "node:module";
+import languageColors from "./languageColors.json" with { type: "json" };
 import { themes } from "../../themes/index.js";
 
 /**
@@ -128,13 +128,12 @@ export const languageColor = (value) =>
     ? value
     : "#858585";
 
-/** @type {Record<string, string>} */
-const languageColors = createRequire(import.meta.url)("./languageColors.json");
-
 /**
  * @param {string} name Lenguaje recibido de GitHub o WakaTime.
  * @returns {string} Color del catálogo o gris de reserva.
  */
 export function colorForLanguage(name) {
-  return languageColor(languageColors[name]);
+  return languageColor(
+    /** @type {Record<string, string>} */ (languageColors)[name],
+  );
 }

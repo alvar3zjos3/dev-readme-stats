@@ -1,5 +1,6 @@
 // @ts-check
 
+import { sendSvg } from "./response.js";
 import { renderError } from "./render.js";
 import { blacklist } from "./blacklist.js";
 import { whitelist, gistWhitelist } from "./envs.js";
@@ -45,7 +46,8 @@ const guardAccess = ({ res, id, type, colors }) => {
   }
   if (message) {
     res.setHeader("Cache-Control", "no-store");
-    const result = res.send(
+    const result = sendSvg(
+      res,
       renderError({
         message,
         secondaryMessage: "Por favor, despliega tu propia instancia",

@@ -1,6 +1,6 @@
 {
   "name": "dev-readme-stats",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Servicio de estadísticas para desarrolladores de GitHub. Genera tarjetas dinámicas con métricas de commits, repositorios y lenguajes para integrarlas en archivos README",
   "keywords": [
     "dev-readme-stats",
@@ -42,6 +42,7 @@
     "@types/node": "26.6.12",
     "@typescript/native": "npm:typescript@7.1.2",
     "@uppercod/css-to-object": "^1.1.1",
+    "@vercel/nft": "1.11.23",
     "axios-mock-adapter": "^2.1.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
@@ -81,6 +82,9 @@
     },
     "@types/jsdom": {
       "parse5": "8.1.1"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.2.3"
     }
   }
 }

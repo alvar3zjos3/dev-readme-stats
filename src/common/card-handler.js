@@ -4,7 +4,7 @@ import { guardAccess } from "./access.js";
 import { CACHE_TTL, resolveCacheSeconds, setCacheHeaders } from "./cache.js";
 import { parseCardOptions } from "./options.js";
 import { renderError } from "./render.js";
-import { sendCardError, setSvgHeaders } from "./response.js";
+import { sendCardError, sendSvg, setSvgHeaders } from "./response.js";
 
 const policies = {
   stats: CACHE_TTL.STATS_CARD,
@@ -30,7 +30,8 @@ export function cardHandler(card, render) {
     const options = parseCardOptions(card, req.query, false);
     if (!options) {
       res.setHeader("Cache-Control", "no-store");
-      return res.send(
+      return sendSvg(
+        res,
         renderError({ message: "Opciones de tarjeta no válidas" }),
       );
     }
@@ -46,7 +47,8 @@ export function cardHandler(card, render) {
     }
     if (locale && !isLocaleAvailable(locale)) {
       res.setHeader("Cache-Control", "no-store");
-      return res.send(
+      return sendSvg(
+        res,
         renderError({
           message: "Algo salió mal",
           secondaryMessage: "Lenguaje no encontrado",
@@ -61,7 +63,7 @@ export function cardHandler(card, render) {
     } catch (error) {
       return sendCardError(res, error, options);
     }
-    setCacheHeaders(
+    const cacheable = setCacheHeaders(
       res,
       resolveCacheSeconds({
         requested: cache_seconds ?? ttl.DEFAULT,
@@ -70,6 +72,6 @@ export function cardHandler(card, render) {
         max: ttl.MAX,
       }),
     );
-    return res.send(svg);
+    return sendSvg(res, svg, cacheable ? req : undefined);
   };
 }

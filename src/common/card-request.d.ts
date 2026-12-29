@@ -26,11 +26,15 @@ export type CardQuery<K extends CardName> = Partial<CardInputs[K]> & {
 };
 
 export type CardRequest = {
+  method?: string;
+  headers?: { "if-none-match"?: string };
   query: Record<string, unknown>;
   cardCache?: Map<Function, Map<string, Promise<unknown>>>;
 };
 
 export type CardResponse = {
   setHeader(name: string, value: string): unknown;
+  statusCode?: number;
+  end?(body?: string): unknown;
   send(svg: string): unknown;
 };
