@@ -41,6 +41,9 @@ export async function retryer(fetcher, variables) {
             /rate limit/i.test(error?.message ?? ""),
         )
       ) {
+        if (response.headers?.["retry-after"] != null) {
+          break;
+        }
         continue;
       }
       return response;
@@ -55,7 +58,7 @@ export async function retryer(fetcher, variables) {
       const exhausted =
         status === 403 && String(headers?.["x-ratelimit-remaining"]) === "0";
       if (
-        !headers?.["retry-after"] &&
+        headers?.["retry-after"] == null &&
         (exhausted ||
           status === 401 ||
           data?.message === "Bad credentials" ||

@@ -219,7 +219,7 @@ const totalCommitsFetcher = async (username) => {
   if (!isCount(totalCount) || res.data.incomplete_results === true) {
     throw new CustomError(
       "No se pudo obtener el total de confirmaciones.",
-      CustomError.GITHUB_REST_API_ERROR,
+      CustomError.COMMITS_ERROR,
     );
   }
   return totalCount;

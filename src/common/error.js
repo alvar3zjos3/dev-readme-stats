@@ -11,8 +11,9 @@ const TRY_AGAIN_LATER = "Por favor, intenta más tarde";
 const SECONDARY_ERROR_MESSAGES = {
   MAX_RETRY:
     "Puedes desplegar tu propia instancia o esperar hasta que la pública ya no esté limitada",
-  NO_TOKENS:
-    "Por favor, agrega una variable de entorno llamada PAT_1 con tu token de API de GitHub en vercel",
+  NO_TOKENS: TRY_AGAIN_LATER,
+  COMMITS_ERROR: TRY_AGAIN_LATER,
+  EMPTY_STATS: "Muestra al menos una estadística o el rango.",
   USER_NOT_FOUND:
     "Asegúrate de que el nombre de usuario proporcionado no sea una organización",
   GRAPHQL_ERROR: TRY_AGAIN_LATER,
@@ -42,7 +43,10 @@ class CustomError extends Error {
   static USER_NOT_FOUND = "USER_NOT_FOUND";
   static GRAPHQL_ERROR = "GRAPHQL_ERROR";
   static GITHUB_REST_API_ERROR = "GITHUB_REST_API_ERROR";
-  static WAKATIME_ERROR = "WAKATIME_ERROR";
+  static GIST_NOT_FOUND = "GIST_NOT_FOUND";
+  static REPO_NOT_FOUND = "REPO_NOT_FOUND";
+  static COMMITS_ERROR = "COMMITS_ERROR";
+  static EMPTY_STATS = "EMPTY_STATS";
 }
 
 /**
@@ -65,24 +69,49 @@ class MissingParamError extends Error {
   }
 }
 
+// Solo se exponen textos de este catálogo, nunca la respuesta del proveedor.
+const publicMessages = new Map([
+  [CustomError.NO_TOKENS, "El servicio de estadísticas no está disponible"],
+  [CustomError.USER_NOT_FOUND, "Usuario no encontrado"],
+  [CustomError.REPO_NOT_FOUND, "Repositorio no encontrado"],
+  [CustomError.GIST_NOT_FOUND, "Gist no encontrado"],
+  [CustomError.GRAPHQL_ERROR, "No se pudo consultar GitHub"],
+  [CustomError.GITHUB_REST_API_ERROR, "Error HTTP de GitHub"],
+  [CustomError.MAX_RETRY, "Se agotó la cuota de GitHub"],
+  [CustomError.COMMITS_ERROR, "No se pudo obtener el total de confirmaciones."],
+  [
+    CustomError.EMPTY_STATS,
+    "No se pudo renderizar la tarjeta de estadísticas.",
+  ],
+  ["WAKATIME_USER_NOT_FOUND", "Usuario de WakaTime no encontrado"],
+]);
+
 /**
- * Obtiene el mensaje secundario de un objeto de error.
- *
- * @param {Error} err El objeto de error.
- * @returns {string|undefined} El mensaje secundario si está disponible, de lo contrario indefinido.
+ * @param {unknown} error Excepción del motor o del proveedor.
+ * @returns {{message: string, secondaryMessage?: string}} Texto público.
  */
-const retrieveSecondaryMessage = (err) => {
-  return "secondaryMessage" in err && typeof err.secondaryMessage === "string"
-    ? err.secondaryMessage
-    : undefined;
-};
+export function publicError(error) {
+  if (error instanceof MissingParamError) {
+    // Solo se construye con los nombres y ejemplos literales de las rutas.
+    return { message: error.message, secondaryMessage: error.secondaryMessage };
+  }
+  if (error instanceof CustomError) {
+    const message = publicMessages.get(error.type);
+    if (message) {
+      return {
+        message,
+        secondaryMessage: SECONDARY_ERROR_MESSAGES[error.type],
+      };
+    }
+  }
+  return { message: "Algo salió mal", secondaryMessage: TRY_AGAIN_LATER };
+}
 
 export {
   CustomError,
   MissingParamError,
   SECONDARY_ERROR_MESSAGES,
   TRY_AGAIN_LATER,
-  retrieveSecondaryMessage,
 };
 
 /** Evita devolver mensajes internos de GitHub en una tarjeta pública.

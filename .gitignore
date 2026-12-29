@@ -13,6 +13,6 @@ vercel_token
 !.vscode/settings.json
 *.code-workspace
 
-.vercel
+/profile/themes/
 .env.*
 !.env.example

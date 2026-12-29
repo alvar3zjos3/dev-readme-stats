@@ -38,6 +38,10 @@ const anchors = new Map(
 let linkCount = 0;
 for (const file of docs) {
   const text = read(file);
+  assert.doesNotMatch(
+    text,
+    /dev-readme-stats\/(?:blob\/|raw\/)?master\/profile\/themes\//,
+  );
   for (const [, command] of text.matchAll(/\bnpm run ([a-z0-9:-]+)/gi)) {
     assert(
       Object.hasOwn(scripts, command),
@@ -79,14 +83,36 @@ const names = Object.keys(themes);
 assert(readme.includes(availableLocales.join(", ")));
 assert(readme.includes(`${names.length} temas`));
 const gallery = read("themes/README.md");
-const links = [
-  ...gallery.matchAll(/\.\.\/profile\/themes\/[\w-]+\/[\w-]+\.svg/g),
-].map(([link]) => link);
+assert.doesNotMatch(
+  gallery.replace(/```[\s\S]*?```/g, ""),
+  /!\[[^\]]*\]\(https:\/\/dev-readme-stats\.vercel\.app\/api/,
+  "Usa enlaces en la galería para evitar la carga simultánea de todas las tarjetas",
+);
+const links = Array.from(
+  gallery.matchAll(
+    /\[(?:`([\w-]+)`)\]\((https:\/\/dev-readme-stats\.vercel\.app\/api[^)]+)\)/g,
+  ),
+  ([, name, link]) => {
+    const url = new URL(link);
+    const params = url.searchParams;
+    assert.equal(params.get("username"), "alvar3zjos3");
+    assert.equal(params.get("theme"), name);
+    if (url.pathname === "/api/pin") {
+      assert.equal(params.get("repo"), "dev-readme-stats");
+      assert.equal(params.get("show_owner"), "true");
+    }
+    return [url.pathname, name];
+  },
+);
+assert(
+  ![...tracked].some((file) => file.startsWith("profile/themes/")),
+  "No se deben versionar los SVG generados",
+);
 const cards = ["stats", "pin", "top-langs", "wakatime"];
 assert.deepEqual(
   links,
   cards.flatMap((card) =>
-    names.map((name) => `../profile/themes/${name}/${card}.svg`),
+    names.map((name) => [card === "stats" ? "/api" : `/api/${card}`, name]),
   ),
 );
 const examples = new Set();

@@ -10,19 +10,15 @@ import {
   CACHE_TTL,
   resolveCacheSeconds,
   setCacheHeaders,
-  setErrorCacheHeaders,
 } from "../src/common/cache.js";
 import { guardAccess } from "../src/common/access.js";
-import {
-  MissingParamError,
-  retrieveSecondaryMessage,
-} from "../src/common/error.js";
+import { sendCardError, setSvgHeaders } from "../src/common/response.js";
 import { parseBoolean } from "../src/common/ops.js";
 
 // @ts-ignore
 export default async (req, res) => {
+  setSvgHeaders(res);
   if (!validOptions("gist", req.query, false)) {
-    res.setHeader("Content-Type", "image/svg+xml");
     res.setHeader("Cache-Control", "no-store");
     return res.send(renderError({ message: "Opciones de tarjeta no válidas" }));
   }
@@ -41,8 +37,6 @@ export default async (req, res) => {
     hide_border,
   } = req.query;
 
-  res.setHeader("Content-Type", "image/svg+xml");
-
   const access = guardAccess({
     res,
     id,
@@ -60,6 +54,7 @@ export default async (req, res) => {
   }
 
   if (locale && !isLocaleAvailable(locale)) {
+    res.setHeader("Cache-Control", "no-store");
     return res.send(
       renderError({
         message: "Algo salió mal",
@@ -101,34 +96,12 @@ export default async (req, res) => {
       }),
     );
   } catch (err) {
-    setErrorCacheHeaders(res);
-    if (err instanceof Error) {
-      return res.send(
-        renderError({
-          message: err.message,
-          secondaryMessage: retrieveSecondaryMessage(err),
-          renderOptions: {
-            title_color,
-            text_color,
-            bg_color,
-            border_color,
-            theme,
-            show_repo_link: !(err instanceof MissingParamError),
-          },
-        }),
-      );
-    }
-    return res.send(
-      renderError({
-        message: "Ocurrió un error desconocido",
-        renderOptions: {
-          title_color,
-          text_color,
-          bg_color,
-          border_color,
-          theme,
-        },
-      }),
-    );
+    return sendCardError(res, err, {
+      title_color,
+      text_color,
+      bg_color,
+      border_color,
+      theme,
+    });
   }
 };

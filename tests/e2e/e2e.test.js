@@ -10,6 +10,9 @@ import { renderStatsCard } from "../../src/cards/stats.js";
 import { renderTopLanguages } from "../../src/cards/top-languages.js";
 import { renderWakatimeCard } from "../../src/cards/wakatime.js";
 
+import { validateSvg } from "../../src/common/svg.js";
+import { themes } from "../../themes/index.js";
+
 const REPO = "curly-fiesta";
 const USER = "catelinemnemosyne";
 const STATS_CARD_USER = "e2eninja";
@@ -105,6 +108,16 @@ const GIST_DATA = {
   forksCount: 0,
 };
 
+test("valida en memoria las cinco tarjetas con cada tema del catálogo", () => {
+  for (const theme of Object.keys(themes)) {
+    validateSvg(renderStatsCard(STATS_DATA, { theme }));
+    validateSvg(renderRepoCard(REPOSITORY_DATA, { theme }));
+    validateSvg(renderTopLanguages(LANGS_DATA, { theme }));
+    validateSvg(renderWakatimeCard(WAKATIME_DATA, { theme }));
+    validateSvg(renderGistCard(GIST_DATA, { theme }));
+  }
+}, 30000);
+
 const cases = [
   [
     "stats",
@@ -145,6 +158,24 @@ const requestCard = async (base, route) => {
     expect(svg).toMatch(/<desc id="descId">[^<]+<\/desc>/);
   }
   return svg;
+};
+
+const checkErrorHeaders = async (base) => {
+  const response = await fetch(
+    new URL("/api?username=alvar3zjos3&card_width=NaN", base),
+    {
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    },
+  );
+  expect(response.status).toBe(200);
+  expect(response.headers.get("content-type")).toMatch(/^image\/svg\+xml/);
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+  expect(response.headers.get("content-security-policy")).toContain(
+    "default-src 'none'",
+  );
+  expect(await response.text()).toContain('data-card-error="true"');
 };
 
 describe("Express y motor SVG por HTTP", () => {
@@ -227,6 +258,8 @@ describe("Express y motor SVG por HTTP", () => {
     mock.restore();
     await new Promise((resolve) => server.close(resolve));
   });
+  test("protege las tarjetas de error antes de consultar al proveedor", () =>
+    checkErrorHeaders(base));
   test("rechaza entradas duplicadas o incompatibles antes de enviar peticiones externas", async () => {
     const before = mock.history.post.length;
     for (const params of [
@@ -275,6 +308,11 @@ if (process.env.VERCEL_PREVIEW_URL) {
   if (preview.protocol !== "https:" || preview.username || preview.password) {
     throw new Error("Se requiere una URL HTTPS sin credenciales.");
   }
+  test(
+    "despliegue de las cabeceras de seguridad",
+    () => checkErrorHeaders(preview),
+    15000,
+  );
   // Las métricas en vivo varían. Validar formato, tipo y ausencia de errores.
   test.each(cases)(
     "despliegue de %s",
