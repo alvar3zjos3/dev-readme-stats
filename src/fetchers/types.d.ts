@@ -33,6 +33,8 @@ export type StatsData = {
   totalCommits: number;
   totalIssues: number;
   totalStars: number;
+  totalRepositories: number;
+  totalFollowers: number;
   totalDiscussionsStarted: number;
   totalDiscussionsAnswered: number;
   contributedTo: number;
@@ -115,4 +117,30 @@ export type WakaTimeLang = {
   name: string;
   text: string;
   percent: number;
+};
+
+export type Connection<T> = {
+  totalCount: number;
+  pageInfo: { hasNextPage: boolean; endCursor: string | null };
+  items: T[];
+};
+
+export type RepoMetrics = {
+  name: string;
+  isArchived: boolean;
+  isFork: boolean;
+  stargazerCount: number;
+};
+
+export type RepoFilters = {
+  exclude_repo?: string[];
+  include_repo?: string[];
+  exclude_archived?: boolean;
+  exclude_forks?: boolean;
+  min_stars?: number;
+};
+
+export type LanguageEdge = {
+  size: number;
+  node: { name: string; color: string | null };
 };

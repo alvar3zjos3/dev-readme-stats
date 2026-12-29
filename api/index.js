@@ -22,6 +22,12 @@ export default cardHandler("stats", async (req, options) => {
     show.includes("discussions_started"),
     show.includes("discussions_answered"),
     commits_year,
+    {
+      include_repo: options.include_repo,
+      exclude_archived: options.exclude_archived,
+      min_stars: options.min_stars,
+      exclude_forks: options.exclude_forks,
+    },
   );
   return renderStatsCard(data, options);
 });

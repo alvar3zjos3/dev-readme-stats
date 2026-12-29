@@ -224,7 +224,14 @@ describe("Express y motor SVG por HTTP", () => {
             pullRequests: count(1),
             repositories: {
               totalCount: 1,
-              nodes: [{ name: REPO, stargazerCount: 1 }],
+              items: [
+                {
+                  name: REPO,
+                  isArchived: false,
+                  isFork: false,
+                  stargazerCount: 1,
+                },
+              ],
               pageInfo: { hasNextPage: false },
             },
           },
@@ -236,7 +243,23 @@ describe("Express y motor SVG por HTTP", () => {
         }));
         data = {
           user: {
-            repositories: { nodes: [{ name: REPO, languages: { edges } }] },
+            repositories: {
+              pageInfo: { hasNextPage: false, endCursor: null },
+              totalCount: 1,
+              items: [
+                {
+                  name: REPO,
+                  isArchived: false,
+                  isFork: false,
+                  stargazerCount: 1,
+                  languages: {
+                    pageInfo: { hasNextPage: false, endCursor: null },
+                    totalCount: edges.length,
+                    items: edges,
+                  },
+                },
+              ],
+            },
           },
         };
       }
@@ -336,6 +359,22 @@ describe("Express y motor SVG por HTTP", () => {
       }
     }
   });
+  test("muestra seguidores y repositorios filtrados sin alterar los totales de cuenta", async () => {
+    const route =
+      "/api?username=" +
+      STATS_CARD_USER +
+      "&show=followers,repositories&include_repo=CURLY-FIESTA&exclude_archived=true&exclude_forks=true";
+    const original = await requestCard(base, route);
+    validateSvg(original);
+    expect(original).toMatch(/Seguidores[^<]*0/);
+    expect(original).toMatch(/Repositorios[^<]*1/);
+    const filtered = await requestCard(base, route + "&min_stars=2");
+    expect(filtered).toMatch(/Repositorios[^<]*0/);
+    expect(filtered).toMatch(/Seguidores[^<]*0/);
+    const en = await requestCard(base, route + "&locale=en");
+    expect(en).toContain("Followers");
+    expect(en).toContain("Repositories");
+  });
   test("Express publica la disponibilidad agregada del servicio", async () => {
     const response = await fetch(new URL("/api/status/up?type=json", base));
     expect(response.status).toBe(200);
@@ -369,6 +408,11 @@ describe("Express y motor SVG por HTTP", () => {
       "username=x&username=y",
       "username=x&commits_year=2020&include_all_commits=true",
       "username=x&card_width=NaN",
+      "username=x&include_repo=a,,b",
+      "username=x&include_repo=../ruta",
+      "username=x&min_stars=-1",
+      "username=x&min_stars=1.5",
+      "username=x&exclude_archived=2",
       "username=x&cache_seconds=86400seg",
     ]) {
       const res = await fetch(`${base}/api?${params}`);

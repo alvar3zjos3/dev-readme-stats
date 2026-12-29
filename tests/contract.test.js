@@ -62,3 +62,22 @@ it("deduplica promesas sin envenenar la caché tras un error", async () => {
   expect(all[0]).not.toBe(all[1]);
   expect(all[99]).toEqual({ count: 2 });
 });
+
+it("comparte solo lecturas HTTP simultáneas y separa filtros y errores", async () => {
+  let calls = 0;
+  const read = async (name) => ({ name, count: ++calls });
+  const load = (name) => loadCardData({ method: "GET" }, read, name);
+  const [a, b, c] = await Promise.all([load("uno"), load("uno"), load("dos")]);
+  expect(a).toEqual(b);
+  expect(a).not.toBe(b);
+  expect(c.count).toBe(2);
+  expect((await load("uno")).count).toBe(3);
+  const failure = async () => {
+    calls++;
+    throw new Error("sin red");
+  };
+  const retry = () => loadCardData({ method: "GET" }, failure, "uno");
+  await Promise.allSettled([retry(), retry()]);
+  await expect(retry()).rejects.toThrow("sin red");
+  expect(calls).toBe(5);
+});

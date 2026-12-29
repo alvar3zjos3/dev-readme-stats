@@ -381,6 +381,23 @@ const renderStatsCard = (stats, options = {}) => {
     id: "contribs",
   };
 
+  if (show.includes("followers")) {
+    STATS.followers = {
+      icon: icons.followers,
+      label: i18n.t("statcard.followers"),
+      value: stats.totalFollowers,
+      id: "followers",
+    };
+  }
+  if (show.includes("repositories")) {
+    STATS.repositories = {
+      icon: icons.repositories,
+      label: i18n.t("statcard.repositories"),
+      value: stats.totalRepositories,
+      id: "repositories",
+    };
+  }
+
   const visible = Object.entries(STATS)
     .filter(([key]) => !hide.includes(key))
     .map(([, stat]) => stat);

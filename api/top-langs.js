@@ -18,6 +18,11 @@ export default cardHandler("top-langs", async (req, options) => {
     exclude_repo,
     size_weight,
     count_weight,
+    {
+      include_repo: options.include_repo,
+      exclude_archived: options.exclude_archived,
+      min_stars: options.min_stars,
+    },
   );
   return renderTopLanguages(data, options);
 });

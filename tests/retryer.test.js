@@ -1,8 +1,23 @@
 // @ts-check
 
-import { describe, expect, it, jest } from "@jest/globals";
+import {
+  beforeEach,
+  afterEach,
+  describe,
+  expect,
+  it,
+  jest,
+} from "@jest/globals";
 import "@testing-library/jest-dom";
-import { RETRIES, retryer } from "../src/common/retryer.js";
+let retryer;
+let RETRIES;
+beforeEach(async () => {
+  jest.resetModules();
+  ({ retryer, RETRIES } = await import("../src/common/retryer.js"));
+});
+afterEach(() => {
+  jest.useRealTimers();
+});
 
 const fetcher = jest.fn(() => {
   return new Promise((res) => res({ data: "ok" }));
@@ -114,4 +129,54 @@ it("respeta Retry-After de GraphQL sin cambiar de credencial", async () => {
   });
   await expect(retryer(read, {})).rejects.toMatchObject({ type: "MAX_RETRY" });
   expect(read).toHaveBeenCalledTimes(1);
+});
+
+it("recuerda el reinicio por credencial y separa las cuotas de búsqueda y GraphQL", async () => {
+  jest.useFakeTimers({ now: 100000 });
+  const read = jest
+    .fn()
+    .mockResolvedValueOnce({
+      headers: { "x-ratelimit-remaining": "0", "x-ratelimit-reset": "110" },
+      data: { ok: true },
+    })
+    .mockResolvedValue({ data: { ok: true } });
+  await retryer(read, {});
+  await retryer(read, {});
+  await retryer(read, {}, "search");
+  jest.advanceTimersByTime(10001);
+  await retryer(read, {});
+  expect(read.mock.calls.map((call) => call[2])).toEqual([0, 1, 0, 0]);
+});
+
+it("pausa todas las credenciales hasta que expire Retry-After", async () => {
+  jest.useFakeTimers();
+  const read = jest
+    .fn()
+    .mockRejectedValueOnce({
+      response: { status: 429, headers: { "retry-after": "45" } },
+    })
+    .mockResolvedValue({ data: { ok: true } });
+  await expect(retryer(read, {})).rejects.toThrow();
+  jest.advanceTimersByTime(44999);
+  await expect(retryer(read, {})).rejects.toMatchObject({ type: "MAX_RETRY" });
+  expect(read).toHaveBeenCalledTimes(1);
+  jest.advanceTimersByTime(1);
+  await expect(retryer(read, {})).resolves.toMatchObject({
+    data: { ok: true },
+  });
+});
+it("un límite secundario sin fecha detiene la rotación al menos un minuto", async () => {
+  jest.useFakeTimers();
+  const read = jest
+    .fn()
+    .mockResolvedValueOnce({
+      data: { errors: [{ message: "secondary rate limit" }] },
+    })
+    .mockResolvedValue({ data: {} });
+  await expect(retryer(read, {})).rejects.toThrow();
+  jest.advanceTimersByTime(59999);
+  await expect(retryer(read, {})).rejects.toThrow();
+  expect(read).toHaveBeenCalledTimes(1);
+  jest.advanceTimersByTime(1);
+  await retryer(read, {});
 });

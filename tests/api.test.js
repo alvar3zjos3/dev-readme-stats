@@ -76,7 +76,14 @@ const data_stats = {
       },
       repositories: {
         totalCount: 1,
-        nodes: [{ stargazerCount: 100 }],
+        items: [
+          {
+            name: "repo",
+            isArchived: false,
+            isFork: false,
+            stargazerCount: 100,
+          },
+        ],
         pageInfo: {
           hasNextPage: false,
           endCursor: "cursor",
