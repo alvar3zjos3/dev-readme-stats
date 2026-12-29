@@ -115,7 +115,7 @@ exports[`Prueba de renderWakatimeCard debe renderizar correctamente 1`] = `
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#9f9f9f"></rect>
-      <svg data-testid="lang-progress" width="89.38%">
+      <svg data-testid="lang-progress" width="93.46%">
         <rect
             height="8"
             fill="#fff"
@@ -138,7 +138,7 @@ exports[`Prueba de renderWakatimeCard debe renderizar correctamente 1`] = `
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#9f9f9f"></rect>
-      <svg data-testid="lang-progress" width="6.25%">
+      <svg data-testid="lang-progress" width="6.54%">
         <rect
             height="8"
             fill="#fff"
@@ -270,9 +270,9 @@ exports[`Prueba de renderWakatimeCard debe renderizar correctamente con diseño 
           <rect
             mask="url(#rect-mask)"
             data-testid="lang-progress"
-            x="0"
+            x="25"
             y="0"
-            width="415.61699999999996"
+            width="411.2418"
             height="8"
             fill="#858585"
           />
@@ -280,9 +280,9 @@ exports[`Prueba de renderWakatimeCard debe renderizar correctamente con diseño 
           <rect
             mask="url(#rect-mask)"
             data-testid="lang-progress"
-            x="415.61699999999996"
+            x="436.2418"
             y="0"
-            width="29.0625"
+            width="28.7582"
             height="8"
             fill="#3178c6"
           />
@@ -422,9 +422,9 @@ exports[`Prueba de renderWakatimeCard debe renderizar correctamente con diseño 
           <rect
             mask="url(#rect-mask)"
             data-testid="lang-progress"
-            x="0"
+            x="25"
             y="0"
-            width="436.4025"
+            width="411.2418"
             height="8"
             fill="#858585"
           />
@@ -432,9 +432,9 @@ exports[`Prueba de renderWakatimeCard debe renderizar correctamente con diseño 
           <rect
             mask="url(#rect-mask)"
             data-testid="lang-progress"
-            x="436.4025"
+            x="436.2418"
             y="0"
-            width="30.503999999999998"
+            width="28.7582"
             height="8"
             fill="#3178c6"
           />
@@ -474,7 +474,7 @@ exports[`Prueba de renderWakatimeCard debe renderizar correctamente con formato 
         aria-labelledby="titleId" aria-describedby="descId"
       >
         <title id="titleId">Estad&#237;sticas de WakaTime (&#218;ltimos 7 d&#237;as)</title>
-        <desc id="descId">Other 47.39 %, TypeScript 50.48 %</desc>
+        <desc id="descId">Other 93.46 %, TypeScript 6.54 %</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -573,11 +573,11 @@ exports[`Prueba de renderWakatimeCard debe renderizar correctamente con formato 
         class="stat"
         x="350"
         y="12.5"
-      >47.39 %</text>
+      >93.46 %</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#9f9f9f"></rect>
-      <svg data-testid="lang-progress" width="47.39%">
+      <svg data-testid="lang-progress" width="93.46%">
         <rect
             height="8"
             fill="#fff"
@@ -596,11 +596,11 @@ exports[`Prueba de renderWakatimeCard debe renderizar correctamente con formato 
         class="stat"
         x="350"
         y="12.5"
-      >50.48 %</text>
+      >6.54 %</text>
       
     <svg width="220" x="110" y="4">
       <rect rx="5" ry="5" x="0" y="0" width="220" height="8" fill="#9f9f9f"></rect>
-      <svg data-testid="lang-progress" width="50.48%">
+      <svg data-testid="lang-progress" width="6.54%">
         <rect
             height="8"
             fill="#fff"

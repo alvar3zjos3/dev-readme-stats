@@ -14,11 +14,11 @@ const BLACKLISTED_MESSAGE = "Este nombre de usuario está en la lista negra";
  * Protege el acceso usando lista blanca/negra.
  *
  * @param {Object} args El objeto de parámetros.
- * @param {any} args.res El objeto de respuesta.
+ * @param {import("./card-request.js").CardResponse} args.res El objeto de respuesta.
  * @param {string} args.id Identificador de recurso (nombre de usuario o id de gist).
  * @param {"username"|"gist"|"wakatime"} args.type El tipo de identificador.
  * @param {{ title_color?: string, text_color?: string, bg_color?: string, border_color?: string, theme?: string }} args.colors Opciones de color para la tarjeta de error.
- * @returns {{ isPassed: boolean, result?: any }} El objeto de resultado que indica éxito o fracaso.
+ * @returns {{ isPassed: boolean, result?: unknown }} El objeto de resultado que indica éxito o fracaso.
  */
 const guardAccess = ({ res, id, type, colors }) => {
   if (!["username", "gist", "wakatime"].includes(type)) {
@@ -33,40 +33,27 @@ const guardAccess = ({ res, id, type, colors }) => {
       ? NOT_WHITELISTED_GIST_MESSAGE
       : NOT_WHITELISTED_USERNAME_MESSAGE;
 
-  if (Array.isArray(currentWhitelist) && !currentWhitelist.includes(id)) {
-    res.setHeader("Cache-Control", "no-store");
-    const result = res.send(
-      renderError({
-        message: notWhitelistedMsg,
-        secondaryMessage: "Por favor, desplega tu propia instancia",
-        renderOptions: {
-          ...colors,
-          show_repo_link: false,
-        },
-      }),
-    );
-    return { isPassed: false, result };
-  }
-
-  if (
+  let message;
+  if (currentWhitelist && !currentWhitelist.includes(id)) {
+    message = notWhitelistedMsg;
+  } else if (
     type === "username" &&
-    currentWhitelist === undefined &&
+    !currentWhitelist &&
     blacklist.includes(id)
   ) {
+    message = BLACKLISTED_MESSAGE;
+  }
+  if (message) {
     res.setHeader("Cache-Control", "no-store");
     const result = res.send(
       renderError({
-        message: BLACKLISTED_MESSAGE,
-        secondaryMessage: "Por favor, desplega tu propia instancia",
-        renderOptions: {
-          ...colors,
-          show_repo_link: false,
-        },
+        message,
+        secondaryMessage: "Por favor, despliega tu propia instancia",
+        renderOptions: { ...colors, show_repo_link: false },
       }),
     );
     return { isPassed: false, result };
   }
-
   return { isPassed: true };
 };
 

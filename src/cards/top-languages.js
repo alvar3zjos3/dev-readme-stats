@@ -180,7 +180,6 @@ const trimTopLanguages = (topLangs, langs_count, hide) => {
   // mientras se filtra
   if (hide) {
     hide.forEach((langName) => {
-      // @ts-ignore
       langsToHide[lowercaseTrim(langName)] = true;
     });
   }
@@ -189,7 +188,6 @@ const trimTopLanguages = (topLangs, langs_count, hide) => {
   langs = langs
     .sort((a, b) => b.size - a.size)
     .filter((lang) => {
-      // @ts-ignore
       return lang.size > 0 && !langsToHide[lowercaseTrim(lang.name)];
     })
     .slice(0, langsCount);
@@ -311,7 +309,6 @@ const createLanguageTextNode = ({
   const longestLang = getLongestLang(langs);
   const chunked = chunkArray(langs, langs.length / 2);
   const layouts = chunked.map((array) => {
-    // @ts-ignore
     const items = array.map((lang, index) =>
       createCompactLangNode({
         lang,

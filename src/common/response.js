@@ -3,7 +3,7 @@ import { MissingParamError, publicError } from "./error.js";
 import { renderError } from "./render.js";
 
 /**
- * @param {{setHeader: Function}} res Respuesta HTTP o adaptador de la Action.
+ * @param {Pick<import("./card-request.js").CardResponse, "setHeader">} res Respuesta HTTP o adaptador de la Action.
  */
 export function setSvgHeaders(res) {
   res.setHeader("Content-Type", "image/svg+xml");
@@ -15,7 +15,7 @@ export function setSvgHeaders(res) {
 }
 
 /**
- * @param {{setHeader: Function, send: Function}} res Respuesta.
+ * @param {import("./card-request.js").CardResponse} res Respuesta.
  * @param {unknown} error Error interno.
  * @param {Parameters<typeof renderError>[0]["renderOptions"]} renderOptions Colores de la tarjeta.
  * @returns {unknown} Respuesta de error sin caché.

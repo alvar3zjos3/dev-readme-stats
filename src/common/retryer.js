@@ -8,10 +8,23 @@ const tokens = [
     Object.keys(process.env)
       .filter((name) => /^PAT_[1-9]\d*$/.test(name))
       .sort((a, b) => Number(a.slice(4)) - Number(b.slice(4)))
-      .map((name) => process.env[name]?.trim())
+      .map((name) => process.env[name]?.trim() ?? "")
       .filter(Boolean),
   ),
 ];
+
+/**
+ * @param {unknown} error Excepción del transporte.
+ * @returns {import("axios").AxiosResponse | undefined} Respuesta HTTP, si existe.
+ */
+function responseOf(error) {
+  if (error && typeof error === "object" && "response" in error) {
+    return /** @type {import("axios").AxiosResponse | undefined} */ (
+      error.response
+    );
+  }
+  return undefined;
+}
 
 export const RETRIES = tokens.length;
 
@@ -48,7 +61,7 @@ export async function retryer(fetcher, variables) {
       }
       return response;
     } catch (error) {
-      const { status, headers, data } = error?.response ?? {};
+      const { status, headers, data } = responseOf(error) ?? {};
       if (!status) {
         throw new CustomError(
           "No se pudo consultar GitHub",

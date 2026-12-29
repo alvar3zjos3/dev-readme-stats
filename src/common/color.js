@@ -1,5 +1,6 @@
 // @ts-check
 
+import { createRequire } from "node:module";
 import { themes } from "../../themes/index.js";
 
 /**
@@ -29,31 +30,26 @@ const isValidGradient = (colors) => {
 };
 
 /**
- * Recupera un degradado si el color tiene más de un código hexadecimal válido, de lo contrario un color único.
- *
- * @param {string} color El color a analizar.
- * @param {string | string[]} fallbackColor El color de respaldo.
- * @returns {string | string[]} El degradado o color.
+ * @param {string | undefined} input Valor de la consulta o del tema.
+ * @param {string} fallback Valor CSS de reserva.
+ * @returns {string} Color sólido.
  */
-const fallbackColor = (color, fallbackColor) => {
-  let gradient = null;
+function solidColor(input, fallback) {
+  const value = input?.trim().replace(/^#/, "") ?? "";
+  return isValidHexColor(value) ? `#${value}` : fallback;
+}
 
-  const normalizedColor = typeof color === "string" ? color.trim() : "";
-  let colors = normalizedColor ? normalizedColor.split(",") : [];
-  if (colors.length > 1) {
-    colors = colors.map((c) => c.trim());
-    if (isValidGradient(colors)) {
-      gradient = colors;
-    }
-  }
-
-  return (
-    (gradient
-      ? gradient
-      : isValidHexColor(normalizedColor) && `#${normalizedColor}`) ||
-    fallbackColor
-  );
-};
+/**
+ * @param {string} input Fondo de la consulta o del tema.
+ * @param {string} fallback Fondo de reserva.
+ * @returns {string | string[]} Color o degradado validado.
+ */
+function background(input, fallback) {
+  const parts = input
+    .split(",")
+    .map((part, i) => (i ? part.trim().replace(/^#/, "") : part.trim()));
+  return isValidGradient(parts) ? parts : solidColor(input, fallback);
+}
 
 /**
  * Object containing card colors.
@@ -89,64 +85,32 @@ const getCardColors = ({
   ring_color,
   theme,
 }) => {
-  const defaultTheme = themes["default"];
-  const isThemeProvided = theme !== null && theme !== undefined;
-
-  // @ts-ignore
-  const selectedTheme =
-    isThemeProvided && Object.hasOwn(themes, theme)
-      ? themes[theme]
-      : defaultTheme;
-
-  const defaultBorderColor =
-    "border_color" in selectedTheme
-      ? selectedTheme.border_color
-      : // @ts-ignore
-        defaultTheme.border_color;
-
-  // get the color provided by the user else the theme color
-  // finally if both colors are invalid fallback to default theme
-  const titleColor = fallbackColor(
-    title_color || selectedTheme.title_color,
+  const defaultTheme = themes.default;
+  /** @type {Record<string, {title_color: string, icon_color: string, text_color: string, bg_color: string, ring_color?: string, border_color?: string}>} */
+  const catalog = themes;
+  const selected =
+    theme && Object.hasOwn(catalog, theme) ? catalog[theme] : catalog.default;
+  const titleColor = solidColor(
+    title_color || selected.title_color,
     "#" + defaultTheme.title_color,
   );
-
-  // get the color provided by the user else the theme color
-  // finally if both colors are invalid we use the titleColor
-  const ringColor = fallbackColor(
-    // @ts-ignore
-    ring_color || selectedTheme.ring_color,
-    titleColor,
-  );
-  const iconColor = fallbackColor(
-    icon_color || selectedTheme.icon_color,
+  const ringColor = solidColor(ring_color || selected.ring_color, titleColor);
+  const iconColor = solidColor(
+    icon_color || selected.icon_color,
     "#" + defaultTheme.icon_color,
   );
-  const textColor = fallbackColor(
-    text_color || selectedTheme.text_color,
+  const textColor = solidColor(
+    text_color || selected.text_color,
     "#" + defaultTheme.text_color,
   );
-  const bgColor = fallbackColor(
-    bg_color || selectedTheme.bg_color,
+  const bgColor = background(
+    bg_color || selected.bg_color,
     "#" + defaultTheme.bg_color,
   );
-
-  const borderColor = fallbackColor(
-    border_color || defaultBorderColor,
-    "#" + defaultBorderColor,
+  const borderColor = solidColor(
+    border_color,
+    "#" + (selected.border_color ?? defaultTheme.border_color),
   );
-
-  if (
-    typeof titleColor !== "string" ||
-    typeof textColor !== "string" ||
-    typeof ringColor !== "string" ||
-    typeof iconColor !== "string" ||
-    typeof borderColor !== "string"
-  ) {
-    throw new Error(
-      "Unexpected behavior, all colors except background should be string.",
-    );
-  }
 
   return { titleColor, iconColor, textColor, bgColor, borderColor, ringColor };
 };
@@ -163,3 +127,14 @@ export const languageColor = (value) =>
   isValidHexColor(value.slice(1))
     ? value
     : "#858585";
+
+/** @type {Record<string, string>} */
+const languageColors = createRequire(import.meta.url)("./languageColors.json");
+
+/**
+ * @param {string} name Lenguaje recibido de GitHub o WakaTime.
+ * @returns {string} Color del catálogo o gris de reserva.
+ */
+export function colorForLanguage(name) {
+  return languageColor(languageColors[name]);
+}

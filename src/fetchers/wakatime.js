@@ -1,5 +1,6 @@
 // @ts-check
 
+import axios from "axios";
 import { readJson } from "../common/http.js";
 import { CustomError, MissingParamError } from "../common/error.js";
 
@@ -30,7 +31,7 @@ const sanitizeApiDomain = (domain) => {
 /**
  * Recuperador de datos de WakaTime.
  *
- * @param {{username: string, api_domain: string }} props Props del recuperador.
+ * @param {{username: string, api_domain?: string }} props Props del recuperador.
  * @returns {Promise<import("./types.js").WakaTimeData>} Respuesta de datos de WakaTime.
  */
 const fetchWakatimeStats = async ({ username, api_domain }) => {
@@ -57,6 +58,7 @@ const fetchWakatimeStats = async ({ username, api_domain }) => {
     const { data } = await readJson({
       url: `https://${safeDomain}/api/v1/users/${encodeURIComponent(username)}/stats?is_including_today=true`,
     });
+    /** @type {import("./types.js").WakaTimeData} */
     const stats = data.data;
     if (
       !Array.isArray(stats?.languages) ||
@@ -75,7 +77,7 @@ const fetchWakatimeStats = async ({ username, api_domain }) => {
     }
     return stats;
   } catch (err) {
-    if (err.response?.status === 404) {
+    if (axios.isAxiosError(err) && err.response?.status === 404) {
       throw new CustomError(
         `No se pudo resolver a un usuario con el login de '${username}'`,
         "WAKATIME_USER_NOT_FOUND",

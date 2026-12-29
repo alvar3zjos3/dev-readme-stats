@@ -84,7 +84,7 @@ const resolveCacheSeconds = ({ requested, def, min, max }) => {
 /**
  * Deshabilita el almacenamiento en caché estableciendo encabezados apropiados en el objeto de respuesta.
  *
- * @param {any} res El objeto de respuesta.
+ * @param {Pick<import("./card-request.js").CardResponse, "setHeader">} res El objeto de respuesta.
  */
 const disableCaching = (res) => {
   // Deshabilita el almacenamiento en caché para navegadores, cachés compartidas/CDN y GitHub Camo.
@@ -99,7 +99,7 @@ const disableCaching = (res) => {
 /**
  * Establece los encabezados Cache-Control en el objeto de respuesta.
  *
- * @param {any} res El objeto de respuesta.
+ * @param {Pick<import("./card-request.js").CardResponse, "setHeader">} res El objeto de respuesta.
  * @param {number} cacheSeconds Los segundos de caché a establecer en los encabezados.
  */
 const setCacheHeaders = (res, cacheSeconds) => {

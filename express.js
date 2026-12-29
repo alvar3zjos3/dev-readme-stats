@@ -3,6 +3,7 @@ import repoCard from "./api/pin.js";
 import langCard from "./api/top-langs.js";
 import wakatimeCard from "./api/wakatime.js";
 import gistCard from "./api/gist.js";
+import status from "./api/status/up.js";
 import express from "express";
 
 const app = express();
@@ -10,6 +11,7 @@ app.disable("x-powered-by");
 const router = express.Router();
 
 router.get("/", statsCard);
+router.get("/status/up", status);
 router.get("/pin", repoCard);
 router.get("/top-langs", langCard);
 router.get("/wakatime", wakatimeCard);
@@ -20,7 +22,10 @@ app.use("/api", router);
 export { app };
 
 if (import.meta.main) {
-  const port = process.env.PORT || process.env.port || 9000;
+  const port = Number(process.env.PORT || process.env.port || 9000);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    throw new Error("PORT debe ser un puerto válido.");
+  }
   app.listen(port, "0.0.0.0", () => {
     console.log(`Servidor ejecutándose en puerto ${port}`);
   });

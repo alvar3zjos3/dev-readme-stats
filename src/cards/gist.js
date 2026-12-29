@@ -7,21 +7,10 @@ import {
   createLanguageNode,
 } from "../common/render.js";
 import Card from "../common/Card.js";
-import { getCardColors } from "../common/color.js";
+import { getCardColors, colorForLanguage } from "../common/color.js";
 import { kFormatter, wrapTextMultiline } from "../common/fmt.js";
 import { icons } from "../common/icons.js";
 import { parseEmojis } from "../common/ops.js";
-
-/** Importa colores de lenguajes.
- *
- * @description Aquí usamos la solución encontrada en
- * https://stackoverflow.com/questions/66726365/how-should-i-import-json-in-node
- * ya que vercel está utilizando v16.14.0 que aún no admite importaciones json sin el indicador
- * --experimental-json-modules.
- */
-import { createRequire } from "module";
-const require = createRequire(import.meta.url);
-const languageColors = require("../common/languageColors.json"); // now works
 
 const ICON_SIZE = 16;
 const CARD_DEFAULT_WIDTH = 400;
@@ -94,8 +83,7 @@ const renderGistCard = (gistData, options = {}) => {
   );
 
   const languageName = language || "No especificado";
-  // @ts-ignore
-  const languageColor = languageColors[languageName] || "#858585";
+  const languageColor = colorForLanguage(languageName);
 
   const svgLanguage = createLanguageNode(languageName, languageColor);
 
