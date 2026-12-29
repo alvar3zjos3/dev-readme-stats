@@ -1,6 +1,7 @@
 {
   "functions": {
     "api/*.js": {
+      "includeFiles": "src/common/languageColors.json",
       "memory": 128,
       "maxDuration": 10
     }

@@ -43,3 +43,45 @@ it("no modifica archivos a través de enlaces", () => {
   expect(run).toThrow();
   expect(fs.readFileSync(original)).toEqual(fs.readFileSync("vercel.json"));
 });
+
+it("arranca las cinco tarjetas con los recursos declarados en Vercel", () => {
+  fs.copyFileSync("vercel.json", file);
+  const config = JSON.parse(fs.readFileSync(file, "utf8"));
+  const { includeFiles } = config.functions["api/*.js"];
+  expect(includeFiles).toBe("src/common/languageColors.json");
+
+  // Aísla el código del árbol de trabajo para detectar recursos omitidos.
+  fs.copyFileSync("package.json", path.join(dir, "package.json"));
+  fs.symlinkSync(
+    path.resolve("node_modules"),
+    path.join(dir, "node_modules"),
+    "junction",
+  );
+  for (const folder of ["api", "src", "themes"]) {
+    fs.cpSync(folder, path.join(dir, folder), {
+      recursive: true,
+      filter: (source) =>
+        fs.statSync(source).isDirectory() || source.endsWith(".js"),
+    });
+  }
+  fs.copyFileSync(includeFiles, path.join(dir, includeFiles));
+  execFileSync(
+    process.execPath,
+    [
+      "--input-type=module",
+      "-e",
+      `
+    import assert from "node:assert/strict";
+    for (const name of ["index", "pin", "gist", "top-langs", "wakatime"]) {
+      const {default: handler} = await import("./api/" + name + ".js");
+      const svg = await handler(
+        { query: { locale: "invalido" } },
+        { setHeader() {}, send: (image) => image },
+      );
+      assert.match(svg, /data-card-error="true"/);
+    }
+  `,
+    ],
+    { cwd: dir, env: { NODE_ENV: "production" } },
+  );
+}, 15000);
