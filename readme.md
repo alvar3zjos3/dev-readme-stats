@@ -46,6 +46,7 @@
 
 - [🧩 ¿Qué es Dev Readme Stats?](#-qué-es-dev-readme-stats)
 - [⚡ Inicio rápido](#-inicio-rápido)
+- [Seis diseños para tu perfil](#seis-diseños-para-tu-perfil)
 - [📊 Estadísticas de GitHub](#-tarjeta-de-estadísticas-de-github)
   - [Mostrar y ocultar métricas](#ocultar-estadísticas-individuales)
   - [Commits por año](#mostrar-commits-de-un-año-específico)
@@ -102,6 +103,35 @@ La instancia pública comparte la cuota de GitHub. GitHub también almacena las 
 Cada vista previa enlaza con la API. En la [galería de temas](themes/README.md) puedes abrir solo las tarjetas que te interesen.
 
 </details>
+
+---
+
+## Seis diseños para tu perfil
+
+Desde la v1.5.0 puedes añadir `layout` a la URL de una tarjeta. El diseño cambia la distribución y `theme` elige la paleta. Si omites `layout`, se conserva el diseño anterior de cada ruta. Pulsa una imagen para abrir su SVG.
+
+<table>
+<tr>
+<td width="50%" align="center"><b>Panel</b> · <code>layout=panel</code><br><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;show=followers&amp;theme=tokyonight&amp;layout=panel"><img width="100%" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;show=followers&amp;theme=tokyonight&amp;layout=panel" alt="Panel en Dev Readme Stats"></a><br>Indicador de rango y métricas en dos columnas.</td>
+<td width="50%" align="center"><b>Portada</b> · <code>layout=portada</code><br><br><a href="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=gruvbox&amp;layout=portada"><img width="100%" src="https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&amp;theme=gruvbox&amp;layout=portada" alt="Portada en Dev Readme Stats"></a><br>Destaca la primera métrica visible. Prueba a añadir <code>hide=stars</code> para destacar los commits.</td>
+</tr>
+<tr>
+<td width="50%" align="center"><b>Atlas</b> · <code>layout=atlas</code><br><br><a href="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;theme=github_dark&amp;langs_count=6&amp;layout=atlas"><img width="100%" src="https://dev-readme-stats.vercel.app/api/top-langs?username=alvar3zjos3&amp;theme=github_dark&amp;langs_count=6&amp;layout=atlas" alt="Atlas en Dev Readme Stats"></a><br>El área representa el peso de cada lenguaje. La leyenda conserva también los más pequeños.</td>
+<td width="50%" align="center"><b>Ciclos</b> · <code>layout=ciclos</code><br><br><a href="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=dracula&amp;langs_count=6&amp;layout=ciclos"><img width="100%" src="https://dev-readme-stats.vercel.app/api/wakatime?username=alvar3zjos3&amp;theme=dracula&amp;langs_count=6&amp;layout=ciclos" alt="Ciclos en Dev Readme Stats"></a><br>Cada arco representa la proporción de tiempo de un lenguaje. Se agrupan de seis en seis, desde el exterior.</td>
+</tr>
+<tr>
+<td width="50%" align="center"><b>Ficha</b> · <code>layout=ficha</code><br><br><a href="https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&amp;repo=dev-readme-stats&amp;theme=radical&amp;layout=ficha"><img width="100%" src="https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&amp;repo=dev-readme-stats&amp;theme=radical&amp;layout=ficha" alt="Ficha en Dev Readme Stats"></a><br>Resumen del proyecto con lenguaje, estrellas y bifurcaciones.</td>
+<td width="50%" align="center"><b>Editor</b> · <code>layout=editor</code><br><br><a href="https://dev-readme-stats.vercel.app/api/gist?id=372cef55fd897b31909fdeb3a7262758&amp;theme=nord&amp;layout=editor"><img width="100%" src="https://dev-readme-stats.vercel.app/api/gist?id=372cef55fd897b31909fdeb3a7262758&amp;theme=nord&amp;layout=editor" alt="Editor en Dev Readme Stats"></a><br>Descripción del gist con líneas numeradas, lenguaje y contadores.</td>
+</tr>
+</table>
+
+```md
+![Mi panel de GitHub](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&layout=panel&show=followers&theme=tokyonight)
+```
+
+Las animaciones se reproducen al cargar la imagen. Se respeta la preferencia del sistema para reducir el movimiento. Para una versión estática añade `&disable_animations=true`. Los visores sin animaciones CSS muestran los datos completos. El título y el resumen accesible forman parte del SVG. Personaliza también el texto alternativo del enlace Markdown.
+
+`panel` y `portada` tienen un ancho mínimo de 500 píxeles. En `atlas` y `ciclos` es de 420 píxeles. `ficha` y `editor` usan un ancho fijo de 480 píxeles. GitHub ajusta la imagen al espacio disponible. En `ciclos` usa tu nombre de WakaTime y activa el acceso público para mostrar tus datos.
 
 ---
 
@@ -192,6 +222,7 @@ Las estrellas tienen peso 4, los PR peso 3 y los commits peso 2. Revisiones, inc
 | `ring_color`, `icon_color` | Colores del anillo y de los iconos. |
 | `number_format`, `number_precision` | Formato `short` o `long` y precisión decimal. |
 | `custom_title`, `hide_title` | Personaliza u oculta el título. |
+| `layout` | `normal` por defecto, `panel` o `portada`. |
 | `card_width`, `line_height`, `disable_animations` | Ajusta el ancho, el interlineado y las animaciones. |
 
 </details>
@@ -240,7 +271,7 @@ Para dar el mismo peso al volumen y al número de repositorios, prueba esta comb
 | --- | --- |
 | `username`, `exclude_repo` | Usuario y nombres de repositorios que se omiten. |
 | `hide`, `langs_count` | Oculta lenguajes por nombre o muestra hasta 20. |
-| `layout` | `compact` por defecto, `normal`, `donut`, `donut-vertical` o `pie`. |
+| `layout` | `compact` por defecto, `normal`, `donut`, `donut-vertical`, `pie` o `atlas`. |
 | `stats_format` | `percentages` o `bytes`. |
 | `size_weight`, `count_weight` | Peso del volumen en bytes y de la presencia en repositorios. |
 | `custom_title`, `hide_title`, `hide_progress` | Título y barras de progreso. |
@@ -276,7 +307,7 @@ Comparte el tiempo que dedicas a cada lenguaje. Usa tu nombre de usuario de [Wak
 | Opción | Uso |
 | --- | --- |
 | `username`, `api_domain` | Usuario del servicio. Los dominios admitidos son `wakatime.com` y `wakapi.dev`. |
-| `layout` | `normal` o `compact`. |
+| `layout` | `normal`, `compact` o `ciclos`. |
 | `display_format` | `time` para horas y minutos o `percent` para porcentajes. |
 | `hide`, `langs_count`, `hide_progress` | Oculta lenguajes, limita la lista o retira las barras. |
 | `hide_title`, `custom_title`, `icon_color` | Título e iconos. |
@@ -302,11 +333,11 @@ Enlaza un proyecto público de un usuario o una organización. Sustituye el prop
 
 [![Vista previa del repositorio](https://dev-readme-stats.vercel.app/api/pin?username=alvar3zjos3&repo=dev-readme-stats&show_owner=true&theme=radical)](https://github.com/alvar3zjos3/dev-readme-stats)
 
-`description_lines_count` permite mostrar hasta tres líneas de descripción. Con `show_owner=true` se incluye el propietario.
+Usa `layout=ficha` para separar los contadores de la descripción. `description_lines_count` permite mostrar hasta tres líneas de descripción. Con `show_owner=true` se incluye el propietario.
 
 ### Pin de gist
 
-Para mostrar un gist público, copia el ID hexadecimal del final de su URL. También puedes añadir `show_owner=true` para identificar al autor.
+Con `layout=editor` se numeran las líneas de la descripción. Para mostrar un gist público, copia el ID hexadecimal del final de su URL. También puedes añadir `show_owner=true` para identificar al autor.
 
 ```md
 ![Gist público](https://dev-readme-stats.vercel.app/api/gist?id=372cef55fd897b31909fdeb3a7262758&theme=synthwave)
@@ -458,14 +489,14 @@ Si prefieres que el perfil muestre archivos guardados en Git, usa [Dev Readme St
 ```yaml
 - name: Generar mis estadísticas
   id: tarjeta
-  uses: alvar3zjos3/dev-readme-stats-action@4f4d87e327b4c02d3b0df82633839bb6c92a8217
+  uses: alvar3zjos3/dev-readme-stats-action@19ad3d21b573f7e72d47ab6c48f5983583a17cc8
   with:
     card: stats
-    options: theme=radical
+    options: theme=radical&layout=panel
     path: profile/stats.svg
 ```
 
-El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/4f4d87e327b4c02d3b0df82633839bb6c92a8217/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
+El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/19ad3d21b573f7e72d47ab6c48f5983583a17cc8/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
 
 <details>
 <summary>¿Usabas una imagen de la antigua carpeta de temas?</summary>

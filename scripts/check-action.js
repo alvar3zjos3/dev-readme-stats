@@ -36,7 +36,13 @@ if (process.argv[2] === "--ref") {
       assert(Object.hasOwn(sampleStep.with, key));
     }
   }
-  const cards = ["stats", "top-langs", "pin", "wakatime"];
+  const designs = {
+    stats: "panel",
+    "top-langs": "atlas",
+    pin: "ficha",
+    wakatime: "ciclos",
+  };
+  const cards = Object.keys(designs);
   assert(
     markdown.includes(
       `dev-readme-stats-action/blob/${ref}/README.md#inicio-rápido`,
@@ -92,7 +98,10 @@ if (process.argv[2] === "--ref") {
       invoke({
         card,
         all_themes: "true",
-        options: card === "pin" ? "repo=dev-readme-stats&show_owner=true" : "",
+        options:
+          "layout=" +
+          designs[card] +
+          (card === "pin" ? "&repo=dev-readme-stats&show_owner=true" : ""),
       });
       assert.match(
         fs.readFileSync(output, "utf8"),
@@ -130,7 +139,10 @@ if (process.argv[2] === "--ref") {
       for (const file of expected) {
         const svg = path.join(dir, file);
         assert(fs.lstatSync(svg).isFile());
-        validateSvg(fs.readFileSync(svg, "utf8"));
+        const content = fs.readFileSync(svg, "utf8");
+        validateSvg(content);
+        const card = path.basename(file, ".svg");
+        assert(content.includes(`data-layout="${designs[card]}"`));
         count++;
       }
     }
