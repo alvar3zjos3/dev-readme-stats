@@ -1,7 +1,8 @@
 // @ts-check
+import { project } from "./project.js";
 
 import { Card } from "../common/Card.js";
-import { getCardColors } from "../common/color.js";
+import { getCardColors, languageColor } from "../common/color.js";
 import { kFormatter, wrapTextMultiline } from "../common/fmt.js";
 import { I18n } from "../common/I18n.js";
 import { icons } from "../common/icons.js";
@@ -119,6 +120,24 @@ const renderRepoCard = (repo, options = {}) => {
     theme,
   });
 
+  if (options.layout === "ficha") {
+    return project({
+      options,
+      colors,
+      title: header,
+      description: desc,
+      language: langName,
+      color: languageColor(langColor),
+      stars: starCount,
+      forks: forkCount,
+      badge: isTemplate
+        ? i18n.t("repocard.template")
+        : isArchived
+          ? i18n.t("repocard.archived")
+          : "",
+      limit: descriptionMaxLines,
+    });
+  }
   const svgLanguage = primaryLanguage
     ? createLanguageNode(langName, langColor)
     : "";

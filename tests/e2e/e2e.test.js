@@ -142,6 +142,17 @@ const cases = [
   ["gist", `/api/gist?id=${GIST_ID}`, () => renderGistCard(GIST_DATA)],
 ];
 
+const designs = [
+  ["stats", "panel"],
+  ["stats", "portada"],
+  ["top-langs", "atlas"],
+  ["wakatime", "ciclos"],
+  ["pin", "ficha"],
+  ["gist", "editor"],
+].map(([card, layout]) => [
+  layout,
+  cases.find(([name]) => name === card)[1] + "&layout=" + layout,
+]);
 const requestCard = async (base, route) => {
   const response = await fetch(new URL(route, base), {
     redirect: "error",
@@ -421,6 +432,15 @@ describe("Express y motor SVG por HTTP", () => {
     }
     expect(mock.history.post).toHaveLength(before);
   });
+  test.each(designs)(
+    "sirve %s sin depender de JavaScript",
+    async (layout, route) => {
+      const svg = await requestCard(base, route + "&disable_animations=true");
+      validateSvg(svg);
+      expect(svg).toContain(`data-layout="${layout}"`);
+      expect(svg).not.toContain("@keyframes");
+    },
+  );
   test("atiende 50 consultas simultáneas sin cruzar datos", async () => {
     await Promise.all(
       Array.from({ length: 50 }, async (_, i) => {
@@ -459,6 +479,21 @@ if (process.env.VERCEL_PREVIEW_URL) {
   test(
     "despliegue de las cabeceras de seguridad",
     () => checkErrorHeaders(preview),
+    15000,
+  );
+  test.each(designs)(
+    "despliegue del diseño %s",
+    async (layout, route) => {
+      const svg = await requestCard(
+        preview,
+        route
+          .replace(USER, "alvar3zjos3")
+          .replace(REPO, "dev-readme-stats")
+          .replace(STATS_CARD_USER, "alvar3zjos3"),
+      );
+      validateSvg(svg);
+      expect(svg).toContain(`data-layout="${layout}"`);
+    },
     15000,
   );
   // Las métricas en vivo varían. Validar formato, tipo y ausencia de errores.

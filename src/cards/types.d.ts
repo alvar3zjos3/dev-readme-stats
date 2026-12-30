@@ -11,9 +11,11 @@ export type CommonOptions = {
   border_color: string;
   locale: string;
   hide_border: boolean;
+  disable_animations: boolean;
 };
 
 export type StatCardOptions = CommonOptions & {
+  layout: "normal" | "panel" | "portada";
   hide: string[];
   show_icons: boolean;
   hide_title: boolean;
@@ -23,7 +25,6 @@ export type StatCardOptions = CommonOptions & {
   commits_year: number;
   line_height: number | string;
   custom_title: string;
-  disable_animations: boolean;
   number_format: string;
   number_precision: number;
   ring_color: string;
@@ -33,6 +34,7 @@ export type StatCardOptions = CommonOptions & {
 };
 
 export type RepoCardOptions = CommonOptions & {
+  layout: "normal" | "ficha";
   show_owner: boolean;
   description_lines_count: number;
 };
@@ -41,10 +43,9 @@ export type TopLangOptions = CommonOptions & {
   hide_title: boolean;
   card_width: number;
   hide: string[];
-  layout: "compact" | "normal" | "donut" | "donut-vertical" | "pie";
+  layout: "compact" | "normal" | "donut" | "donut-vertical" | "pie" | "atlas";
   custom_title: string;
   langs_count: number;
-  disable_animations: boolean;
   hide_progress: boolean;
   stats_format: "percentages" | "bytes";
 };
@@ -56,12 +57,12 @@ export type WakaTimeOptions = CommonOptions & {
   line_height: number | string;
   hide_progress: boolean;
   custom_title: string;
-  layout: "compact" | "normal";
+  layout: "compact" | "normal" | "ciclos";
   langs_count: number;
   display_format: "time" | "percent";
-  disable_animations: boolean;
 };
 
 export type GistCardOptions = CommonOptions & {
+  layout: "normal" | "editor";
   show_owner: boolean;
 };

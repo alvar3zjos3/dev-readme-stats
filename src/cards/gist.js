@@ -1,4 +1,5 @@
 // @ts-check
+import { project } from "./project.js";
 
 import {
   measureText,
@@ -44,19 +45,35 @@ const renderGistCard = (gistData, options = {}) => {
   } = options;
 
   // devuelve colores basados en tema con sobrescrituras adecuadas y predeterminados
-  const { titleColor, textColor, iconColor, bgColor, borderColor } =
-    getCardColors({
-      title_color,
-      icon_color,
-      text_color,
-      bg_color,
-      border_color,
-      theme,
-    });
+  const colors = getCardColors({
+    title_color,
+    icon_color,
+    text_color,
+    bg_color,
+    border_color,
+    theme,
+  });
 
   const lineWidth = 59;
   const linesLimit = 10;
   const desc = parseEmojis(description || "Sin descripción proporcionada");
+  const { titleColor, textColor, iconColor, bgColor, borderColor } = colors;
+  const languageName = language || "No especificado";
+  const languageColor = colorForLanguage(languageName);
+  const header = show_owner ? nameWithOwner : name;
+  if (options.layout === "editor") {
+    return project({
+      options,
+      colors,
+      title: header,
+      description: desc,
+      language: languageName,
+      color: languageColor,
+      stars: starsCount,
+      forks: forksCount,
+      limit: linesLimit,
+    });
+  }
   const multiLineDescription = wrapTextMultiline(desc, lineWidth, linesLimit);
   const descriptionLines = multiLineDescription.length;
   const descriptionSvg = multiLineDescription
@@ -82,9 +99,6 @@ const renderGistCard = (gistData, options = {}) => {
     ICON_SIZE,
   );
 
-  const languageName = language || "No especificado";
-  const languageColor = colorForLanguage(languageName);
-
   const svgLanguage = createLanguageNode(languageName, languageColor);
 
   const starAndForkCount = flexLayout({
@@ -96,8 +110,6 @@ const renderGistCard = (gistData, options = {}) => {
     ],
     gap: 25,
   }).join("");
-
-  const header = show_owner ? nameWithOwner : name;
 
   const card = new Card({
     defaultTitle:
@@ -125,6 +137,9 @@ const renderGistCard = (gistData, options = {}) => {
   card.setAccessibilityDescription(
     `${languageName}, ${starsCount} ${options.locale && options.locale !== "es" ? "stars" : "estrellas"}, ${forksCount} forks`,
   );
+  if (options.disable_animations) {
+    card.disableAnimations();
+  }
   card.setHideBorder(hide_border);
 
   return card.render(`

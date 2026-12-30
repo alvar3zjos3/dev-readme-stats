@@ -1,4 +1,5 @@
 // @ts-check
+import { dashboard } from "./dashboard.js";
 
 import { Card } from "../common/Card.js";
 import { getCardColors } from "../common/color.js";
@@ -21,6 +22,22 @@ const ICON_GAP = 25;
 const RANK_RADIUS = 40;
 const RANK_RIGHT_MARGIN = 35;
 const RANK_GAP = 20;
+
+/**
+ * @param {number|string} value Cifra o porcentaje.
+ * @param {string} numberFormat Formato elegido.
+ * @param {number} [numberPrecision] Decimales opcionales.
+ * @returns {number|string} Valor visible.
+ */
+const formatStat = (value, numberFormat, numberPrecision) => {
+  const precision =
+    typeof numberPrecision === "number" && !isNaN(numberPrecision)
+      ? clampValue(numberPrecision, 0, 2)
+      : undefined;
+  return numberFormat.toLowerCase() === "long" || typeof value === "string"
+    ? value
+    : kFormatter(value, precision);
+};
 
 /**
  * Crea un elemento de texto de tarjeta de estadísticas.
@@ -52,14 +69,7 @@ const createTextNode = ({
   numberFormat,
   numberPrecision,
 }) => {
-  const precision =
-    typeof numberPrecision === "number" && !isNaN(numberPrecision)
-      ? clampValue(numberPrecision, 0, 2)
-      : undefined;
-  const kValue =
-    numberFormat.toLowerCase() === "long" || typeof value === "string"
-      ? value
-      : kFormatter(value, precision);
+  const kValue = formatStat(value, numberFormat, numberPrecision);
   const staggerDelay = (index + 3) * 150;
 
   const labelOffset = showIcons ? `x="${ICON_GAP}"` : "";
@@ -409,6 +419,39 @@ const renderStatsCard = (stats, options = {}) => {
     );
   }
 
+  // La descripción comparte las etiquetas y la visibilidad de las filas.
+  const labels = visible.map(
+    (stat) => `${stat.label}: ${stat.value}${stat.unitSymbol ?? ""}`,
+  );
+  if (!hide_rank) {
+    labels.push(rank.level);
+  }
+  const title = visible.length
+    ? i18n.t("statcard.title")
+    : i18n.t("statcard.ranktitle");
+  if (options.layout === "panel" || options.layout === "portada") {
+    return dashboard({
+      options,
+      title,
+      colors: {
+        titleColor,
+        iconColor,
+        textColor,
+        bgColor,
+        borderColor,
+        ringColor,
+      },
+      rank,
+      description: labels.join(", "),
+      items: visible.map((stat) => ({
+        ...stat,
+        display:
+          String(formatStat(stat.value, number_format, number_precision)) +
+          (stat.unitSymbol ?? ""),
+      })),
+    });
+  }
+
   // Calcula la altura de la tarjeta dependiendo de cuántos elementos hay
   // pero si el círculo de rango es visible fija la altura mínima a `150`
   let height = Math.max(
@@ -427,15 +470,7 @@ const renderStatsCard = (stats, options = {}) => {
     progress,
   });
 
-  const calculateTextWidth = () => {
-    return measureText(
-      custom_title
-        ? custom_title
-        : visible.length
-          ? i18n.t("statcard.title")
-          : i18n.t("statcard.ranktitle"),
-    );
-  };
+  const calculateTextWidth = () => measureText(custom_title || title);
 
   /*
     Cuando hide_rank=true, el ancho mínimo de la tarjeta es 270 px + la longitud del título y relleno.
@@ -511,9 +546,7 @@ const renderStatsCard = (stats, options = {}) => {
 
   const card = new Card({
     customTitle: custom_title,
-    defaultTitle: visible.length
-      ? i18n.t("statcard.title")
-      : i18n.t("statcard.ranktitle"),
+    defaultTitle: title,
     width,
     height,
     border_radius,
@@ -550,13 +583,6 @@ const renderStatsCard = (stats, options = {}) => {
         </g>
       </g>`;
 
-  // La descripción comparte las etiquetas y la visibilidad de las filas.
-  const labels = visible.map(
-    (stat) => `${stat.label}: ${stat.value}${stat.unitSymbol ?? ""}`,
-  );
-  if (!hide_rank) {
-    labels.push(rank.level);
-  }
   card.setAccessibilityDescription(labels.join(", "));
 
   return card.render(`

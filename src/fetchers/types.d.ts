@@ -113,11 +113,7 @@ export type WakaTimeData = {
   writes_only: boolean;
 };
 
-export type WakaTimeLang = {
-  name: string;
-  text: string;
-  percent: number;
-};
+export type WakaTimeLang = WakaTimeData["languages"][number];
 
 export type Connection<T> = {
   totalCount: number;
