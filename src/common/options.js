@@ -5,6 +5,8 @@ import { parseArray, parseBoolean } from "./ops.js";
 // El contrato estricto de la Action detecta también errores tipográficos.
 // La API web admite parámetros adicionales de caché de clientes externos.
 const common = [
+  "layout",
+  "disable_animations",
   "bg_color",
   "border_color",
   "border_radius",
@@ -15,6 +17,14 @@ const common = [
   "theme",
   "title_color",
 ];
+/** @type {{[K in import("./card-request.js").CardName]: NonNullable<import("./card-request.js").CardInputs[K]["layout"]>[]}} */
+const layouts = {
+  stats: ["normal", "panel", "portada"],
+  pin: ["normal", "ficha"],
+  gist: ["normal", "editor"],
+  "top-langs": ["compact", "normal", "pie", "donut", "donut-vertical", "atlas"],
+  wakatime: ["compact", "normal", "ciclos"],
+};
 /** @type {Record<import("./card-request.js").CardName, string[]>} */
 const fields = {
   stats: [
@@ -36,7 +46,6 @@ const fields = {
     "exclude_archived",
     "min_stars",
     "custom_title",
-    "disable_animations",
     "number_format",
     "number_precision",
     "rank_icon",
@@ -47,7 +56,6 @@ const fields = {
     "hide",
     "hide_title",
     "card_width",
-    "layout",
     "langs_count",
     "exclude_repo",
     "include_repo",
@@ -56,7 +64,6 @@ const fields = {
     "size_weight",
     "count_weight",
     "custom_title",
-    "disable_animations",
     "hide_progress",
     "stats_format",
   ],
@@ -76,12 +83,10 @@ const fields = {
     "hide_title",
     "hide_progress",
     "custom_title",
-    "layout",
     "langs_count",
     "hide",
     "api_domain",
     "display_format",
-    "disable_animations",
   ],
 };
 const flags = new Set([
@@ -211,12 +216,15 @@ export function parseCardOptions(card, query, strict) {
       }
       if (
         key === "layout" &&
-        !(
-          card === "wakatime"
-            ? ["compact", "normal"]
-            : ["compact", "normal", "pie", "donut", "donut-vertical"]
-        ).includes(value)
+        !layouts[card].some((layout) => layout === value)
       ) {
+        // Estas rutas ignoraban layout en enlaces web anteriores a v1.5.
+        if (
+          !strict &&
+          (card === "stats" || card === "pin" || card === "gist")
+        ) {
+          continue;
+        }
         return null;
       }
       result[key] = value;

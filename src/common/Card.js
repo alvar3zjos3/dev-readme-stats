@@ -177,6 +177,9 @@ class Card {
    */
   getAnimations = () => {
     return `
+      @media (prefers-reduced-motion: reduce) {
+        * { animation-duration: 0s !important; animation-delay: 0s !important; }
+      }
       /* Animaciones */
       @keyframes scaleInAnimation {
         from {
@@ -199,9 +202,10 @@ class Card {
 
   /**
    * @param {string} body El cuerpo interno de la tarjeta.
+   * @param {boolean} fullCanvas La composición administra el título y los márgenes.
    * @returns {string} La tarjeta renderizada.
    */
-  render(body) {
+  render(body, fullCanvas = false) {
     return `
       <svg
         width="${this.width}"
@@ -214,7 +218,10 @@ class Card {
       >
         <title id="titleId">${this.title.trim() ? this.title : this.defaultTitle}</title>
         ${this.a11yDesc ? `<desc id="descId">${this.a11yDesc}</desc>` : ""}
-        <style>
+        <style>${
+          fullCanvas
+            ? this.css
+            : `
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
             fill: ${this.colors.titleColor};
@@ -232,7 +239,8 @@ class Card {
               ? `* { animation-duration: 0s !important; animation-delay: 0s !important; }`
               : ""
           }
-        </style>
+        `
+        }</style>
 
         ${this.renderGradient()}
 
@@ -241,7 +249,7 @@ class Card {
           x="0.5"
           y="0.5"
           rx="${this.border_radius}"
-          height="99%"
+          height="${fullCanvas ? this.height - 1 : "99%"}"
           stroke="${this.colors.borderColor}"
           width="${this.width - 1}"
           fill="${
@@ -252,12 +260,12 @@ class Card {
           stroke-opacity="${this.hideBorder ? 0 : 1}"
         />
 
-        ${this.hideTitle ? "" : this.renderTitle()}
+        ${fullCanvas || this.hideTitle ? "" : this.renderTitle()}
 
         <g
           data-testid="main-card-body"
           transform="translate(0, ${
-            this.hideTitle ? this.paddingX : this.paddingY + 20
+            fullCanvas ? 0 : this.hideTitle ? this.paddingX : this.paddingY + 20
           })"
         >
           ${body}

@@ -1,4 +1,5 @@
 // @ts-check
+import { distribution } from "./distribution.js";
 
 import { Card } from "../common/Card.js";
 import { encodeHTML } from "../common/html.js";
@@ -831,6 +832,23 @@ const renderTopLanguages = (topLangs, options = {}) => {
     theme,
   });
 
+  if (layout === "atlas") {
+    return distribution({
+      options,
+      title: i18n.t("langcard.title"),
+      empty: i18n.t("langcard.nodata"),
+      colors,
+      items: langs.map(({ name, color, size }) => {
+        const percent = (size / totalLanguageSize) * 100;
+        return {
+          name,
+          color,
+          percent,
+          value: getDisplayValue(size, percent, stats_format),
+        };
+      }),
+    });
+  }
   let finalLayout = "";
   if (langs.length === 0) {
     height = COMPACT_LAYOUT_BASE_HEIGHT;

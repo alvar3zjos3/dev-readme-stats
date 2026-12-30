@@ -1,4 +1,5 @@
 // @ts-check
+import { distribution } from "./distribution.js";
 
 import { Card } from "../common/Card.js";
 import { encodeHTML } from "../common/html.js";
@@ -276,16 +277,49 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
   const lheight = parseInt(String(line_height), 10);
 
   // returns theme based colors with proper overrides and defaults
-  const { titleColor, textColor, iconColor, bgColor, borderColor } =
-    getCardColors({
-      title_color,
-      icon_color,
-      text_color,
-      bg_color,
-      border_color,
-      theme,
-    });
+  const colors = getCardColors({
+    title_color,
+    icon_color,
+    text_color,
+    bg_color,
+    border_color,
+    theme,
+  });
 
+  // Incluir el periodo en todos los diseños.
+  let titleText = i18n.t("wakatimecard.title");
+  switch (stats.range) {
+    case "last_7_days":
+      titleText += ` (${i18n.t("wakatimecard.last7days")})`;
+      break;
+    case "last_year":
+      titleText += ` (${i18n.t("wakatimecard.lastyear")})`;
+      break;
+  }
+
+  const { titleColor, textColor, iconColor, bgColor, borderColor } = colors;
+  const empty = stats.is_coding_activity_visible
+    ? stats.is_other_usage_visible
+      ? i18n.t("wakatimecard.nocodingactivity")
+      : i18n.t("wakatimecard.nocodedetails")
+    : i18n.t("wakatimecard.notpublic");
+  if (layout === "ciclos") {
+    return distribution({
+      options,
+      title: titleText,
+      empty,
+      colors,
+      items: filteredLanguages.map((lang) => ({
+        name: lang.name,
+        color: colorForLanguage(lang.name),
+        percent: lang.percent,
+        value:
+          display_format === "time"
+            ? (lang.hours ? lang.hours + " h " : "") + lang.minutes + " min"
+            : formatLanguageValue({ display_format, lang }),
+      })),
+    });
+  }
   let height = Math.max(45 + (filteredLanguages.length + 1) * lheight, 150);
 
   const cssStyles = getStyles({
@@ -339,11 +373,7 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
             }).join("")
           : noCodingActivityNode({
               color: textColor,
-              text: stats.is_coding_activity_visible
-                ? stats.is_other_usage_visible
-                  ? i18n.t("wakatimecard.nocodingactivity")
-                  : i18n.t("wakatimecard.nocodedetails")
-                : i18n.t("wakatimecard.notpublic"),
+              text: empty,
             })
       }
     `;
@@ -366,27 +396,12 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
         : [
             noCodingActivityNode({
               color: textColor,
-              text: stats.is_coding_activity_visible
-                ? stats.is_other_usage_visible
-                  ? i18n.t("wakatimecard.nocodingactivity")
-                  : i18n.t("wakatimecard.nocodedetails")
-                : i18n.t("wakatimecard.notpublic"),
+              text: empty,
             }),
           ],
       gap: lheight,
       direction: "column",
     }).join("");
-  }
-
-  // Get title range text
-  let titleText = i18n.t("wakatimecard.title");
-  switch (stats.range) {
-    case "last_7_days":
-      titleText += ` (${i18n.t("wakatimecard.last7days")})`;
-      break;
-    case "last_year":
-      titleText += ` (${i18n.t("wakatimecard.lastyear")})`;
-      break;
   }
 
   const card = new Card({
