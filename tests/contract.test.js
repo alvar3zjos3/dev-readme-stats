@@ -26,6 +26,8 @@ it.each([
   '<path href="x"/>',
   '<text onload="x"/>',
   "<script/>",
+  "<SCRIPT/>",
+  "<ScRiPt/>",
 ])("descarta XML no válido o contenido activo (%#)", (body) => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg"><g data-testid="main-card-body">${body}</g></svg>`;
   expect(() => validateSvg(svg)).toThrow();

@@ -64,7 +64,7 @@ it.each(examples)(
       layout,
       theme: "dracula",
       hide_border: true,
-      custom_title: "<script> & 🔐",
+      custom_title: "<ScRiPt> & 🔐",
       bg_color: "45,123456,000000",
     };
     const animated = render(data, options);
@@ -73,7 +73,19 @@ it.each(examples)(
     expect(animated).toContain('stroke-opacity="0"');
     expect(animated).toContain("prefers-reduced-motion: no-preference");
     expect(animated).toContain('aria-describedby="descId"');
-    expect(animated).not.toMatch(/<script>|https:\/\/invalid/);
+    const xml = new DOMParser().parseFromString(animated, "image/svg+xml");
+    expect(xml.documentElement.localName).toBe("svg");
+    expect(
+      Array.from(xml.getElementsByTagName("*"), (node) =>
+        node.localName.toLowerCase(),
+      ),
+    ).not.toContain("script");
+    if (card !== "pin" && card !== "gist") {
+      expect(xml.getElementById("titleId").textContent).toEqual(
+        options.custom_title,
+      );
+    }
+    expect(animated).not.toContain("https://invalid");
     const still = render(data, { ...options, disable_animations: true });
     validateSvg(still);
     expect(still).not.toMatch(/@keyframes|animation:/);
