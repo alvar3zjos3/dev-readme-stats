@@ -1,7 +1,7 @@
 name: Pruebas
 on:
   push:
-    branches: ["**"]
+    branches: [master]
   pull_request:
   workflow_dispatch:
   schedule:
@@ -133,7 +133,6 @@ jobs:
             echo "::warning file=.devcontainer/devcontainer.json::Revisar Vercel CLI $pinned frente a $latest."
           fi
       - name: Comprobar desfases del motor y sus dependencias
-        if: github.event_name != 'push' || github.ref == 'refs/heads/master'
         run: |
           core=.action/node_modules/dev-readme-stats
           diff -qr src "$core/src"
