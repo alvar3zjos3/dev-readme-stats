@@ -1,6 +1,6 @@
 {
   "name": "dev-readme-stats",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Servicio de estadísticas para desarrolladores de GitHub. Genera tarjetas dinámicas con métricas de commits, repositorios y lenguajes para integrarlas en archivos README",
   "keywords": [
     "dev-readme-stats",
@@ -28,10 +28,13 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "lint": "eslint --max-warnings 0 express.js \"./src/**/*.js\" \"./scripts/**/*.js\" \"./tests/**/*.js\" \"./api/**/*.js\" \"./themes/**/*.js\"",
+    "lint": "eslint --max-warnings 0 express.js \"./src/**/*.js\" \"./scripts/**/*.js\" \"./tests/**/*.js\" \"./api/**/*.js\" \"./themes/**/*.js\" \"./web/**/*.js\"",
     "bench": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.bench.config.js",
     "typecheck": "node node_modules/@typescript/native/bin/tsc --noEmit",
-    "check:docs": "node scripts/check-docs.js"
+    "check:docs": "node scripts/check-docs.js",
+    "build": "node scripts/build-editor.js",
+    "pretest:e2e": "npm run build",
+    "start": "npm run build && node express.js"
   },
   "author": "Jose Alvarez",
   "license": "MIT",

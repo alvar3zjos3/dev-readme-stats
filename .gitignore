@@ -16,3 +16,5 @@ vercel_token
 /profile/themes/
 .env.*
 !.env.example
+
+/public/

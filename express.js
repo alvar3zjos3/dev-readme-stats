@@ -5,6 +5,8 @@ import wakatimeCard from "./api/wakatime.js";
 import gistCard from "./api/gist.js";
 import status from "./api/status/up.js";
 import express from "express";
+import config from "./vercel.json" with { type: "json" };
+import { join } from "node:path";
 
 const app = express();
 app.disable("x-powered-by");
@@ -18,6 +20,15 @@ router.get("/wakatime", wakatimeCard);
 router.get("/gist", gistCard);
 
 app.use("/api", router);
+app.use(
+  express.static(join(import.meta.dirname, "public"), {
+    setHeaders(response) {
+      for (const { key, value } of config.headers[0].headers) {
+        response.setHeader(key, value);
+      }
+    },
+  }),
+);
 
 export { app };
 

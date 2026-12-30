@@ -24,7 +24,7 @@ El chequeo de tipos usa `checkJs` y `strict` sin emitir archivos para `api`, `sr
 
 Revisa las versiones forzadas de `glob`, `minimatch` y `jsdom` cuando sus dependientes acepten las versiones corregidas sin ellas.
 
-Para probar tarjetas en Express, ejecuta `node express.js` con las variables de [despliegue](readme.md#despliegue) adecuadas. Usa `NODE_ENV=development` para desactivar la caché. El [flujo manual de despliegue](.github/workflows/e2e-test.yml) solo ejecuta las comprobaciones HTTPS si la variable de repositorio `VERCEL_PREVIEW_URL` apunta a un origen accesible sin credenciales.
+Para probar el editor y las tarjetas en Express, ejecuta `npm start` con las variables de [despliegue](readme.md#despliegue) adecuadas. El editor se mantiene en `web/`. Tras editarlo, ejecuta `npm run build` y recarga el navegador. El catálogo de temas e idiomas se obtiene del motor al compilar. El directorio `public/` se excluye de Git. Usa `NODE_ENV=development` para desactivar la caché. El [flujo manual de despliegue](.github/workflows/e2e-test.yml) solo ejecuta las comprobaciones HTTPS si la variable de repositorio `VERCEL_PREVIEW_URL` apunta a un origen accesible sin credenciales.
 
 ## Rutas de tarjetas
 

@@ -11,6 +11,8 @@ import { renderTopLanguages } from "../../src/cards/top-languages.js";
 import { renderWakatimeCard } from "../../src/cards/wakatime.js";
 
 import { validateSvg } from "../../src/common/svg.js";
+import { availableLocales } from "../../src/translations.js";
+import metadata from "../../package.json" with { type: "json" };
 import { themes } from "../../themes/index.js";
 
 const REPO = "curly-fiesta";
@@ -171,6 +173,40 @@ const requestCard = async (base, route) => {
   return svg;
 };
 
+const checkEditor = async (base) => {
+  const request = async (path) => {
+    const response = await fetch(new URL(path, base), {
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    });
+    expect(response.status).toBe(200);
+    return response;
+  };
+  const page = await request("/");
+  expect(page.headers.get("content-security-policy")).toContain(
+    "frame-ancestors 'none'",
+  );
+  expect(page.headers.get("referrer-policy")).toBe("no-referrer");
+  const html = await page.text();
+  expect(html).toContain("Editor de tarjetas");
+  expect(html).toContain('src="/app.js"');
+  const data = await (await request("/catalog.json")).json();
+  expect(data).toEqual({
+    version: metadata.version,
+    locales: availableLocales,
+    themes,
+  });
+  await Promise.all(
+    ["/app.js", "/model.js", "/style.css", "/relieve.svg"].map(async (path) => {
+      const asset = await request(path);
+      expect(asset.headers.get("content-type")).toMatch(
+        /javascript|text\/css|image\/svg\+xml/,
+      );
+      expect((await asset.text()).length).toBeGreaterThan(500);
+    }),
+  );
+};
+
 const checkErrorHeaders = async (base) => {
   const response = await fetch(
     new URL("/api?username=alvar3zjos3&card_width=NaN", base),
@@ -293,6 +329,10 @@ describe("Express y motor SVG por HTTP", () => {
   afterAll(async () => {
     mock.restore();
     await new Promise((resolve) => server.close(resolve));
+  });
+  test("sirve el editor compilado y su catálogo, sin exponer los archivos del servidor", async () => {
+    await checkEditor(base);
+    expect((await fetch(new URL("/package.json", base))).status).toBe(404);
   });
   test("protege las tarjetas de error antes de consultar al proveedor", () =>
     checkErrorHeaders(base));
@@ -476,6 +516,11 @@ if (process.env.VERCEL_PREVIEW_URL) {
   if (preview.protocol !== "https:" || preview.username || preview.password) {
     throw new Error("Se requiere una URL HTTPS sin credenciales.");
   }
+  test(
+    "despliegue del editor y su catálogo",
+    () => checkEditor(preview),
+    30000,
+  );
   test(
     "despliegue de las cabeceras de seguridad",
     () => checkErrorHeaders(preview),

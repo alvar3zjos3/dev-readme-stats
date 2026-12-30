@@ -36,6 +36,7 @@
 </p>
 
 <p align="center">
+  <a href="https://dev-readme-stats.vercel.app/"><b>Abrir el editor visual</b></a> ·
   <a href="themes/README.md"><b>Explorar los 276 temas</b></a> ·
   <a href="https://github.com/alvar3zjos3/dev-readme-stats/issues/new?template=bug_report.yml">Reportar un error</a> ·
   <a href="https://github.com/alvar3zjos3/dev-readme-stats/discussions">Hacer una pregunta</a>
@@ -86,7 +87,13 @@
 
 ## ⚡ Inicio Rápido
 
-Copia esta línea en el `README.md` de tu perfil y cambia `alvar3zjos3` por tu usuario de GitHub. Cambia `radical` por el [tema que prefieras](themes/README.md).
+[Abre el editor visual](https://dev-readme-stats.vercel.app/) y elige una de las cinco tarjetas. Escribe tu usuario o el ID de un gist público, prueba los diseños y ajusta el tema. En **Añadir al README**, elige Markdown, HTML o URL y pulsa **Copiar código**.
+
+- **Copiar enlace editable** conserva la configuración de esa tarjeta en la dirección. [Prueba el diseño Atlas](https://dev-readme-stats.vercel.app/#card=top-langs&username=alvar3zjos3&layout=atlas&theme=nord). Los borradores de las otras pestañas duran hasta que recargas la página.
+- **Descargar SVG** guarda la imagen actual. El código para el README enlaza a la API y se actualiza al renovar la caché.
+- El editor envía las opciones a la API para generar la vista previa. Usa solo datos públicos. Nunca pegues un token en el formulario. Si la petición falla, puedes reintentar sin perder la última vista válida.
+
+Si prefieres editar la URL, copia esta línea en el `README.md` de tu perfil y cambia `alvar3zjos3` por tu usuario de GitHub. Cambia `radical` por el [tema que prefieras](themes/README.md).
 
 ```md
 ![Mis estadísticas de GitHub](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&theme=radical)
@@ -513,16 +520,16 @@ Una respuesta HTTP 200 puede ser una tarjeta de error. Al consumir la API direct
 
 ### Despliegue
 
-**En Vercel**, importa tu fork y añade `PAT_1` en los secretos del proyecto. Usa un token de lectura y evita darle acceso a datos que no quieras mostrar en público. Vuelve a desplegar cuando cambies las variables.
+**En Vercel**, importa tu fork y añade `PAT_1` en los secretos del proyecto. Usa un token de lectura y evita darle acceso a datos que no quieras mostrar en público. Vuelve a desplegar cuando cambies las variables. `vercel.json` ejecuta `npm run build` para preparar el editor en `public/`. Las funciones siguen en `api/`.
 
 **En Express**, configura `PAT_1` en el entorno o en un archivo `.env` local excluido de Git. Inicia el servidor con Node.js 26.
 
 ```bash
 npm ci --omit=dev --ignore-scripts
-node express.js
+npm start
 ```
 
-El servidor expone las cinco rutas de tarjetas en `http://localhost:9000/api` y sus subrutas. Consulta el estado en `/api/status/up?type=json`. Puedes cambiar el puerto con `PORT`. [La preparación de despliegue](.github/workflows/deploy-prep.yml) ajusta el límite de las funciones de 10 a 15 segundos en la rama `vercel` del proyecto original.
+El editor está en `http://localhost:9000/`. El servidor expone las cinco rutas de tarjetas en `http://localhost:9000/api` y sus subrutas. Consulta el estado en `/api/status/up?type=json`. Puedes cambiar el puerto con `PORT`. [La preparación de despliegue](.github/workflows/deploy-prep.yml) ajusta el límite de las funciones de 10 a 15 segundos en la rama `vercel` del proyecto original.
 
 ### Variables de entorno disponibles
 
