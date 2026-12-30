@@ -76,7 +76,14 @@ const data_stats = {
       },
       repositories: {
         totalCount: 1,
-        nodes: [{ stargazerCount: 100 }],
+        items: [
+          {
+            name: "repo",
+            isArchived: false,
+            isFork: false,
+            stargazerCount: 100,
+          },
+        ],
         pageInfo: {
           hasNextPage: false,
           endCursor: "cursor",
@@ -409,4 +416,43 @@ describe("Prueba de /api/", () => {
       "https://tiny.one/readme-stats",
     );
   });
+});
+
+describe("Métricas y selección de proyectos", () => {
+  it.each([
+    [{ include_repo: " Repo,REPO,otro " }, "1", "100"],
+    [{ include_repo: "otro,repo", exclude_repo: " REPO " }, "0", "0"],
+  ])(
+    "muestra la selección sin cambiar los seguidores (%#)",
+    async (filters, count, stars) => {
+      const { req, res } = faker(
+        { show: "followers,repositories", ...filters },
+        data_stats,
+      );
+      await api(req, res);
+      const svg = res.send.mock.calls[0][0];
+      const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+      const metric = (id) =>
+        doc.querySelector(`[data-testid="${id}"]`)?.textContent;
+      expect(metric("followers")).toBe("0");
+      expect(metric("repositories")).toBe(count);
+      expect(metric("stars")).toBe(stars);
+    },
+  );
+  it.each([
+    { include_repo: "a,,b" },
+    { exclude_repo: ".." },
+    { include_repo: "org/proyecto" },
+  ])(
+    "rechaza nombres de proyecto inválidos antes de consumir cuota (%#)",
+    async (filters) => {
+      const { req, res } = faker(filters, data_stats);
+      await api(req, res);
+      expect(mock.history.post).toHaveLength(0);
+      expect(res.setHeader).toHaveBeenCalledWith("Cache-Control", "no-store");
+      expect(res.send).toHaveBeenCalledWith(
+        expect.stringContaining('data-card-error="true"'),
+      );
+    },
+  );
 });

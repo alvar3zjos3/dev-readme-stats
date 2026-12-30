@@ -4,7 +4,7 @@ import githubUsernameRegex from "github-username-regex";
 import { calculateRank } from "../calculateRank.js";
 import { retryer } from "../common/retryer.js";
 
-import { excludeRepositories } from "../common/envs.js";
+import { pages, repositorySelector } from "./repositories.js";
 import { CustomError, MissingParamError } from "../common/error.js";
 import { checkUserErrors } from "../common/error.js";
 import { readJson, request } from "../common/http.js";
@@ -17,9 +17,11 @@ const isCount = (value) => Number.isSafeInteger(value) && value >= 0;
 
 // Consultas GraphQL.
 const GRAPHQL_REPOS_FIELD = `
-  repositories(first: 100, ownerAffiliations: OWNER, orderBy: {direction: DESC, field: STARGAZERS}, after: $after) {
+  repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, orderBy: {direction: ASC, field: NAME}, after: $after) {
     totalCount
-    nodes {
+    items: nodes {
+      isFork
+      isArchived
       name
       stargazerCount
     }
@@ -99,86 +101,6 @@ const fetcher = (variables, token) => {
 };
 
 /**
- * Obtiene información de estadísticas para un usuario dado.
- *
- * @param {object} variables Parámetros de la consulta.
- * @param {string} variables.username Nombre de usuario de GitHub.
- * @param {boolean} variables.includeMergedPullRequests Incluir solicitudes de extracción fusionadas.
- * @param {boolean} variables.includeDiscussions Incluir discusiones.
- * @param {boolean} variables.includeDiscussionsAnswers Incluir respuestas de discusiones.
- * @param {string|undefined} variables.endTime Último segundo del año UTC.
- * @param {string|undefined} variables.startTime Hora para comenzar el conteo de confirmaciones totales.
- * @returns {Promise<import('axios').AxiosResponse>} Respuesta de Axios.
- *
- * @description Esta función admite obtención de múltiples páginas si la variable de entorno 'FETCH_MULTI_PAGE_STARS' está configurada como verdadera.
- */
-const statsFetcher = async ({
-  username,
-  includeMergedPullRequests,
-  includeDiscussions,
-  includeDiscussionsAnswers,
-  endTime,
-  startTime,
-}) => {
-  let stats;
-
-  let endCursor = null;
-  const MAX_PAGES = 100;
-  const cursors = new Set();
-  for (;;) {
-    const variables = {
-      login: username,
-      after: endCursor,
-      includeMergedPullRequests,
-      includeDiscussions,
-      includeDiscussionsAnswers,
-      endTime,
-      startTime,
-    };
-    const res = await retryer(fetcher, variables);
-    if (res.data.errors) {
-      return res;
-    }
-
-    // Almacenar datos de estadísticas.
-    const { nodes: repoNodes, pageInfo } = res.data.data.user.repositories;
-    if (
-      !Array.isArray(repoNodes) ||
-      typeof pageInfo?.hasNextPage !== "boolean" ||
-      repoNodes.some((node) => !isCount(node?.stargazerCount))
-    ) {
-      throw new Error("Página de repositorios no válida");
-    }
-    if (stats) {
-      stats.data.data.user.repositories.nodes.push(...repoNodes);
-    } else {
-      stats = res;
-    }
-
-    // La consulta ordena por estrellas. Al encontrar un cero ya no queda nada que sumar.
-
-    const hasNextPage =
-      process.env.FETCH_MULTI_PAGE_STARS === "true" &&
-      repoNodes.every((node) => node.stargazerCount > 0) &&
-      res.data.data.user.repositories.pageInfo.hasNextPage;
-    endCursor = pageInfo.endCursor;
-    if (!hasNextPage) {
-      return stats;
-    }
-    if (
-      !repoNodes.length ||
-      typeof endCursor !== "string" ||
-      !endCursor ||
-      cursors.has(endCursor) ||
-      cursors.size + 1 >= MAX_PAGES
-    ) {
-      throw new Error("Paginación incompleta o repetida");
-    }
-    cursors.add(endCursor);
-  }
-};
-
-/**
  * Obtiene el total de confirmaciones usando la API REST.
  *
  * @param {{login: string}} variables Identidad de la consulta.
@@ -213,7 +135,7 @@ const totalCommitsFetcher = async (username) => {
     throw new Error("Nombre de usuario no válido proporcionado.");
   }
 
-  const res = await retryer(fetchTotalCommits, { login: username });
+  const res = await retryer(fetchTotalCommits, { login: username }, "search");
   const totalCount = res.data.total_count;
   if (!isCount(totalCount) || res.data.incomplete_results === true) {
     throw new CustomError(
@@ -234,6 +156,7 @@ const totalCommitsFetcher = async (username) => {
  * @param {boolean} include_discussions Incluir discusiones.
  * @param {boolean} include_discussions_answers Incluir respuestas de discusiones.
  * @param {number|undefined} commits_year Año para contar las confirmaciones totales
+ * @param {import("./types.js").RepoFilters} filters Selección de repositorios.
  * @returns {Promise<import("./types.js").StatsData>} Datos de estadísticas.
  */
 const fetchStats = async (
@@ -244,6 +167,7 @@ const fetchStats = async (
   include_discussions = false,
   include_discussions_answers = false,
   commits_year,
+  filters = {},
 ) => {
   if (!username) {
     throw new MissingParamError(["username"]);
@@ -267,14 +191,17 @@ const fetchStats = async (
     totalCommits: 0,
     totalIssues: 0,
     totalStars: 0,
+    totalRepositories: 0,
+    totalFollowers: 0,
     totalDiscussionsStarted: 0,
     totalDiscussionsAnswered: 0,
     contributedTo: 0,
     rank: { level: "C", percentile: 100 },
   };
 
-  const res = await statsFetcher({
-    username,
+  const res = await retryer(fetcher, {
+    login: username,
+    after: null,
     includeMergedPullRequests: include_merged_pull_requests,
     includeDiscussions: include_discussions,
     includeDiscussionsAnswers: include_discussions_answers,
@@ -314,14 +241,18 @@ const fetchStats = async (
   }
   stats.contributedTo = user.repositoriesContributedTo.totalCount;
 
-  // Obtener estrellas mientras se filtran los repositorios a ocultar.
-  const allExcludedRepos = [...exclude_repo, ...excludeRepositories];
-  const repoToHide = new Set(allExcludedRepos);
-
-  stats.totalStars = 0;
-  for (const repo of user.repositories.nodes) {
-    if (!repoToHide.has(repo.name)) {
+  stats.totalFollowers = user.followers.totalCount;
+  const selected = repositorySelector({ ...filters, exclude_repo });
+  /** @type {import("./types.js").Connection<import("./types.js").RepoMetrics>} */
+  const first = user.repositories;
+  for await (const repo of pages(first, async (after) => {
+    const response = await retryer(fetcher, { login: username, after });
+    checkUserErrors(response.data.errors);
+    return response.data.data.user.repositories;
+  })) {
+    if (selected(repo)) {
       stats.totalStars += repo.stargazerCount;
+      stats.totalRepositories++;
     }
   }
 

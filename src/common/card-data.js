@@ -1,15 +1,20 @@
-// Cada invocación por lotes mantiene su propio Map. No hay caché global.
+// Entre peticiones HTTP solo se comparte trabajo en curso, nunca resultados.
+/** @type {Map<Function, Map<string, Promise<unknown>>>} */
+const inFlight = new Map();
+
 /**
  * Deduplica lecturas simultáneas y clona el resultado antes de renderizar.
  * @template {unknown[]} Args
  * @template Data
- * @param {Pick<import("./card-request.js").CardRequest, "cardCache">} req Solicitud interna.
+ * @param {Pick<import("./card-request.js").CardRequest, "cardCache" | "method">} req Solicitud interna.
  * @param {(...args: Args) => Promise<Data>} fetcher Operación de lectura.
  * @param {Args} args Argumentos independientes del tema.
  * @returns {Promise<Data>} Copia independiente de los datos de la tarjeta.
  */
 export async function loadCardData(req, fetcher, ...args) {
-  const cache = req.cardCache;
+  const cache =
+    req.cardCache ??
+    (req.method === "GET" || req.method === "HEAD" ? inFlight : undefined);
   if (!(cache instanceof Map)) {
     return fetcher(...args);
   }
@@ -26,5 +31,11 @@ export async function loadCardData(req, fetcher, ...args) {
     throw error;
   });
   requests.set(key, pending);
-  return structuredClone(await pending);
+  try {
+    return structuredClone(await pending);
+  } finally {
+    if (cache === inFlight && requests.get(key) === pending) {
+      requests.delete(key);
+    }
+  }
 }

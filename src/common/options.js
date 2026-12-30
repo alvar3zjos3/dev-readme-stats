@@ -25,12 +25,16 @@ const fields = {
     "hide_rank",
     "show_icons",
     "include_all_commits",
+    "exclude_forks",
     "commits_year",
     "line_height",
     "ring_color",
     "icon_color",
     "text_bold",
     "exclude_repo",
+    "include_repo",
+    "exclude_archived",
+    "min_stars",
     "custom_title",
     "disable_animations",
     "number_format",
@@ -46,6 +50,9 @@ const fields = {
     "layout",
     "langs_count",
     "exclude_repo",
+    "include_repo",
+    "exclude_archived",
+    "min_stars",
     "size_weight",
     "count_weight",
     "custom_title",
@@ -78,6 +85,8 @@ const fields = {
   ],
 };
 const flags = new Set([
+  "exclude_archived",
+  "exclude_forks",
   "show_owner",
   "hide_title",
   "hide_border",
@@ -90,6 +99,7 @@ const flags = new Set([
 ]);
 /** @type {Record<string, [number, number]>} */
 const boundedNumbers = {
+  min_stars: [0, 2147483647],
   card_width: [1, 10000],
   line_height: [1, 1000],
   langs_count: [1, 1000],
@@ -182,7 +192,18 @@ export function parseCardOptions(card, query, strict) {
       }
     } else if (key === "locale") {
       result[key] = value.toLowerCase();
-    } else if (["hide", "show", "exclude_repo"].includes(key)) {
+    } else if (key === "include_repo" || key === "exclude_repo") {
+      const names = value.split(",").map((name) => name.trim().toLowerCase());
+      if (
+        names.some(
+          (name) =>
+            !/^[a-z0-9._-]{1,100}$/.test(name) || name === "." || name === "..",
+        )
+      ) {
+        return null;
+      }
+      result[key] = [...new Set(names)].sort();
+    } else if (["hide", "show"].includes(key)) {
       result[key] = parseArray(value);
     } else {
       if (Object.hasOwn(choices, key) && !choices[key].includes(value)) {

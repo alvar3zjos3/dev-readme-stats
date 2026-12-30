@@ -14,31 +14,53 @@ const data_langs = {
   data: {
     user: {
       repositories: {
-        nodes: [
+        pageInfo: { hasNextPage: false, endCursor: null },
+        totalCount: 4,
+        items: [
           {
             name: "test-repo-1",
+            isArchived: false,
+            isFork: false,
+            stargazerCount: 1,
             languages: {
-              edges: [{ size: 100, node: { color: "#0f0", name: "HTML" } }],
+              pageInfo: { hasNextPage: false, endCursor: null },
+              totalCount: 1,
+              items: [{ size: 100, node: { color: "#0f0", name: "HTML" } }],
             },
           },
           {
             name: "test-repo-2",
+            isArchived: false,
+            isFork: false,
+            stargazerCount: 1,
             languages: {
-              edges: [{ size: 100, node: { color: "#0f0", name: "HTML" } }],
+              pageInfo: { hasNextPage: false, endCursor: null },
+              totalCount: 1,
+              items: [{ size: 100, node: { color: "#0f0", name: "HTML" } }],
             },
           },
           {
             name: "test-repo-3",
+            isArchived: false,
+            isFork: false,
+            stargazerCount: 1,
             languages: {
-              edges: [
+              pageInfo: { hasNextPage: false, endCursor: null },
+              totalCount: 1,
+              items: [
                 { size: 100, node: { color: "#0ff", name: "javascript" } },
               ],
             },
           },
           {
             name: "test-repo-4",
+            isArchived: false,
+            isFork: false,
+            stargazerCount: 1,
             languages: {
-              edges: [
+              pageInfo: { hasNextPage: false, endCursor: null },
+              totalCount: 1,
+              items: [
                 { size: 100, node: { color: "#0ff", name: "javascript" } },
               ],
             },

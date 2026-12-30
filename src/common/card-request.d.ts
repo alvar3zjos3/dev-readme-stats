@@ -1,3 +1,4 @@
+import type { RepoFilters } from "../fetchers/types.js";
 import type {
   GistCardOptions,
   RepoCardOptions,
@@ -7,14 +8,14 @@ import type {
 } from "../cards/types.js";
 
 export type CardInputs = {
-  stats: StatCardOptions & { exclude_repo: string[] };
+  stats: StatCardOptions & RepoFilters;
   pin: RepoCardOptions & { repo: string };
   gist: GistCardOptions;
-  "top-langs": TopLangOptions & {
-    exclude_repo: string[];
-    size_weight: number;
-    count_weight: number;
-  };
+  "top-langs": TopLangOptions &
+    RepoFilters & {
+      size_weight: number;
+      count_weight: number;
+    };
   wakatime: WakaTimeOptions & { api_domain: string };
 };
 

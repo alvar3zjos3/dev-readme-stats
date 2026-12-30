@@ -80,10 +80,28 @@ describe("Límites de red", () => {
 
 describe("Métricas y salida SVG", () => {
   it("cuenta cada lenguaje por separado aunque se intercalen", async () => {
-    const nodes = ["A", "B", "A", "B", "A"].map((name) => ({
-      languages: { edges: [{ size: 10, node: { name, color: null } }] },
+    const nodes = ["A", "B", "A", "B", "A"].map((name, index) => ({
+      name: "r" + index,
+      isArchived: false,
+      isFork: false,
+      stargazerCount: 1,
+      languages: {
+        pageInfo: { hasNextPage: false, endCursor: null },
+        totalCount: 1,
+        items: [{ size: 10, node: { name, color: null } }],
+      },
     }));
-    mock.onPost().reply(200, { data: { user: { repositories: { nodes } } } });
+    mock.onPost().reply(200, {
+      data: {
+        user: {
+          repositories: {
+            pageInfo: { hasNextPage: false, endCursor: null },
+            totalCount: nodes.length,
+            items: nodes,
+          },
+        },
+      },
+    });
     const result = await fetchTopLanguages("dev", [], 1, 1);
     expect(result.A).toMatchObject({ size: 90, count: 3 });
     expect(result.B).toMatchObject({ size: 40, count: 2 });
@@ -141,3 +159,15 @@ describe("Métricas y salida SVG", () => {
     ).not.toMatch(/NaN|Infinity/);
   });
 });
+
+it.each([
+  [{}, { "x-ratelimit-remaining": "0" }],
+  [{ message: "You have exceeded a secondary rate limit" }, {}],
+])(
+  "deriva el 429 de cuota al gestor sin repetir la lectura (%#)",
+  async (data, headers) => {
+    mock.onPost().reply(429, data, headers);
+    await expect(read()).rejects.toMatchObject({ response: { status: 429 } });
+    expect(mock.history.post).toHaveLength(1);
+  },
+);

@@ -25,14 +25,29 @@ const data_stats = {
       repositoryDiscussions: { totalCount: 10 },
       repositoryDiscussionComments: { totalCount: 40 },
       repositories: {
-        totalCount: 5,
-        nodes: [
-          { name: "test-repo-1", stargazerCount: 100 },
-          { name: "test-repo-2", stargazerCount: 100 },
-          { name: "test-repo-3", stargazerCount: 100 },
+        totalCount: 3,
+        items: [
+          {
+            isArchived: false,
+            isFork: false,
+            name: "test-repo-1",
+            stargazerCount: 100,
+          },
+          {
+            isArchived: false,
+            isFork: false,
+            name: "test-repo-2",
+            stargazerCount: 100,
+          },
+          {
+            isArchived: false,
+            isFork: false,
+            name: "test-repo-3",
+            stargazerCount: 100,
+          },
         ],
         pageInfo: {
-          hasNextPage: true,
+          hasNextPage: false,
           endCursor: "cursor",
         },
       },
@@ -57,9 +72,20 @@ const data_repo = {
   data: {
     user: {
       repositories: {
-        nodes: [
-          { name: "test-repo-4", stargazerCount: 50 },
-          { name: "test-repo-5", stargazerCount: 50 },
+        totalCount: 5,
+        items: [
+          {
+            isArchived: false,
+            isFork: false,
+            name: "test-repo-4",
+            stargazerCount: 50,
+          },
+          {
+            isArchived: false,
+            isFork: false,
+            name: "test-repo-5",
+            stargazerCount: 50,
+          },
         ],
         pageInfo: {
           hasNextPage: false,
@@ -70,26 +96,9 @@ const data_repo = {
   },
 };
 
-const data_repo_zero_stars = {
-  data: {
-    user: {
-      repositories: {
-        nodes: [
-          { name: "test-repo-1", stargazerCount: 100 },
-          { name: "test-repo-2", stargazerCount: 100 },
-          { name: "test-repo-3", stargazerCount: 100 },
-          { name: "test-repo-4", stargazerCount: 0 },
-          { name: "test-repo-5", stargazerCount: 0 },
-        ],
-        pageInfo: {
-          hasNextPage: true,
-          endCursor: "cursor",
-        },
-      },
-    },
-  },
-};
-
+const firstPage = JSON.parse(JSON.stringify(data_stats));
+firstPage.data.user.repositories.totalCount = 5;
+firstPage.data.user.repositories.pageInfo.hasNextPage = true;
 const error = {
   errors: [
     {
@@ -104,7 +113,6 @@ const error = {
 const mock = new MockAdapter(axios);
 
 beforeEach(() => {
-  process.env.FETCH_MULTI_PAGE_STARS = "false"; // Set to `false` to fetch only one page of stars.
   mock.onPost("https://api.github.com/graphql").reply((cfg) => {
     let req = JSON.parse(cfg.data);
 
@@ -135,7 +143,7 @@ describe("Prueba de fetchStats", () => {
       prs: 300,
       reviews: 50,
       issues: 200,
-      repos: 5,
+      repos: 3,
       stars: 300,
       followers: 100,
     });
@@ -150,46 +158,26 @@ describe("Prueba de fetchStats", () => {
       mergedPRsPercentage: 0,
       totalReviews: 50,
       totalStars: 300,
+      totalFollowers: 100,
+      totalRepositories: 3,
       totalDiscussionsStarted: 0,
       totalDiscussionsAnswered: 0,
       rank,
     });
   });
 
-  it("debe stop fetching when there are repos with zero stars", async () => {
+  it("cuenta también repositorios sin estrellas en páginas sucesivas", async () => {
+    const second = JSON.parse(JSON.stringify(data_repo));
+    second.data.user.repositories.items[1].stargazerCount = 0;
     mock.reset();
-    mock
-      .onPost("https://api.github.com/graphql")
-      .replyOnce(200, data_stats)
-      .onPost("https://api.github.com/graphql")
-      .replyOnce(200, data_repo_zero_stars);
-
-    let stats = await fetchStats("alvar3zjos3");
-    const rank = calculateRank({
-      all_commits: false,
-      commits: 100,
-      prs: 300,
-      reviews: 50,
-      issues: 200,
-      repos: 5,
-      stars: 300,
-      followers: 100,
-    });
-
-    expect(stats).toStrictEqual({
-      contributedTo: 61,
-      name: "Jose Alvarez",
-      totalCommits: 100,
-      totalIssues: 200,
-      totalPRs: 300,
-      totalPRsMerged: 0,
-      mergedPRsPercentage: 0,
-      totalReviews: 50,
+    mock.onPost().replyOnce(200, firstPage).onPost().replyOnce(200, second);
+    const result = await fetchStats("dev", false, ["TEST-repo-4"]);
+    expect(result).toMatchObject({
       totalStars: 300,
-      totalDiscussionsStarted: 0,
-      totalDiscussionsAnswered: 0,
-      rank,
+      totalRepositories: 4,
+      totalFollowers: 100,
     });
+    expect(mock.history.post).toHaveLength(2);
   });
 
   it("debe lanzar un error", async () => {
@@ -213,7 +201,7 @@ describe("Prueba de fetchStats", () => {
       prs: 300,
       reviews: 50,
       issues: 200,
-      repos: 5,
+      repos: 3,
       stars: 300,
       followers: 100,
     });
@@ -228,6 +216,8 @@ describe("Prueba de fetchStats", () => {
       mergedPRsPercentage: 0,
       totalReviews: 50,
       totalStars: 300,
+      totalFollowers: 100,
+      totalRepositories: 3,
       totalDiscussionsStarted: 0,
       totalDiscussionsAnswered: 0,
       rank,
@@ -262,7 +252,7 @@ describe("Prueba de fetchStats", () => {
       prs: 300,
       reviews: 50,
       issues: 200,
-      repos: 5,
+      repos: 3,
       stars: 200,
       followers: 100,
     });
@@ -277,103 +267,24 @@ describe("Prueba de fetchStats", () => {
       mergedPRsPercentage: 0,
       totalReviews: 50,
       totalStars: 200,
+      totalFollowers: 100,
+      totalRepositories: 2,
       totalDiscussionsStarted: 0,
       totalDiscussionsAnswered: 0,
       rank,
     });
   });
 
-  it("debe obtener two pages of stars if 'FETCH_MULTI_PAGE_STARS' env variable is set to `true`", async () => {
-    process.env.FETCH_MULTI_PAGE_STARS = true;
-
-    let stats = await fetchStats("alvar3zjos3");
-    const rank = calculateRank({
-      all_commits: false,
-      commits: 100,
-      prs: 300,
-      reviews: 50,
-      issues: 200,
-      repos: 5,
-      stars: 400,
-      followers: 100,
-    });
-
-    expect(stats).toStrictEqual({
-      contributedTo: 61,
-      name: "Jose Alvarez",
-      totalCommits: 100,
-      totalIssues: 200,
-      totalPRs: 300,
-      totalPRsMerged: 0,
-      mergedPRsPercentage: 0,
-      totalReviews: 50,
+  it("suma todas las páginas sin configuración adicional", async () => {
+    mock.reset();
+    mock.onPost().replyOnce(200, firstPage).onPost().replyOnce(200, data_repo);
+    const result = await fetchStats("dev");
+    expect(result).toMatchObject({
       totalStars: 400,
-      totalDiscussionsStarted: 0,
-      totalDiscussionsAnswered: 0,
-      rank,
+      totalRepositories: 5,
+      totalFollowers: 100,
     });
-  });
-
-  it("debe obtener one page of stars if 'FETCH_MULTI_PAGE_STARS' env variable is set to `false`", async () => {
-    process.env.FETCH_MULTI_PAGE_STARS = "false";
-
-    let stats = await fetchStats("alvar3zjos3");
-    const rank = calculateRank({
-      all_commits: false,
-      commits: 100,
-      prs: 300,
-      reviews: 50,
-      issues: 200,
-      repos: 5,
-      stars: 300,
-      followers: 100,
-    });
-
-    expect(stats).toStrictEqual({
-      contributedTo: 61,
-      name: "Jose Alvarez",
-      totalCommits: 100,
-      totalIssues: 200,
-      totalPRs: 300,
-      totalPRsMerged: 0,
-      mergedPRsPercentage: 0,
-      totalReviews: 50,
-      totalStars: 300,
-      totalDiscussionsStarted: 0,
-      totalDiscussionsAnswered: 0,
-      rank,
-    });
-  });
-
-  it("debe obtener one page of stars if 'FETCH_MULTI_PAGE_STARS' env variable is not set", async () => {
-    process.env.FETCH_MULTI_PAGE_STARS = undefined;
-
-    let stats = await fetchStats("alvar3zjos3");
-    const rank = calculateRank({
-      all_commits: false,
-      commits: 100,
-      prs: 300,
-      reviews: 50,
-      issues: 200,
-      repos: 5,
-      stars: 300,
-      followers: 100,
-    });
-
-    expect(stats).toStrictEqual({
-      contributedTo: 61,
-      name: "Jose Alvarez",
-      totalCommits: 100,
-      totalIssues: 200,
-      totalPRs: 300,
-      totalPRsMerged: 0,
-      mergedPRsPercentage: 0,
-      totalReviews: 50,
-      totalStars: 300,
-      totalDiscussionsStarted: 0,
-      totalDiscussionsAnswered: 0,
-      rank,
-    });
+    expect(mock.history.post).toHaveLength(2);
   });
 
   it("debe not fetch additional stats data when it not requested", async () => {
@@ -384,7 +295,7 @@ describe("Prueba de fetchStats", () => {
       prs: 300,
       reviews: 50,
       issues: 200,
-      repos: 5,
+      repos: 3,
       stars: 300,
       followers: 100,
     });
@@ -399,6 +310,8 @@ describe("Prueba de fetchStats", () => {
       mergedPRsPercentage: 0,
       totalReviews: 50,
       totalStars: 300,
+      totalFollowers: 100,
+      totalRepositories: 3,
       totalDiscussionsStarted: 0,
       totalDiscussionsAnswered: 0,
       rank,
@@ -413,7 +326,7 @@ describe("Prueba de fetchStats", () => {
       prs: 300,
       reviews: 50,
       issues: 200,
-      repos: 5,
+      repos: 3,
       stars: 300,
       followers: 100,
     });
@@ -428,6 +341,8 @@ describe("Prueba de fetchStats", () => {
       mergedPRsPercentage: 80,
       totalReviews: 50,
       totalStars: 300,
+      totalFollowers: 100,
+      totalRepositories: 3,
       totalDiscussionsStarted: 10,
       totalDiscussionsAnswered: 40,
       rank,
@@ -451,7 +366,7 @@ describe("Prueba de fetchStats", () => {
       prs: 300,
       reviews: 50,
       issues: 200,
-      repos: 5,
+      repos: 3,
       stars: 300,
       followers: 100,
     });
@@ -466,6 +381,8 @@ describe("Prueba de fetchStats", () => {
       mergedPRsPercentage: 0,
       totalReviews: 50,
       totalStars: 300,
+      totalFollowers: 100,
+      totalRepositories: 3,
       totalDiscussionsStarted: 0,
       totalDiscussionsAnswered: 0,
       rank,
@@ -484,7 +401,7 @@ describe("Prueba de fetchStats", () => {
       prs: 0,
       reviews: 50,
       issues: 200,
-      repos: 5,
+      repos: 3,
       stars: 300,
       followers: 100,
     });
@@ -499,6 +416,8 @@ describe("Prueba de fetchStats", () => {
       mergedPRsPercentage: 0,
       totalReviews: 50,
       totalStars: 300,
+      totalFollowers: 100,
+      totalRepositories: 3,
       totalDiscussionsStarted: 0,
       totalDiscussionsAnswered: 0,
       rank,
@@ -533,9 +452,8 @@ describe("Integridad de las estadísticas", () => {
   );
 
   it("detiene una paginación con cursor repetido", async () => {
-    process.env.FETCH_MULTI_PAGE_STARS = "true";
     mock.reset();
-    mock.onPost().reply(200, data_stats);
+    mock.onPost().reply(200, firstPage);
     await expect(fetchStats("dev")).rejects.toThrow("Paginación");
     expect(mock.history.post).toHaveLength(2);
     expect(JSON.parse(mock.history.post[1].data).variables.after).toBe(

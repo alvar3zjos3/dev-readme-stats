@@ -130,11 +130,31 @@ Con `hide` puedes ocultar `stars`, `commits`, `prs`, `issues` y `contribs`. Sepa
 
 ### Mostrar estadísticas adicionales
 
-Añade `reviews`, `discussions_started`, `discussions_answered`, `prs_merged` o `prs_merged_percentage` con `show`.
+Añade `followers` (seguidores), `repositories` (repositorios propios públicos), `reviews`, `discussions_started`, `discussions_answered`, `prs_merged` o `prs_merged_percentage` con `show`.
 
 ```md
 ![Revisiones y PR aceptados](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&show=reviews,prs_merged,prs_merged_percentage&theme=dracula)
 ```
+
+### Filtrar repositorios
+
+[Ver una tarjeta con seguidores y repositorios](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&show=followers,repositories&exclude_archived=true&exclude_forks=true&theme=dracula)
+
+```md
+![Selección de proyectos](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&show=followers,repositories&include_repo=dev-readme-stats,dev-readme-contributions&min_stars=1&theme=dracula)
+```
+
+En estadísticas, los filtros se aplican al número de repositorios y las estrellas. El rango también puede cambiar porque utiliza las estrellas. Los seguidores, commits, PR, incidencias y contribuciones conservan el alcance de la cuenta. En lenguajes se filtran los proyectos antes de calcular los porcentajes.
+
+| Parámetro | Efecto |
+| --- | --- |
+| `include_repo` | Limita el cálculo a los nombres indicados, separados por comas. |
+| `exclude_repo` | Omite proyectos. Las exclusiones del usuario y del servidor tienen prioridad sobre la selección. |
+| `min_stars` | Exige un mínimo de estrellas por proyecto. Admite enteros desde cero. |
+| `exclude_archived=true` | Omite proyectos archivados. |
+| `exclude_forks=true` | Omite forks en estadísticas. La tarjeta de lenguajes siempre los excluye. |
+
+Escribe los nombres sin el propietario. Se ignoran las mayúsculas y los nombres repetidos. Los recuentos de repositorios, estrellas y lenguajes utilizan proyectos públicos propios, incluso si el token puede leer proyectos privados.
 
 ### Mostrar commits de un año específico
 
@@ -167,7 +187,7 @@ Las estrellas tienen peso 4, los PR peso 3 y los commits peso 2. Revisiones, inc
 | `show_icons`, `text_bold` | Iconos y negrita activados por defecto. |
 | `hide`, `show` | Listas de métricas separadas por comas. |
 | `commits_year`, `include_all_commits` | Año natural o búsqueda histórica. |
-| `exclude_repo` | Excluye repositorios del total de estrellas. La consulta inicial incluye hasta 100 repositorios propios ordenados por estrellas. |
+| `exclude_repo` | Excluye proyectos del total de estrellas y repositorios. Consulta [todos los filtros](#filtrar-repositorios). |
 | `hide_rank`, `rank_icon` | Oculta el rango o elige `default`, `github` o `percentile` para el círculo. |
 | `ring_color`, `icon_color` | Colores del anillo y de los iconos. |
 | `number_format`, `number_precision` | Formato `short` o `long` y precisión decimal. |
@@ -205,7 +225,7 @@ Muestra los lenguajes detectados por GitHub Linguist en tus repositorios propios
 
 ### Algoritmo de estadísticas de lenguajes
 
-Se toman hasta 100 repositorios propios que no sean forks y los diez lenguajes con más bytes de cada repositorio. La puntuación de cada lenguaje se calcula como `bytes ^ size_weight × repositorios ^ count_weight`. Los pesos iniciales son 1 y 0.
+Se recorren todas las páginas de repositorios públicos propios que no sean forks y todas las páginas de lenguajes de cada proyecto seleccionado. Puedes [filtrar repositorios](#filtrar-repositorios). La puntuación de cada lenguaje se calcula como `bytes ^ size_weight × repositorios ^ count_weight`. Los pesos iniciales son 1 y 0.
 
 Para dar el mismo peso al volumen y al número de repositorios, prueba esta combinación.
 
@@ -438,14 +458,14 @@ Si prefieres que el perfil muestre archivos guardados en Git, usa [Dev Readme St
 ```yaml
 - name: Generar mis estadísticas
   id: tarjeta
-  uses: alvar3zjos3/dev-readme-stats-action@7c52f7c8d2d3c5fcc8a09719ae9e36e45a70de96
+  uses: alvar3zjos3/dev-readme-stats-action@4f4d87e327b4c02d3b0df82633839bb6c92a8217
   with:
     card: stats
     options: theme=radical
     path: profile/stats.svg
 ```
 
-El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/7c52f7c8d2d3c5fcc8a09719ae9e36e45a70de96/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
+El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/4f4d87e327b4c02d3b0df82633839bb6c92a8217/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
 
 <details>
 <summary>¿Usabas una imagen de la antigua carpeta de temas?</summary>
@@ -480,8 +500,15 @@ El servidor expone las cinco rutas de tarjetas en `http://localhost:9000/api` y 
 | `PAT_1`, `PAT_2` y siguientes | Credenciales de lectura para GitHub. Se deduplican y se rotan ante credenciales inválidas o una cuota primaria agotada. Los límites secundarios con `Retry-After` no se eluden. |
 | `WHITELIST` y `GIST_WHITELIST` | Listas separadas por comas para restringir nombres de usuario e IDs de gist respectivamente. |
 | `EXCLUDE_REPO` | Nombres de repositorios excluidos de las estrellas y lenguajes. |
-| `FETCH_MULTI_PAGE_STARS` | Con `true` solicita más páginas hasta agotar repositorios, encontrar cero estrellas o alcanzar el límite de seguridad de 100 páginas. La paginación incompleta se rechaza. |
 | `CACHE_SECONDS` | Sobrescribe el TTL de respuestas correctas. `0` desactiva la caché. `NODE_ENV=development` también la desactiva. |
+
+### Paginación y cuotas
+
+Desde la v1.4.0, la paginación es automática. Puedes quitar `FETCH_MULTI_PAGE_STARS` de tu configuración. Cada consulta trae hasta 100 repositorios. La tarjeta de lenguajes lee los primeros 25 lenguajes de cada uno y continúa en bloques de hasta 100 si hace falta.
+
+El motor limita cada tarjeta a 100 intentos de red y 8,5 segundos de consultas, incluidos los reintentos. Si se agota el presupuesto, faltan elementos o se repite un cursor, devuelve un SVG de error sin caché para evitar publicar un total parcial.
+
+Las solicitudes simultáneas con los mismos datos comparten la lectura durante su ejecución. Cada instancia recuerda cuándo se restablece la cuota de cada credencial, separa GraphQL de la búsqueda REST y respeta las pausas de GitHub para límites secundarios. Estas pausas se mantienen en memoria y se pierden al reiniciar la instancia.
 
 ### Actualización de las tarjetas
 

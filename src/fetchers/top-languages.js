@@ -1,100 +1,108 @@
 // @ts-check
-
 import { retryer } from "../common/retryer.js";
-
-import { excludeRepositories } from "../common/envs.js";
-import { MissingParamError } from "../common/error.js";
-import { checkUserErrors } from "../common/error.js";
+import { MissingParamError, checkUserErrors } from "../common/error.js";
 import { request } from "../common/http.js";
+import { pages, repositorySelector } from "./repositories.js";
 
-/**
- * Objeto recuperador de lenguajes principales.
- *
- * @param {any} variables Variables del recuperador.
- * @param {string} token Token de GitHub.
- * @returns {Promise<import("axios").AxiosResponse>} Respuesta del recuperador de lenguajes.
- */
-const fetcher = (variables, token) => {
-  return request(
-    {
-      query: `
-      query userInfo($login: String!) {
-        user(login: $login) {
-          # fetch only owner repos & not forks
-          repositories(ownerAffiliations: OWNER, isFork: false, first: 100) {
-            nodes {
-              name
-              languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-                edges {
-                  size
-                  node {
-                    color
-                    name
-                  }
-                }
-              }
-            }
-          }
+const fields = `totalCount pageInfo { hasNextPage endCursor }
+  items: edges { size node { color name } }`;
+const repositoriesQuery = `
+  query userInfo($login: String!, $after: String) {
+    user(login: $login) {
+      repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false,
+        orderBy: {field: NAME, direction: ASC}, first: 100, after: $after) {
+        totalCount pageInfo { hasNextPage endCursor }
+        items: nodes {
+          id name isArchived isFork stargazerCount
+          languages(first: 25, orderBy: {field: SIZE, direction: DESC}) { ${fields} }
         }
       }
-      `,
-      variables,
-    },
-    {
-      Authorization: `token ${token}`,
-    },
+    }
+  }`;
+const languagesQuery = `
+  query repoLanguages($id: ID!, $after: String!) {
+    node(id: $id) {
+      ... on Repository {
+        isPrivate
+        languages(first: 100, after: $after, orderBy: {field: SIZE, direction: DESC}) { ${fields} }
+      }
+    }
+  }`;
+
+/**
+ * @param {string} query Consulta de lectura.
+ * @param {Record<string, string | null>} variables Parámetros del cursor.
+ * @returns {Promise<import("axios").AxiosResponse["data"]>} Datos completos de GraphQL.
+ */
+async function read(query, variables) {
+  const res = await retryer(
+    (params, token) =>
+      request(
+        { query, variables: params },
+        { Authorization: `token ${token}` },
+      ),
+    variables,
   );
-};
+  checkUserErrors(res.data.errors);
+  return res.data.data;
+}
 
 /**
- * @typedef {import("./types.js").TopLangData} TopLangData Datos de lenguajes principales.
+ * @param {string} username Nombre de usuario.
+ * @param {string[]} exclude_repo Repositorios excluidos.
+ * @param {number} size_weight Peso de los bytes.
+ * @param {number} count_weight Peso de la frecuencia entre repositorios.
+ * @param {import("./types.js").RepoFilters} filters Selección de repositorios.
+ * @returns {Promise<import("./types.js").TopLangData>} Puntuaciones por lenguaje.
  */
-
-/**
- * Obtiene los lenguajes principales para un usuario dado.
- *
- * @param {string} username Nombre de usuario de GitHub.
- * @param {string[]} exclude_repo Lista de repositorios a excluir.
- * @param {number} size_weight Ponderación a dar al tamaño.
- * @param {number} count_weight Ponderación a dar al conteo.
- * @returns {Promise<TopLangData>} Datos de lenguajes principales.
- */
-const fetchTopLanguages = async (
+export async function fetchTopLanguages(
   username,
   exclude_repo = [],
   size_weight = 1,
   count_weight = 0,
-) => {
+  filters = {},
+) {
   if (!username) {
     throw new MissingParamError(["username"]);
   }
-
-  const res = await retryer(fetcher, { login: username });
-
-  checkUserErrors(res.data.errors);
-
-  const repoNodes = res.data.data.user.repositories.nodes;
-  if (!Array.isArray(repoNodes)) {
-    throw new Error("Repositorios no válidos");
-  }
-  const excluded = new Set([...exclude_repo, ...excludeRepositories]);
+  /** @typedef {import("./types.js").Connection<import("./types.js").LanguageEdge>} Languages */
+  /** @typedef {import("./types.js").RepoMetrics & {id:string, languages: Languages}} Repository */
+  /**
+   * @param {string | null} after Cursor de repositorios.
+   * @returns {Promise<import("./types.js").Connection<Repository>>} Página de repositorios.
+   */
+  const load = async (after) =>
+    (await read(repositoriesQuery, { login: username, after })).user
+      .repositories;
+  const selected = repositorySelector({
+    ...filters,
+    exclude_repo,
+    exclude_forks: true,
+  });
   const languages = new Map();
-  for (const repo of repoNodes) {
-    if (excluded.has(repo.name)) {
+  for await (const repo of pages(await load(null), load)) {
+    if (!selected(repo)) {
       continue;
     }
-    if (!Array.isArray(repo.languages?.edges)) {
-      throw new Error("Lenguajes no válidos");
-    }
-    for (const { node, size } of repo.languages.edges) {
+    const seen = new Set();
+    const edges = pages(repo.languages, async (after) => {
+      const { node } = await read(languagesQuery, { id: repo.id, after });
+      if (node?.isPrivate !== false) {
+        throw new Error("Repositorio no disponible");
+      }
+      return node.languages;
+    });
+    for await (const { node, size } of edges) {
       if (
         typeof node?.name !== "string" ||
         !node.name ||
+        seen.has(node.name) ||
         !Number.isSafeInteger(size) ||
         size < 0
       ) {
         throw new Error("Métrica de lenguaje no válida");
       }
+      seen.add(node.name);
       const lang = languages.get(node.name) ?? {
         name: node.name,
         color: node.color,
@@ -116,7 +124,5 @@ const fetchTopLanguages = async (
   return Object.fromEntries(
     [...languages].sort((a, b) => b[1].size - a[1].size),
   );
-};
-
-export { fetchTopLanguages };
+}
 export default fetchTopLanguages;

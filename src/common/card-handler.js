@@ -1,5 +1,6 @@
 // @ts-check
 import { isLocaleAvailable } from "../translations.js";
+import { withRequestBudget } from "./http.js";
 import { guardAccess } from "./access.js";
 import { CACHE_TTL, resolveCacheSeconds, setCacheHeaders } from "./cache.js";
 import { parseCardOptions } from "./options.js";
@@ -59,7 +60,7 @@ export function cardHandler(card, render) {
 
     let svg;
     try {
-      svg = await render(req, options);
+      svg = await withRequestBudget(() => render(req, options));
     } catch (error) {
       return sendCardError(res, error, options);
     }
