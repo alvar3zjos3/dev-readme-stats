@@ -74,9 +74,7 @@
   },
   "overrides": {
     "glob": "15.0.7",
-    "test-exclude": {
-      "minimatch": "11.0.15"
-    },
+    "minimatch": "11.0.31",
     "jest-environment-jsdom": {
       "jsdom": "31.3.0"
     },
