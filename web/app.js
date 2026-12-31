@@ -1,3 +1,4 @@
+import { periods } from "../src/history/period.js";
 import {
   cards,
   defaults,
@@ -40,6 +41,8 @@ const pressed = (container, target) => {
 
 // Siluetas de los diseños, independientes de los datos del perfil.
 const layouts = {
+  tendencia: ["Tendencia", "M2 19l11-12 9 8 10-10 9 6M2 23h39"],
+  barras: ["Barras", "M3 20V12M8 20V16m7 4V3m5 17V9m7 11V12m5 8V7m7 13V2"],
   panel: [
     "Panel",
     "M10 19a7 7 0 1 1 1 0M23 7h6m5 0h6M23 12h6m5 0h6M23 17h6m5 0h6",
@@ -203,6 +206,22 @@ const start = (catalog) => {
     pending = null;
     publish(null);
     const message = validation(fields, values);
+    if (kind === "history") {
+      const spans = periods({
+        ...values,
+        end_date: values.end_date || undefined,
+      });
+      const note = get("periodNote");
+      note.textContent =
+        message ||
+        `${spans.current.start} – ${spans.current.end} UTC. ` +
+          (values.compare_user
+            ? `Frente a @${values.compare_user} en las mismas fechas.`
+            : `Periodo anterior de ${spans.reference.start} a ${spans.reference.end}.`);
+      for (const el of get("presets").children) {
+        el.setAttribute("aria-pressed", el.value === values.days);
+      }
+    }
     if (message) {
       status(
         "invalid",
@@ -266,7 +285,9 @@ const start = (catalog) => {
         wrap.className = "identity";
         wrap.append(icon(name === "username" ? "user" : cards[kind].icon));
       }
-      if (type === "number") {
+      if (type === "date") {
+        input.max = max;
+      } else if (type === "number") {
         input.min = min;
         input.max = max;
         input.disabled =
@@ -357,7 +378,7 @@ const start = (catalog) => {
   const options = () => {
     get("options").replaceChildren();
     for (const [id, [symbol, label]] of Object.entries(sections)) {
-      if (!fields[id]) {
+      if (!fields[id]?.length) {
         continue;
       }
       const details = node("details");
@@ -427,6 +448,27 @@ const start = (catalog) => {
   const draw = () => {
     fields = fieldsFor(kind, catalog);
     get("source").replaceChildren(...fields.source.map(inputFor));
+    if (kind === "history") {
+      const quick = node("div");
+      quick.id = "presets";
+      const [duration, date, other] = fields.period.map(inputFor);
+      for (const n of ["7", "30", "90", "365"]) {
+        const el = button(n + " d", values.days === n, () => {
+          const input = duration.querySelector("input");
+          input.value = n;
+          input.dispatchEvent(new Event("input"));
+        });
+        el.value = n;
+        quick.append(el);
+      }
+      const note = node("small");
+      note.id = "periodNote";
+      note.setAttribute("aria-live", "polite");
+      const dates = node("div");
+      dates.id = "dates";
+      dates.append(duration, date);
+      get("source").append(quick, dates, other, note);
+    }
     if (kind === "wakatime") {
       get("source").append(
         node("small", "Los tiempos y lenguajes deben ser públicos."),
@@ -462,11 +504,15 @@ const start = (catalog) => {
   for (const [key, { name, icon: symbol }] of Object.entries(cards)) {
     const el = button(name, key === kind, () => {
       const next = drafts.get(key) || defaults(key);
-      if (["stats", "pin", "top-langs"].includes(key) && !drafts.has(key)) {
+      if (
+        ["stats", "pin", "top-langs", "history"].includes(key) &&
+        !drafts.has(key)
+      ) {
         next.username =
           drafts.get("stats")?.username ||
           drafts.get("top-langs")?.username ||
           drafts.get("pin")?.username ||
+          drafts.get("history")?.username ||
           next.username;
       }
       openKind(key, next);

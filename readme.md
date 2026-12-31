@@ -22,6 +22,7 @@
 <p align="center">
   <a href="#-inicio-rápido">Inicio rápido</a> ·
   <a href="#-tarjeta-de-estadísticas-de-github">Estadísticas</a> ·
+  <a href="#historial">Historial</a> ·
   <a href="#-tarjeta-de-lenguajes-principales">Lenguajes</a> ·
   <a href="#-tarjeta-wakatime">WakaTime</a> ·
   <a href="#-pins-de-repositorios-y-gists">Pins</a> ·
@@ -78,7 +79,7 @@
 
 ### Características principales
 
-- 🃏 **Cinco tarjetas** para estadísticas, lenguajes, WakaTime, repositorios y gists públicos.
+- 🃏 **Seis tarjetas** para estadísticas, historial, lenguajes, WakaTime, repositorios y gists públicos.
 - 🎨 **276 temas** con colores, degradados y opciones para modo claro y oscuro.
 - 🌍 **Español de forma predeterminada** y una [lista de idiomas](#idiomas-disponibles) para adaptar los títulos.
 - ⚙️ **Dos formas de mostrar tus datos**. Enlaza la API para recibir imágenes al renovarse la caché o guarda los SVG en tu repositorio con [GitHub Actions](#github-actions).
@@ -87,7 +88,7 @@
 
 ## ⚡ Inicio Rápido
 
-[Abre el editor visual](https://dev-readme-stats.vercel.app/) y elige una de las cinco tarjetas. Escribe tu usuario o el ID de un gist público, prueba los diseños y ajusta el tema. En **Añadir al README**, elige Markdown, HTML o URL y pulsa **Copiar código**.
+[Abre el editor visual](https://dev-readme-stats.vercel.app/) y elige una de las seis tarjetas. Escribe tu usuario o el ID de un gist público, prueba los diseños y ajusta el tema. En **Añadir al README**, elige Markdown, HTML o URL y pulsa **Copiar código**.
 
 - **Copiar enlace editable** conserva la configuración de esa tarjeta en la dirección. [Prueba el diseño Atlas](https://dev-readme-stats.vercel.app/#card=top-langs&username=alvar3zjos3&layout=atlas&theme=nord). Los borradores de las otras pestañas duran hasta que recargas la página.
 - **Descargar SVG** guarda la imagen actual. El código para el README enlaza a la API y se actualiza al renovar la caché.
@@ -112,6 +113,33 @@ Cada vista previa enlaza con la API. En la [galería de temas](themes/README.md)
 </details>
 
 ---
+
+<a id="historial"></a>
+
+## Historial de contribuciones
+
+[Configura el historial en el editor](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia). La línea continua muestra tu actividad y la discontinua muestra el periodo anterior. En barras, tu serie aparece a la izquierda de cada pareja.
+
+[![Historial de contribuciones de alvar3zjos3](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=30&layout=tendencia&theme=github_dark)](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia)
+
+```md
+![Mi historial](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=90&layout=barras&theme=nord)
+```
+
+| Parámetro | Uso |
+| --- | --- |
+| `username` | Cuenta de GitHub. |
+| `days` | Duración de 1 a 365 días. Por defecto, 30. |
+| `end_date` | Último día incluido en formato `AAAA-MM-DD`. Al omitirlo, el intervalo avanza hasta ayer en UTC. |
+| `compare_user` | Compara con otra cuenta en las mismas fechas. Al omitirlo, la referencia es el periodo inmediatamente anterior de igual duración. |
+| `layout` | `tendencia` (líneas) o `barras`. |
+| `locale` | Español por defecto. Usa `en` para inglés. |
+
+[Comparar dos perfiles](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&compare_user=octocat&days=90&layout=barras&theme=nord) · [Consultar un periodo cerrado](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=31&end_date=2025-12-31&layout=tendencia&theme=github_dark)
+
+La fuente es el calendario de contribuciones de GitHub. La tarjeta cuenta días con actividad y muestra la primera fecha del máximo diario. El cambio porcentual usa el total de referencia. Si es cero, muestra la diferencia absoluta en contribuciones. Para más de 30 días se representa la media diaria por grupo y se calcula el último grupo con sus días reales. Las cifras de resumen usan todos los días originales.
+
+Ambos intervalos deben empezar en 2008 o después. Las ediciones en GitHub y la caché pueden modificar un recuento histórico. La visibilidad depende de los permisos del token. En una instancia pública usa solo acceso a datos públicos. La tarjeta admite temas, colores de título, texto, fondo y borde, radio, `hide_border` y `disable_animations`. En la Action fijada usa `card: history` con las mismas opciones.
 
 ## Seis diseños para tu perfil
 
@@ -496,14 +524,14 @@ Si prefieres que el perfil muestre archivos guardados en Git, usa [Dev Readme St
 ```yaml
 - name: Generar mis estadísticas
   id: tarjeta
-  uses: alvar3zjos3/dev-readme-stats-action@19ad3d21b573f7e72d47ab6c48f5983583a17cc8
+  uses: alvar3zjos3/dev-readme-stats-action@929bc0d71e56822b1f059cfd88dc6840f7096bb1
   with:
     card: stats
     options: theme=radical&layout=panel
     path: profile/stats.svg
 ```
 
-El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/19ad3d21b573f7e72d47ab6c48f5983583a17cc8/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
+El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/929bc0d71e56822b1f059cfd88dc6840f7096bb1/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
 
 <details>
 <summary>¿Usabas una imagen de la antigua carpeta de temas?</summary>
@@ -529,7 +557,7 @@ npm ci --omit=dev --ignore-scripts
 npm start
 ```
 
-El editor está en `http://localhost:9000/`. El servidor expone las cinco rutas de tarjetas en `http://localhost:9000/api` y sus subrutas. Consulta el estado en `/api/status/up?type=json`. Puedes cambiar el puerto con `PORT`. [La preparación de despliegue](.github/workflows/deploy-prep.yml) ajusta el límite de las funciones de 10 a 15 segundos en la rama `vercel` del proyecto original.
+El editor está en `http://localhost:9000/`. El servidor expone las seis rutas de tarjetas en `http://localhost:9000/api` y sus subrutas. Consulta el estado en `/api/status/up?type=json`. Puedes cambiar el puerto con `PORT`. [La preparación de despliegue](.github/workflows/deploy-prep.yml) ajusta el límite de las funciones de 10 a 15 segundos en la rama `vercel` del proyecto original.
 
 ### Variables de entorno disponibles
 

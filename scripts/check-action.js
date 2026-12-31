@@ -38,6 +38,7 @@ if (process.argv[2] === "--ref") {
   }
   const designs = {
     stats: "panel",
+    history: "tendencia",
     "top-langs": "atlas",
     pin: "ficha",
     wakatime: "ciclos",

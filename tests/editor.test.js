@@ -19,7 +19,7 @@ import {
   validation,
 } from "../web/model.js";
 
-const catalog = { version: "1.6.0", locales: availableLocales, themes };
+const catalog = { version: "1.7.0", locales: availableLocales, themes };
 const origin = "https://dev-readme-stats.vercel.app";
 const restore = (url) => readLink(new URL(url).hash, catalog);
 const variants = Object.entries(cards).flatMap(([name, { layouts }]) =>
@@ -45,7 +45,7 @@ test.each(variants)(
       }
       if (field.type === "select") {
         values[field.name] =
-          field.name === "locale" ? "fr" : Object.keys(field.options)[1];
+          field.name === "locale" ? "en" : Object.keys(field.options)[1];
       }
     }
     expect(validation(groups, values)).toBe("");
@@ -163,7 +163,7 @@ describe("Editor en el navegador", () => {
   test("carga tarjeta, enlace, código y descarga de la misma vista", async () => {
     await bootstrap();
     expect(state()).toBe("ready");
-    expect(get("version").textContent).toBe("v1.6.0");
+    expect(get("version").textContent).toBe("v1.7.0");
     expect(get("downloadCard").href).toBe(get("image").src);
     expect(get("snippet").value).toContain("![Estadísticas de alvar3zjos3]");
     get("copyCode").click();
@@ -328,5 +328,27 @@ describe("Editor en el navegador", () => {
     get("retry").click();
     await advance(5);
     expect(state()).toBe("ready");
+  });
+  test("explora periodos, una fecha cerrada y otra cuenta desde el historial", async () => {
+    await bootstrap();
+    get("type-history").click();
+    query("#presets button").click();
+    expect(query('[name="days"]').value).toBe("7");
+    input(query('[name="end_date"]'), "2024-02-29");
+    await advance(450);
+    expect(get("periodNote").textContent).toContain("2024-02-23");
+    expect(get("snippet").value).toContain("/api/history?");
+    input(query('[name="compare_user"]'), "alvar3zjos3");
+    expect(state()).toBe("invalid");
+    input(query('[name="compare_user"]'), "octocat");
+    input(query('[name="end_date"]'), "");
+    await advance(450);
+    expect(get("snippet").value).toContain("compare_user=octocat");
+    expect(get("snippet").value).not.toContain("end_date=");
+    input(query('[name="days"]'), "");
+    expect(state()).toBe("invalid");
+    input(query('[name="days"]'), "30");
+    input(query('[name="end_date"]'), "2008-01-03");
+    expect(state()).toBe("invalid");
   });
 });

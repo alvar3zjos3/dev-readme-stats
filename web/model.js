@@ -1,8 +1,14 @@
+import { periods, userPattern, yesterday } from "../src/history/period.js";
 export const cards = {
   stats: {
     name: "Estadísticas",
     icon: "chart",
     layouts: ["panel", "portada", "normal"],
+  },
+  history: {
+    name: "Historial",
+    icon: "trend",
+    layouts: ["tendencia", "barras"],
   },
   "top-langs": {
     name: "Lenguajes",
@@ -38,11 +44,12 @@ const github = {
   name: "username",
   label: "Usuario de GitHub",
   value: "alvar3zjos3",
-  pattern: /^(?!.*--)[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i,
+  pattern: userPattern,
 };
 const repositoryName = /^(?!\.{1,2}$)[a-z\d_.-]{1,100}$/i;
 const sources = {
   stats: [github],
+  history: [github],
   "top-langs": [github],
   pin: [
     github,
@@ -111,6 +118,7 @@ const languages = [
 ];
 const owner = flag("show_owner", "Mostrar propietario");
 const contents = {
+  history: [],
   stats: [
     select("rank_icon", "Indicador de rango", {
       "": "Letra",
@@ -174,7 +182,11 @@ export const fieldsFor = (kind, catalog) => {
       ...contents[kind],
     ],
     appearance: [
-      select("locale", "Idioma de la tarjeta", catalog.locales),
+      select(
+        "locale",
+        "Idioma de la tarjeta",
+        kind === "history" ? ["es", "en"] : catalog.locales,
+      ),
       ...(title
         ? [number("card_width", "Ancho solicitado (px)", 250, 1200)]
         : []),
@@ -186,12 +198,30 @@ export const fieldsFor = (kind, catalog) => {
       .filter(
         ([name]) =>
           !(
-            (name === "icon_color" && kind === "top-langs") ||
+            (name === "icon_color" &&
+              ["top-langs", "history"].includes(kind)) ||
             (name === "ring_color" && kind !== "stats")
           ),
       )
       .map(([name, label]) => ({ name, label, type: "color" })),
   };
+  if (kind === "history") {
+    groups.period = [
+      number("days", "Duración en días", 1, 365),
+      {
+        name: "end_date",
+        type: "date",
+        label: "Fecha final (opcional)",
+        max: yesterday(),
+      },
+      {
+        name: "compare_user",
+        label: "Comparar con otra cuenta (opcional)",
+        placeholder: "Usuario de GitHub",
+        limit: 39,
+      },
+    ];
+  }
   if (kind === "stats") {
     groups.metrics = [
       { name: "hide", items: basic },
@@ -211,6 +241,7 @@ export const defaults = (kind) => ({
   ...Object.fromEntries(sources[kind].map(({ name, value }) => [name, value])),
   layout: cards[kind].layouts[0],
   theme: "github_dark",
+  ...(kind === "history" ? { days: "30" } : {}),
   ...(kind === "stats" ? { show: "followers" } : {}),
 });
 
@@ -277,6 +308,18 @@ export const validation = (fields, values) => {
       return "Usa nombres de repositorios separados por comas, sin el propietario.";
     }
   }
+  if (fields.period) {
+    if (
+      values.compare_user &&
+      (!userPattern.test(values.compare_user) ||
+        values.compare_user.toLowerCase() === values.username.toLowerCase())
+    ) {
+      return "Elige otra cuenta de GitHub o deja la comparación en blanco.";
+    }
+    if (!periods({ ...values, end_date: values.end_date || undefined })) {
+      return "Elige entre 1 y 365 días completos a partir de 2008 y hasta ayer en UTC.";
+    }
+  }
   if (values.include_all_commits && values.commits_year) {
     return "Elige un año o cuenta todos los años.";
   }
@@ -301,7 +344,11 @@ export const links = (kind, values, origin) => {
   const route = kind === "stats" ? "/api" : `/api/${kind}`;
   const path = `${route}?${params}`;
   const url = origin + path;
-  const label = `${cards[kind].name} de ${values.username || values.id}`;
+  const label =
+    `${cards[kind].name} de ${values.username || values.id}` +
+    (kind === "history"
+      ? ` · ${values.days} d${values.compare_user ? " frente a " + values.compare_user : ""}`
+      : "");
   return {
     path,
     url,
