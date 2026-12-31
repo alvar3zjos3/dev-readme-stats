@@ -5,81 +5,89 @@ import { checkUserErrors } from "../common/error.js";
 import { isoDay } from "./period.js";
 
 /** @typedef {NonNullable<ReturnType<typeof import("./period.js").periods>>} Periods */
-const query = `query History($login:String!,$peer:String!,$from:DateTime!,$to:DateTime!,$baseFrom:DateTime!,$baseTo:DateTime!){
-  current:user(login:$login){ contributionsCollection(from:$from,to:$to){ ...Calendar } }
-  reference:user(login:$peer){ contributionsCollection(from:$baseFrom,to:$baseTo){ ...Calendar } }
-}
-fragment Calendar on ContributionsCollection {
-  contributionCalendar { totalContributions weeks { contributionDays {date contributionCount} } }
+export const metrics = /** @type {const} */ ([
+  "commits",
+  "prs",
+  "reviews",
+  "issues",
+]);
+/** @typedef {Record<typeof metrics[number],number>} Counts */
+const fields = `fragment Work on ContributionsCollection {
+ commits:totalCommitContributions
+ prs:totalPullRequestContributions
+ reviews:totalPullRequestReviewContributions
+ issues:totalIssueContributions
 }`;
 
 /**
- * Un día ausente no equivale a cero. Se descartan calendarios parciales.
- * @param {any} user Resultado de GitHub.
- * @param {Periods["current"]} range Fechas solicitadas.
- * @param {number} days Cantidad esperada.
- * @returns {{start:string,end:string,counts:number[],total:number,active:number,peak:number,peakDate:string}} Serie y resumen.
+ * @param {unknown} row Datos de un intervalo.
+ * @returns {Counts} Cuatro contadores completos, sin sumar categorías distintas.
  */
-export const series = (user, range, days) => {
-  const calendar = user?.contributionsCollection?.contributionCalendar;
-  if (!Array.isArray(calendar?.weeks)) {
-    throw new Error("Falta el calendario");
-  }
-  const start = Date.parse(range.start);
-  /** @type {number[]} */
-  const counts = [];
-  let total = 0;
-  for (const week of calendar.weeks) {
-    if (!Array.isArray(week?.contributionDays)) {
-      throw new Error("Semana incompleta");
-    }
-    for (const entry of week.contributionDays) {
-      const amount = entry?.contributionCount;
-      if (
-        !Number.isSafeInteger(amount) ||
-        amount < 0 ||
-        amount > 2147483647 ||
-        entry.date !== isoDay(start + counts.length * 86400000)
-      ) {
-        throw new Error("Día inválido");
-      }
-      counts.push(amount);
-      total += amount;
+export const counts = (row) => {
+  const result = /** @type {Counts} */ (row);
+  for (const key of metrics) {
+    const value = result?.[key];
+    if (!Number.isSafeInteger(value) || value < 0 || value > 2147483647) {
+      throw new Error("Informe incompleto");
     }
   }
-  if (counts.length !== days || total !== calendar.totalContributions) {
-    throw new Error("Total incoherente");
-  }
-  const peak = Math.max(...counts);
-  return {
-    ...range,
-    counts,
-    total,
-    active: counts.filter(Boolean).length,
-    peak,
-    peakDate: isoDay(start + counts.indexOf(peak) * 86400000),
-  };
+  return result;
+};
+
+/**
+ * Divide el periodo en un máximo de ocho tramos contiguos sin omitir días.
+ * @param {string} start Fecha inicial.
+ * @param {number} days Duración inclusiva.
+ * @returns {{from:string,to:string,length:number}[]} Tramos UTC.
+ */
+export const segments = (start, days) => {
+  const n = Math.min(8, days);
+  const date =
+    /** @param {number} index Desplazamiento.
+     * @returns {string} Fecha. */ (index) =>
+      isoDay(Date.parse(start) + index * 86400000);
+  return Array.from({ length: n }, (_, i) => {
+    const low = Math.floor((i * days) / n),
+      high = Math.floor(((i + 1) * days) / n);
+    return {
+      from: date(low) + "T00:00:00Z",
+      to: date(high - 1) + "T23:59:59Z",
+      length: high - low,
+    };
+  });
 };
 
 /**
  * @param {string} login Usuario principal.
  * @param {string} peer Usuario de referencia.
  * @param {Periods} periods Intervalos validados.
- * @returns {Promise<{login:string,peer:string,days:number,current:ReturnType<typeof series>,reference:ReturnType<typeof series>}>} Datos de ambas series.
+ * @returns {Promise<Periods & {login:string,peer:string,primary:Counts,baseline:Counts,trend:Counts[]}>} Informe de desarrollo.
  */
-export const fetchHistory = async (
-  login,
-  peer,
-  { current, reference, days },
-) => {
+export const fetchHistory = async (login, peer, periods) => {
+  const { current, reference, days } = periods;
+  const parts = segments(current.start, days);
   const variables = {
     login,
     peer,
-    from: current.start + "T00:00:00Z",
-    to: current.end + "T23:59:59Z",
+    from: parts[0].from,
+    to: parts[parts.length - 1].to,
     baseFrom: reference.start + "T00:00:00Z",
     baseTo: reference.end + "T23:59:59Z",
   };
+  // Las fechas de los tramos se construyen exclusivamente con Date.toISOString.
+  const slices =
+    parts.length === 1
+      ? ""
+      : parts
+          .map(
+            ({ from, to }, i) =>
+              `p${i}:contributionsCollection(from:"${from}",to:"${to}"){...Work}`,
+          )
+          .join("\n");
+  const query = `query History($login:String!,$peer:String!,$from:DateTime!,$to:DateTime!,$baseFrom:DateTime!,$baseTo:DateTime!){
+   current:user(login:$login){ totals:contributionsCollection(from:$from,to:$to){...Work} ${slices} }
+   reference:user(login:$peer){ totals:contributionsCollection(from:$baseFrom,to:$baseTo){...Work} }
+ } ${fields}`;
   const response = await retryer(
     (params, token) =>
       request(
@@ -90,11 +98,16 @@ export const fetchHistory = async (
   );
   checkUserErrors(response.data.errors);
   const data = response.data.data;
-  return {
-    login,
-    peer,
-    days,
-    current: series(data?.current, current, days),
-    reference: series(data?.reference, reference, days),
-  };
+  const primary = counts(data?.current?.totals),
+    baseline = counts(data?.reference?.totals);
+  const trend = parts.map(({ length }, i) => {
+    const part = parts.length === 1 ? primary : counts(data.current["p" + i]);
+    return {
+      commits: part.commits / length,
+      prs: part.prs / length,
+      reviews: part.reviews / length,
+      issues: part.issues / length,
+    };
+  });
+  return { ...periods, login, peer, primary, baseline, trend };
 };

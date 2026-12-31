@@ -41,8 +41,8 @@ const pressed = (container, target) => {
 
 // Siluetas de los diseños, independientes de los datos del perfil.
 const layouts = {
-  tendencia: ["Tendencia", "M2 19l11-12 9 8 10-10 9 6M2 23h39"],
-  barras: ["Barras", "M3 20V12M8 20V16m7 4V3m5 17V9m7 11V12m5 8V7m7 13V2"],
+  tendencia: ["Evolución", "M2 19l11-12 9 8 10-10 9 6M2 23h39"],
+  barras: ["Comparativa", "M3 4H40M3 8H23M3 16H15M3 20H32"],
   panel: [
     "Panel",
     "M10 19a7 7 0 1 1 1 0M23 7h6m5 0h6M23 12h6m5 0h6M23 17h6m5 0h6",
@@ -467,7 +467,16 @@ const start = (catalog) => {
       const dates = node("div");
       dates.id = "dates";
       dates.append(duration, date);
-      get("source").append(quick, dates, other, note);
+      get("source").append(
+        node(
+          "small",
+          "Compara commits, PR creados, revisiones de PR e incidencias creadas.",
+        ),
+        quick,
+        dates,
+        other,
+        note,
+      );
     }
     if (kind === "wakatime") {
       get("source").append(

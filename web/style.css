@@ -143,7 +143,7 @@ footer svg {
   position: absolute;
   inset: 0 0 0 auto;
   width: 51%;
-  background: center right / contain no-repeat url(/relieve.svg);
+  background: center right / contain no-repeat url(/ramas.svg);
   mask-image:
     linear-gradient(to right, transparent, #000 38%, #000 82%, transparent),
     linear-gradient(to top, transparent, #000 36%);

@@ -3,32 +3,30 @@ import metadata from "../package.json" with { type: "json" };
 import { availableLocales } from "../src/translations.js";
 import { themes } from "../themes/index.js";
 
-// Relieve decorativo. Se dibuja una sola vez durante la compilación.
-const landscape = () => {
-  const paths = [];
-  const face = (shade, path) => {
-    const tone = Math.round(shade / 5) * 5;
-    paths.push(`<path fill="rgb(${tone},${tone},${tone})" d="${path}"/>`);
-  };
-  for (let row = 0; row < 11; row++) {
-    for (let col = 0; col < 31; col++) {
-      const x = 10 + col * 19 + (row % 2) * 9;
-      const floor = 67 + row * 7;
-      const peak = (a, b) =>
-        Math.exp(-(((col - a) / 3) ** 2 + ((row - b) / 2.8) ** 2));
-      const wave = peak(9, 5) * 48 + peak(17, 4) * 84 + peak(23, 6) * 55;
-      const strength =
-        (Math.sin(col * 11 + row * 7) * Math.cos(col * 2 - row * 3) + 1) / 2;
-      const h = Math.round(2 + wave * (0.17 + strength * 0.83));
-      const light = Math.min(255, 32 + Math.round(strength * 30 + h * 3.1));
-      const y = floor - h;
-      face(15 + h * 0.6, `M${x} ${y + 6}l8 -5v${h}l-8 5Z`);
-      face(25 + h * 1.65, `M${x} ${y + 6}l-8 -5v${h}l8 5Z`);
-      face(light, `M${x} ${y + 5}l-8 -5 8 -5 8 5Z`);
-    }
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 145">${paths.join("")}</svg>`;
-};
+const branches = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 145" fill="none">
+  <defs>
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="10" x2="554"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#fff" opacity=".14"/></pattern>
+    <g id="commit" stroke-width="2" fill="#111"><circle r="6"/></g>
+  </defs>
+  <rect x="162" y="5" width="421" height="135" fill="url(#grid)"/>
+  <g stroke-width="2">
+    <path d="M10 72H554" stroke="url(#line)"/>
+    <g stroke="#858585">
+      <path d="M162 72C198 72 188 27 225 27H370C409 27 396 72 432 72"/>
+      <use href="#commit" x="225" y="27"/><use href="#commit" x="297" y="27"/><use href="#commit" x="369" y="27"/>
+    </g>
+    <g stroke="#666">
+      <path d="M270 72C306 72 296 117 333 117H441C477 117 468 72 504 72"/>
+      <use href="#commit" x="333" y="117"/><use href="#commit" x="441" y="117"/>
+    </g>
+    <g stroke="#dedede">
+      <use href="#commit" x="162" y="72"/><use href="#commit" x="270" y="72"/><use href="#commit" x="360" y="72"/>
+      <use href="#commit" x="432" y="72"/><use href="#commit" x="504" y="72"/>
+    </g>
+  </g>
+  <circle cx="558" cy="72" r="14" stroke="#fff" opacity=".45"/><circle cx="558" cy="72" r="7" fill="#fff"/>
+</svg>`;
 
 const output = new URL("../public/", import.meta.url);
 await mkdir(output, { recursive: true });
@@ -49,4 +47,4 @@ const catalog = {
   themes,
 };
 await writeFile(new URL("catalog.json", output), JSON.stringify(catalog));
-await writeFile(new URL("relieve.svg", output), landscape());
+await writeFile(new URL("ramas.svg", output), branches);
