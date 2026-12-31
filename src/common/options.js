@@ -1,4 +1,5 @@
 // @ts-check
+import { periods, userPattern } from "../history/period.js";
 import { themes } from "../../themes/index.js";
 import { parseArray, parseBoolean } from "./ops.js";
 
@@ -19,6 +20,7 @@ const common = [
 ];
 /** @type {{[K in import("./card-request.js").CardName]: NonNullable<import("./card-request.js").CardInputs[K]["layout"]>[]}} */
 const layouts = {
+  history: ["tendencia", "barras"],
   stats: ["normal", "panel", "portada"],
   pin: ["normal", "ficha"],
   gist: ["normal", "editor"],
@@ -27,6 +29,7 @@ const layouts = {
 };
 /** @type {Record<import("./card-request.js").CardName, string[]>} */
 const fields = {
+  history: ["username", "days", "end_date", "compare_user"],
   stats: [
     "username",
     "hide",
@@ -104,6 +107,7 @@ const flags = new Set([
 ]);
 /** @type {Record<string, [number, number]>} */
 const boundedNumbers = {
+  days: [1, 365],
   min_stars: [0, 2147483647],
   card_width: [1, 10000],
   line_height: [1, 1000],
@@ -228,6 +232,25 @@ export function parseCardOptions(card, query, strict) {
         return null;
       }
       result[key] = value;
+    }
+  }
+  if (card === "history") {
+    const { username, compare_user, days, end_date, locale } = result;
+    if (
+      (username !== undefined && !userPattern.test(String(username))) ||
+      (compare_user !== undefined &&
+        (!userPattern.test(String(compare_user)) ||
+          String(compare_user).toLowerCase() ===
+            String(username).toLowerCase())) ||
+      (locale !== undefined && !["es", "en"].includes(String(locale))) ||
+      !periods({
+        days: days === undefined ? 30 : Number(days),
+        end_date: end_date === undefined ? undefined : String(end_date),
+        compare_user:
+          compare_user === undefined ? undefined : String(compare_user),
+      })
+    ) {
+      return null;
     }
   }
   if (

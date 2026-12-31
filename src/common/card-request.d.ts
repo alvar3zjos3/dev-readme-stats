@@ -1,5 +1,6 @@
 import type { RepoFilters } from "../fetchers/types.js";
 import type {
+  CommonOptions,
   GistCardOptions,
   RepoCardOptions,
   StatCardOptions,
@@ -8,6 +9,12 @@ import type {
 } from "../cards/types.js";
 
 export type CardInputs = {
+  history: CommonOptions & {
+    layout: "tendencia" | "barras";
+    days: number;
+    end_date: string;
+    compare_user: string;
+  };
   stats: StatCardOptions & RepoFilters;
   pin: RepoCardOptions & { repo: string };
   gist: GistCardOptions;
