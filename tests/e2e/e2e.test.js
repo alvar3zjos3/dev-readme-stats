@@ -182,14 +182,17 @@ const checkEditor = async (base) => {
     expect(response.status).toBe(200);
     return response;
   };
-  const page = await request("/");
-  expect(page.headers.get("content-security-policy")).toContain(
-    "frame-ancestors 'none'",
-  );
-  expect(page.headers.get("referrer-policy")).toBe("no-referrer");
-  const html = await page.text();
-  expect(html).toContain("Editor de tarjetas");
-  expect(html).toContain('src="/app.js"');
+  for (const path of ["/", "/index.html"]) {
+    const page = await request(path);
+    expect(page.headers.get("content-security-policy")).toContain(
+      "frame-ancestors 'none'",
+    );
+    expect(page.headers.get("referrer-policy")).toBe("no-referrer");
+    expect(page.headers.get("x-content-type-options")).toBe("nosniff");
+    const html = await page.text();
+    expect(html).toContain("Editor de tarjetas");
+    expect(html).toContain('src="/app.js"');
+  }
   const data = await (await request("/catalog.json")).json();
   expect(data).toEqual({
     version: metadata.version,
