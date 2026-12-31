@@ -217,7 +217,7 @@ export const fieldsFor = (kind, catalog) => {
       {
         name: "compare_user",
         label: "Comparar con otra cuenta (opcional)",
-        placeholder: "Usuario de GitHub",
+        placeholder: "Otra cuenta autorizada",
         limit: 39,
       },
     ];

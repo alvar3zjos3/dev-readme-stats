@@ -99,6 +99,7 @@ const status = (state, text) => {
   get("retry").hidden = state !== "error";
 };
 
+const restricted = new Error("Cuenta no autorizada");
 const checkedImage = async (response) => {
   if (
     !response.ok ||
@@ -117,6 +118,13 @@ const checkedImage = async (response) => {
     "$1data-svg-style",
   );
   const doc = new DOMParser().parseFromString(xml, "image/svg+xml");
+  if (
+    doc.querySelector(
+      'svg[data-card-error="true"] [data-testid="message"] tspan',
+    )?.textContent === "Este nombre de usuario no está en la lista blanca"
+  ) {
+    throw restricted;
+  }
   if (
     doc.doctype ||
     doc.documentElement.localName !== "svg" ||
@@ -185,12 +193,16 @@ const start = (catalog) => {
       get("downloadCard").download = `dev-readme-${kind}.svg`;
       publish(target);
       status("ready", "Actualizada");
-    } catch {
+    } catch (error) {
       if (controller === pending) {
         const hint =
-          kind === "wakatime"
-            ? "Comprueba que los tiempos de WakaTime sean públicos."
-            : "Comprueba los datos y vuelve a intentarlo.";
+          error === restricted
+            ? kind === "history" && values.compare_user
+              ? "Ambas cuentas deben estar autorizadas. Borra la segunda para comparar periodos."
+              : "Esta cuenta no está autorizada en este servidor."
+            : kind === "wakatime"
+              ? "Comprueba que los tiempos de WakaTime sean públicos."
+              : "Comprueba los datos y vuelve a intentarlo.";
         status(
           "error",
           `${objectUrl ? "Se conserva la tarjeta anterior." : "No se pudo cargar la tarjeta."} ${hint}`,
