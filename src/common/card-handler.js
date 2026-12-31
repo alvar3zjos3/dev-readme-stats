@@ -8,6 +8,7 @@ import { renderError } from "./render.js";
 import { sendCardError, sendSvg, setSvgHeaders } from "./response.js";
 
 const policies = {
+  history: CACHE_TTL.STATS_CARD,
   stats: CACHE_TTL.STATS_CARD,
   pin: CACHE_TTL.PIN_CARD,
   gist: CACHE_TTL.GIST_CARD,
@@ -45,6 +46,21 @@ export function cardHandler(card, render) {
     });
     if (!access.isPassed) {
       return access.result;
+    }
+    if (
+      card === "history" &&
+      "compare_user" in options &&
+      typeof options.compare_user === "string"
+    ) {
+      const peer = guardAccess({
+        res,
+        id: options.compare_user,
+        type: "username",
+        colors: options,
+      });
+      if (!peer.isPassed) {
+        return peer.result;
+      }
     }
     if (locale && !isLocaleAvailable(locale)) {
       res.setHeader("Cache-Control", "no-store");

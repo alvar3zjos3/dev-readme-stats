@@ -891,3 +891,87 @@ body:has(dialog[open]) {
     transition: none !important;
   }
 }
+
+#presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 18px 0 12px;
+}
+#presets button {
+  border: 1px solid #353539;
+  border-radius: 8px;
+  min-height: 36px;
+  font-size: 13px;
+}
+#presets button[aria-pressed="true"] {
+  background: #fafafa;
+  color: #111;
+  font-weight: 600;
+}
+#dates {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+#dates label {
+  font-size: 13px;
+  min-width: 0;
+}
+#dates input {
+  padding: 9px;
+  font-size: 14px;
+}
+#periodNote {
+  font-size: 12px;
+  margin: 10px 0;
+}
+#source [name="compare_user"] {
+  padding-left: 12px;
+}
+@media (max-width: 950px) {
+  #types {
+    gap: 0;
+    justify-content: space-between;
+  }
+  #types button {
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+@media (max-width: 720px) {
+  #types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding-bottom: 8px;
+  }
+  #types button {
+    font-size: 13px;
+    height: 42px;
+    flex-direction: row;
+    gap: 5px;
+    border-radius: 7px;
+  }
+  #types button[aria-pressed="true"] {
+    background: #242426;
+  }
+  #types button[aria-pressed="true"]::after {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  #types button {
+    font-size: 12px;
+    flex-direction: column;
+    height: 55px;
+  }
+  #dates {
+    grid-template-columns: 1fr;
+  }
+  #dates input {
+    font-size: 16px;
+  }
+}

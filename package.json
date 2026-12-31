@@ -1,6 +1,6 @@
 {
   "name": "dev-readme-stats",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Servicio de estadísticas para desarrolladores de GitHub. Genera tarjetas dinámicas con métricas de commits, repositorios y lenguajes para integrarlas en archivos README",
   "keywords": [
     "dev-readme-stats",

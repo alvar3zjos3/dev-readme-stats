@@ -118,6 +118,7 @@ assert.deepEqual(
 const examples = new Set();
 const routes = new Map([
   ["/api", "stats"],
+  ["/api/history", "history"],
   ["/api/top-langs", "top-langs"],
   ["/api/pin", "pin"],
   ["/api/gist", "gist"],
@@ -160,7 +161,7 @@ for (const [link] of [readme, gallery]
   examples.add(card);
   queries++;
 }
-assert.deepEqual(examples, new Set([...cards, "gist"]));
+assert.deepEqual(examples, new Set([...cards, "gist", "history"]));
 for (const file of readdirSync(".github/workflows").filter((file) =>
   /\.ya?ml$/.test(file),
 )) {

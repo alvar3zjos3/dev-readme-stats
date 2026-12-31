@@ -40,7 +40,7 @@ const guardAccess = ({ res, id, type, colors }) => {
   } else if (
     type === "username" &&
     !currentWhitelist &&
-    blacklist.includes(id)
+    blacklist.some((name) => name.toLowerCase() === id.toLowerCase())
   ) {
     message = BLACKLISTED_MESSAGE;
   }

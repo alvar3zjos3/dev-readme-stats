@@ -200,7 +200,13 @@ const checkEditor = async (base) => {
     themes,
   });
   await Promise.all(
-    ["/app.js", "/model.js", "/style.css", "/relieve.svg"].map(async (path) => {
+    [
+      "/app.js",
+      "/src/history/period.js",
+      "/model.js",
+      "/style.css",
+      "/relieve.svg",
+    ].map(async (path) => {
       const asset = await request(path);
       expect(asset.headers.get("content-type")).toMatch(
         /javascript|text\/css|image\/svg\+xml/,
@@ -238,7 +244,20 @@ describe("Express y motor SVG por HTTP", () => {
     mock.onPost("https://api.github.com/graphql").reply((config) => {
       const { query } = JSON.parse(config.data);
       let data;
-      if (query.includes("rateLimit")) {
+      if (query.includes("query History(")) {
+        const row = (date, contributionCount) => ({
+          contributionsCollection: {
+            contributionCalendar: {
+              totalContributions: contributionCount,
+              weeks: [{ contributionDays: [{ date, contributionCount }] }],
+            },
+          },
+        });
+        data = {
+          current: row("2024-03-01", 4),
+          reference: row("2024-02-29", 2),
+        };
+      } else if (query.includes("rateLimit")) {
         data = { rateLimit: { remaining: 20 } };
       } else if (query.includes("query gistInfo")) {
         data = {
@@ -336,6 +355,15 @@ describe("Express y motor SVG por HTTP", () => {
   test("sirve el editor compilado y su catálogo, sin exponer los archivos del servidor", async () => {
     await checkEditor(base);
     expect((await fetch(new URL("/package.json", base))).status).toBe(404);
+  });
+  test("compara dos días a ambos lados de febrero bisiesto", async () => {
+    const svg = await requestCard(
+      base,
+      "/api/history?username=dev&days=1&end_date=2024-03-01",
+    );
+    expect(svg).toContain("+100%");
+    expect(svg).toContain("2024-02-29");
+    validateSvg(svg);
   });
   test("protege las tarjetas de error antes de consultar al proveedor", () =>
     checkErrorHeaders(base));
@@ -527,6 +555,22 @@ if (process.env.VERCEL_PREVIEW_URL) {
   test(
     "despliegue de las cabeceras de seguridad",
     () => checkErrorHeaders(preview),
+    15000,
+  );
+  test.each(["tendencia", "barras"])(
+    "despliegue del historial %s",
+    async (layout) => {
+      const route =
+        "/api/history?username=alvar3zjos3&days=30&layout=" +
+        layout +
+        (layout === "barras" ? "&compare_user=octocat" : "");
+      const svg = await requestCard(preview, route);
+      validateSvg(svg);
+      expect(svg).toContain('data-layout="' + layout + '"');
+      expect(svg).toContain(
+        layout === "barras" ? "@octocat" : "Periodo anterior",
+      );
+    },
     15000,
   );
   test.each(designs)(

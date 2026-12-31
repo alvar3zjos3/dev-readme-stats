@@ -1,3 +1,4 @@
+import historyCard from "./api/history.js";
 import statsCard from "./api/index.js";
 import repoCard from "./api/pin.js";
 import langCard from "./api/top-langs.js";
@@ -14,6 +15,7 @@ const router = express.Router();
 
 router.get("/", statsCard);
 router.get("/status/up", status);
+router.get("/history", historyCard);
 router.get("/pin", repoCard);
 router.get("/top-langs", langCard);
 router.get("/wakatime", wakatimeCard);

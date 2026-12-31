@@ -38,6 +38,11 @@ for (const name of ["index.html", "style.css", "app.js", "model.js"]) {
     new URL(name, output),
   );
 }
+await mkdir(new URL("src/history/", output), { recursive: true });
+await copyFile(
+  new URL("../src/history/period.js", import.meta.url),
+  new URL("src/history/period.js", output),
+);
 const catalog = {
   version: metadata.version,
   locales: availableLocales,
