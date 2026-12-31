@@ -6,7 +6,7 @@ export const cards = {
     layouts: ["panel", "portada", "normal"],
   },
   history: {
-    name: "Historial",
+    name: "Informe",
     icon: "trend",
     layouts: ["tendencia", "barras"],
   },

@@ -205,7 +205,7 @@ const checkEditor = async (base) => {
       "/src/history/period.js",
       "/model.js",
       "/style.css",
-      "/relieve.svg",
+      "/ramas.svg",
     ].map(async (path) => {
       const asset = await request(path);
       expect(asset.headers.get("content-type")).toMatch(
@@ -245,18 +245,10 @@ describe("Express y motor SVG por HTTP", () => {
       const { query } = JSON.parse(config.data);
       let data;
       if (query.includes("query History(")) {
-        const row = (date, contributionCount) => ({
-          contributionsCollection: {
-            contributionCalendar: {
-              totalContributions: contributionCount,
-              weeks: [{ contributionDays: [{ date, contributionCount }] }],
-            },
-          },
+        const row = (commits) => ({
+          totals: { commits, prs: 3, reviews: 2, issues: 0 },
         });
-        data = {
-          current: row("2024-03-01", 4),
-          reference: row("2024-02-29", 2),
-        };
+        data = { current: row(4), reference: row(2) };
       } else if (query.includes("rateLimit")) {
         data = { rateLimit: { remaining: 20 } };
       } else if (query.includes("query gistInfo")) {
@@ -361,7 +353,7 @@ describe("Express y motor SVG por HTTP", () => {
       base,
       "/api/history?username=dev&days=1&end_date=2024-03-01",
     );
-    expect(svg).toContain("+100%");
+    expect(svg).toContain(">+2</text>");
     expect(svg).toContain("2024-02-29");
     validateSvg(svg);
   });
@@ -558,7 +550,7 @@ if (process.env.VERCEL_PREVIEW_URL) {
     15000,
   );
   test.each(["tendencia", "barras"])(
-    "despliegue del historial %s",
+    "despliegue del informe %s",
     async (layout) => {
       const route =
         "/api/history?username=alvar3zjos3&days=30&layout=" +
@@ -567,6 +559,10 @@ if (process.env.VERCEL_PREVIEW_URL) {
       const svg = await requestCard(preview, route);
       validateSvg(svg);
       expect(svg).toContain('data-layout="' + layout + '"');
+      for (const key of ["commits", "prs", "reviews", "issues"]) {
+        expect(svg).toContain(`data-testid="current-${key}"`);
+        expect(svg).toContain(`data-testid="reference-${key}"`);
+      }
       expect(svg).toContain(
         layout === "barras" ? "@octocat" : "Periodo anterior",
       );

@@ -22,7 +22,7 @@
 <p align="center">
   <a href="#-inicio-rápido">Inicio rápido</a> ·
   <a href="#-tarjeta-de-estadísticas-de-github">Estadísticas</a> ·
-  <a href="#historial">Historial</a> ·
+  <a href="#historial">Informe de desarrollo</a> ·
   <a href="#-tarjeta-de-lenguajes-principales">Lenguajes</a> ·
   <a href="#-tarjeta-wakatime">WakaTime</a> ·
   <a href="#-pins-de-repositorios-y-gists">Pins</a> ·
@@ -79,7 +79,7 @@
 
 ### Características principales
 
-- 🃏 **Seis tarjetas** para estadísticas, historial, lenguajes, WakaTime, repositorios y gists públicos.
+- 🃏 **Seis tarjetas** para estadísticas, informes de desarrollo, lenguajes, WakaTime, repositorios y gists públicos.
 - 🎨 **276 temas** con colores, degradados y opciones para modo claro y oscuro.
 - 🌍 **Español de forma predeterminada** y una [lista de idiomas](#idiomas-disponibles) para adaptar los títulos.
 - ⚙️ **Dos formas de mostrar tus datos**. Enlaza la API para recibir imágenes al renovarse la caché o guarda los SVG en tu repositorio con [GitHub Actions](#github-actions).
@@ -116,14 +116,14 @@ Cada vista previa enlaza con la API. En la [galería de temas](themes/README.md)
 
 <a id="historial"></a>
 
-## Historial de contribuciones
+## Informe de desarrollo
 
-[Configura el historial en el editor](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia). La línea continua muestra tu actividad y la discontinua muestra el periodo anterior. En barras, tu serie aparece a la izquierda de cada pareja.
+[Configura el informe en el editor](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia). Consulta cuántos commits, PR, revisiones de PR e incidencias registra GitHub en el periodo elegido. La tabla muestra los totales de cada métrica para el periodo principal (A), la referencia (B) y su diferencia (A − B).
 
-[![Historial de contribuciones de alvar3zjos3](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=30&layout=tendencia&theme=github_dark)](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia)
+[![Informe de desarrollo de alvar3zjos3](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=30&layout=tendencia&theme=github_dark)](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia)
 
 ```md
-![Mi historial](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=90&layout=barras&theme=nord)
+![Mi informe de desarrollo](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=90&layout=barras&theme=nord)
 ```
 
 | Parámetro | Uso |
@@ -137,7 +137,9 @@ Cada vista previa enlaza con la API. En la [galería de temas](themes/README.md)
 
 [Comparar dos perfiles](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&compare_user=octocat&days=90&layout=barras&theme=nord) · [Consultar un periodo cerrado](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=31&end_date=2025-12-31&layout=tendencia&theme=github_dark)
 
-La fuente es el calendario de contribuciones de GitHub. La tarjeta cuenta días con actividad y muestra la primera fecha del máximo diario. El cambio porcentual usa el total de referencia. Si es cero, muestra la diferencia absoluta en contribuciones. Para más de 30 días se representa la media diaria por grupo y se calcula el último grupo con sus días reales. Las cifras de resumen usan todos los días originales.
+**Evolución** (`tendencia`) divide A en un máximo de ocho tramos consecutivos y muestra la media diaria de cada tramo. Con un solo día aparece un punto. **Comparativa** (`barras`) representa los totales de A arriba y los de B debajo. Cada fila tiene su propia escala.
+
+Los totales proceden directamente de `contributionsCollection` de GitHub. Los PR y las incidencias se cuentan por creación, aunque ya estén cerrados. Una revisión de PR y un PR creado son métricas independientes. Las cifras reflejan las reglas de atribución de GitHub y no miden la productividad.
 
 Ambos intervalos deben empezar en 2008 o después. Las ediciones en GitHub y la caché pueden modificar un recuento histórico. La visibilidad depende de los permisos del token. En una instancia pública usa solo acceso a datos públicos. La tarjeta admite temas, colores de título, texto, fondo y borde, radio, `hide_border` y `disable_animations`. En la Action fijada usa `card: history` con las mismas opciones.
 
@@ -524,14 +526,14 @@ Si prefieres que el perfil muestre archivos guardados en Git, usa [Dev Readme St
 ```yaml
 - name: Generar mis estadísticas
   id: tarjeta
-  uses: alvar3zjos3/dev-readme-stats-action@929bc0d71e56822b1f059cfd88dc6840f7096bb1
+  uses: alvar3zjos3/dev-readme-stats-action@26565c90e68c066347206d5d327cc39e90ae7b57
   with:
     card: stats
     options: theme=radical&layout=panel
     path: profile/stats.svg
 ```
 
-El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/929bc0d71e56822b1f059cfd88dc6840f7096bb1/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
+El usuario predeterminado es el propietario del repositorio. La salida `steps.tarjeta.outputs.path` indica dónde se guardó el SVG. Consulta el [flujo completo de la Action](https://github.com/alvar3zjos3/dev-readme-stats-action/blob/26565c90e68c066347206d5d327cc39e90ae7b57/README.md#inicio-rápido) para conservar el artefacto. Una vez incorporado el archivo a la rama del perfil, usa `![Mis estadísticas](./profile/stats.svg)` en su README.
 
 <details>
 <summary>¿Usabas una imagen de la antigua carpeta de temas?</summary>

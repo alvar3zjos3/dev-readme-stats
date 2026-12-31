@@ -329,7 +329,7 @@ describe("Editor en el navegador", () => {
     await advance(5);
     expect(state()).toBe("ready");
   });
-  test("explora periodos, una fecha cerrada y otra cuenta desde el historial", async () => {
+  test("explora periodos, una fecha cerrada y otra cuenta desde el informe", async () => {
     await bootstrap();
     get("type-history").click();
     query("#presets button").click();
