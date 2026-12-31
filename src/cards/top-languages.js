@@ -897,6 +897,7 @@ const renderTopLanguages = (topLangs, options = {}) => {
   }
 
   const card = new Card({
+    font: options.font,
     customTitle: custom_title,
     defaultTitle: i18n.t("langcard.title"),
     width,

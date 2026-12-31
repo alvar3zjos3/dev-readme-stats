@@ -6,6 +6,7 @@ import { getCardColors } from "../common/color.js";
 import { CustomError } from "../common/error.js";
 import { kFormatter } from "../common/fmt.js";
 import { I18n } from "../common/I18n.js";
+import { metricSymbol } from "./symbols.js";
 import { icons, rankIcon } from "../common/icons.js";
 import { clampValue } from "../common/ops.js";
 import { flexLayout, measureText } from "../common/render.js";
@@ -408,9 +409,16 @@ const renderStatsCard = (stats, options = {}) => {
     };
   }
 
-  const visible = Object.entries(STATS)
-    .filter(([key]) => !hide.includes(key))
-    .map(([, stat]) => stat);
+  const keys = new Set([...(options.order ?? []), ...Object.keys(STATS)]);
+  const visible = [...keys]
+    .filter((key) => Object.hasOwn(STATS, key) && !hide.includes(key))
+    .map((key) => {
+      const stat = STATS[key];
+      return {
+        ...stat,
+        icon: metricSymbol(key, stat.icon, options.icon_style, iconColor),
+      };
+    });
 
   if (visible.length === 0 && hide_rank) {
     throw new CustomError(
@@ -545,6 +553,7 @@ const renderStatsCard = (stats, options = {}) => {
   );
 
   const card = new Card({
+    font: options.font,
     customTitle: custom_title,
     defaultTitle: title,
     width,

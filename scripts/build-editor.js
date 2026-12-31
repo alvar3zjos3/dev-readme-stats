@@ -30,7 +30,13 @@ const branches = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 145" 
 
 const output = new URL("../public/", import.meta.url);
 await mkdir(output, { recursive: true });
-for (const name of ["index.html", "style.css", "app.js", "model.js"]) {
+for (const name of [
+  "index.html",
+  "style.css",
+  "app.js",
+  "model.js",
+  "studio.js",
+]) {
   await copyFile(
     new URL(`../web/${name}`, import.meta.url),
     new URL(name, output),

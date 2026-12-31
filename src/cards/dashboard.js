@@ -53,7 +53,14 @@ export function dashboard({
   description,
 }) {
   const panel = options.layout === "panel";
-  const width = Math.max(500, options.card_width ?? (panel ? 590 : 560));
+  const cols = Math.max(
+    1,
+    Math.min(items.length, panel ? (options.columns ?? 2) : 1),
+  );
+  const width = Math.max(
+    cols === 3 ? 680 : 500,
+    options.card_width ?? (panel ? 590 : 560),
+  );
   const top = options.hide_title ? 14 : 56;
   const icons = options.show_icons !== false;
   const weight = options.text_bold === false ? 400 : 700;
@@ -63,7 +70,6 @@ export function dashboard({
     height;
   if (panel || !items.length) {
     const offset = options.hide_rank || !items.length ? 22 : 178;
-    const cols = items.length > 1 ? 2 : 1;
     const cell = (width - offset - 18) / cols;
     const step = Math.max(64, lead + 42);
     const rows = Math.ceil(items.length / cols);

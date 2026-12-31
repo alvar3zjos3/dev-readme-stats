@@ -975,3 +975,148 @@ body:has(dialog[open]) {
     font-size: 16px;
   }
 }
+
+.choices {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: var(--input);
+  border-radius: 12px;
+}
+.choices button {
+  min-height: 38px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.choices button:hover,
+#order button:hover:not(:disabled) {
+  background: #202023;
+  color: white;
+}
+.choices [aria-pressed="true"],
+.choices [aria-pressed="true"]:hover {
+  background: #303034;
+  box-shadow: inset 0 0 0 1px #505054;
+  color: white;
+}
+#fontPicker {
+  margin-top: 10px;
+}
+#fontPicker button {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 64px;
+}
+#fontPicker span {
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+#fontPicker [data-value="sans"] span {
+  font-family: Arial, sans-serif;
+}
+#fontPicker [data-value="serif"] span {
+  font-family: Georgia, serif;
+}
+#fontPicker [data-value="mono"] span {
+  font-family: monospace;
+}
+#composition,
+#colors,
+#chips,
+#columnPicker {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+}
+#order {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: metric;
+}
+#order li,
+#savedStyles > div,
+.paletteTools,
+.saveTheme {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+#order li {
+  border-top: 1px solid var(--line);
+  padding: 4px 0;
+  counter-increment: metric;
+}
+#order li:before {
+  content: counter(metric, decimal-leading-zero);
+  color: var(--muted);
+  font: 11px monospace;
+  margin-right: 4px;
+}
+#order span,
+#savedStyles button:first-child {
+  flex: 1;
+  text-align: left;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+}
+#order button {
+  width: 38px;
+  height: 38px;
+  font-size: 19px;
+  border-radius: 7px;
+}
+#order button:disabled {
+  opacity: 0.22;
+}
+.paletteTools label {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-size: 12px;
+  flex: 1;
+}
+.paletteTools button,
+.saveTheme button {
+  border-radius: 9px;
+  border: 1px solid #444448;
+  min-height: 42px;
+  padding: 6px 9px;
+  font-size: 13px;
+}
+.paletteTools button:last-child,
+.saveTheme button {
+  color: #111;
+  background: var(--bright);
+}
+#chips {
+  padding-block: 10px;
+  border-block: 1px solid var(--line);
+}
+#colors .saveTheme input {
+  margin: 0;
+  flex: 1;
+  width: 0;
+}
+#colors small:empty,
+#savedStyles:empty {
+  display: none;
+}
+#savedStyles button {
+  font-size: 13px;
+  min-height: 42px;
+}
+#savedStyles .swatch {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+#savedStyles > div {
+  border-top: 1px solid var(--line);
+}

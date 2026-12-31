@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { validateSvg } from "../src/common/svg.js";
 import { load } from "js-yaml";
-import { themes } from "../themes/index.js";
+import { pathToFileURL } from "node:url";
 
 const yaml = (file) => load(fs.readFileSync(file, "utf8"));
 const readme = fs.readFileSync("readme.md");
@@ -36,6 +36,12 @@ if (process.argv[2] === "--ref") {
       assert(Object.hasOwn(sampleStep.with, key));
     }
   }
+  // El ejemplo pertenece a la versión fijada, con su propio catálogo.
+  const { themes } = await import(
+    pathToFileURL(
+      path.join(producer, "node_modules/dev-readme-stats/themes/index.js"),
+    ).href
+  );
   const designs = {
     stats: "panel",
     history: "tendencia",

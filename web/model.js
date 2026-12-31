@@ -40,6 +40,27 @@ const extra = {
   discussions_started: "Debates iniciados",
   discussions_answered: "Debates respondidos",
 };
+export const metricLabels = {
+  stars: basic.stars,
+  commits: basic.commits,
+  prs: basic.prs,
+  prs_merged: extra.prs_merged,
+  prs_merged_percentage: extra.prs_merged_percentage,
+  reviews: extra.reviews,
+  issues: basic.issues,
+  discussions_started: extra.discussions_started,
+  discussions_answered: extra.discussions_answered,
+  contribs: basic.contribs,
+  followers: extra.followers,
+  repositories: extra.repositories,
+};
+export const fonts = {
+  "": "Original",
+  sans: "Sans",
+  serif: "Serif",
+  mono: "Mono",
+};
+export const iconStyles = { "": "Original", line: "Línea", badge: "Insignia" };
 const github = {
   name: "username",
   label: "Usuario de GitHub",
@@ -150,7 +171,7 @@ const contents = {
     select("display_format", "Medida", { "": "Tiempo", percent: "Porcentaje" }),
   ],
 };
-const palette = {
+export const palette = {
   bg_color: "Fondo",
   title_color: "Título",
   text_color: "Texto",
@@ -166,6 +187,14 @@ export const fieldsFor = (kind, catalog) => {
     style: [
       { name: "layout", options: cards[kind].layouts },
       { name: "theme", options: Object.keys(catalog.themes) },
+      { name: "font", options: fonts },
+      ...(kind === "stats"
+        ? [
+            { name: "icon_style", options: iconStyles },
+            { name: "columns", options: ["1", "2", "3"] },
+            { name: "order", type: "order" },
+          ]
+        : []),
     ],
     content: [
       ...(title
@@ -270,6 +299,19 @@ export const readLink = (hash, catalog) => {
       continue;
     }
     if (type === "color" && !/^[\da-f]{6}$/i.test(value)) {
+      continue;
+    }
+    if (name === "columns" && values.layout !== "panel") {
+      continue;
+    }
+    if (name === "order") {
+      const ids = value.split(",");
+      if (
+        ids.every((id) => Object.hasOwn(metricLabels, id)) &&
+        new Set(ids).size === ids.length
+      ) {
+        values.order = value;
+      }
       continue;
     }
     values[name] = items
