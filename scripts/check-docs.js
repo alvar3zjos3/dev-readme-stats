@@ -143,6 +143,10 @@ for (const [link] of [readme, gallery]
     searchParams.size,
     `Parámetro duplicado: ${link}`,
   );
+  if (card === "history" && query.v !== undefined) {
+    assert.match(query.v, /^\d+\.\d+\.\d+$/);
+    delete query.v;
+  }
   assert(validOptions(card, query), `Ejemplo no válido: ${link}`);
   if (card === "gist") {
     assert.match(query.id, /^[a-f0-9]+$/i);

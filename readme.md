@@ -120,10 +120,10 @@ Cada vista previa enlaza con la API. En la [galería de temas](themes/README.md)
 
 [Configura el informe en el editor](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia). Consulta cuántos commits, PR, revisiones de PR e incidencias registra GitHub en el periodo elegido. La tabla muestra los totales de cada métrica para el periodo principal (A), la referencia (B) y su diferencia (A − B).
 
-[![Informe de desarrollo de alvar3zjos3](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=30&layout=tendencia&theme=github_dark)](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia)
+[![Informe de desarrollo de alvar3zjos3](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=30&layout=tendencia&theme=github_dark&v=1.7.0)](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia)
 
 ```md
-![Mi informe de desarrollo](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=90&layout=barras&theme=nord)
+![Mi informe de desarrollo](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=90&layout=barras&theme=nord&v=1.7.0)
 ```
 
 | Parámetro | Uso |
@@ -137,7 +137,9 @@ Cada vista previa enlaza con la API. En la [galería de temas](themes/README.md)
 
 [Comparar dos periodos de 90 días](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=90&layout=barras&theme=nord) · [Consultar un periodo cerrado](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=31&end_date=2025-12-31&layout=tendencia&theme=github_dark)
 
-**Comparación entre cuentas.** El servidor público limita las cuentas que puede consultar. Para comparar dos perfiles, usa una instancia que autorice ambos nombres en `WHITELIST` o la Action con acceso a ambas cuentas. Deja vacío el segundo usuario para comparar periodos.
+[Comparar dos cuentas en las mismas fechas](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&compare_user=octocat&days=90&layout=barras&theme=nord). Si tu instancia usa `WHITELIST`, ambas cuentas deben estar autorizadas. Deja vacío el segundo usuario para comparar periodos.
+
+El editor añade `v` a la URL de la imagen para distinguir formatos en la caché. Los enlaces anteriores siguen funcionando. En la Action se omite este parámetro HTTP.
 
 **Evolución** (`tendencia`) divide A en un máximo de ocho tramos consecutivos y muestra la media diaria de cada tramo. Con un solo día aparece un punto. **Comparativa** (`barras`) representa los totales de A arriba y los de B debajo. Cada fila tiene su propia escala.
 

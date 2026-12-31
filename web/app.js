@@ -100,7 +100,7 @@ const status = (state, text) => {
 };
 
 const restricted = new Error("Cuenta no autorizada");
-const checkedImage = async (response) => {
+const checkedImage = async (response, card) => {
   if (
     !response.ok ||
     !response.headers.get("content-type")?.startsWith("image/svg+xml")
@@ -132,7 +132,13 @@ const checkedImage = async (response) => {
     doc.querySelector(
       "[data-card-error],parsererror,script,foreignObject,[href],[onload],[onerror]",
     ) ||
-    !doc.querySelector('g[data-testid="main-card-body"]')
+    !doc.querySelector('g[data-testid="main-card-body"]') ||
+    (card === "history" &&
+      ["commits", "prs", "reviews", "issues"].some(
+        (key) =>
+          !doc.querySelector(`[data-testid="current-${key}"]`) ||
+          !doc.querySelector(`[data-testid="reference-${key}"]`),
+      ))
   ) {
     throw new Error();
   }
@@ -171,11 +177,13 @@ const start = (catalog) => {
   const request = async (target, controller) => {
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
+      const card = kind;
       const response = await fetch(target.path, {
+        cache: "no-cache",
         signal: controller.signal,
         redirect: "error",
       });
-      const blob = await checkedImage(response);
+      const blob = await checkedImage(response, card);
       if (controller !== pending) {
         return;
       }
@@ -241,7 +249,7 @@ const start = (catalog) => {
       );
       return;
     }
-    const target = links(kind, values, location.origin);
+    const target = links(kind, values, location.origin, catalog.version);
     status("loading", "Actualizando…");
     timer = setTimeout(() => {
       pending = new AbortController();
