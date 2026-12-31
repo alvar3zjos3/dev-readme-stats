@@ -108,6 +108,18 @@ test.each([
 
 const svg =
   '<svg xmlns="http://www.w3.org/2000/svg"><style>.card {fill: red}</style><g data-testid="main-card-body" style="fill: red"/></svg>';
+const report = svg.replace(
+  "/></svg>",
+  ">" +
+    ["current", "reference"]
+      .flatMap((prefix) =>
+        ["commits", "prs", "reviews", "issues"].map(
+          (key) => `<text data-testid="${prefix}-${key}">1</text>`,
+        ),
+      )
+      .join("") +
+    "</g></svg>",
+);
 const image = (xml = svg, type = "image/svg+xml") => ({
   ok: true,
   headers: { get: () => type },
@@ -147,7 +159,9 @@ describe("Editor en el navegador", () => {
     send = jest
       .fn()
       .mockResolvedValueOnce({ ok: true, json: async () => catalog })
-      .mockResolvedValue(image());
+      .mockImplementation((path) =>
+        Promise.resolve(image(path.startsWith("/api/history?") ? report : svg)),
+      );
     globalThis.fetch = send;
     write = jest.fn().mockResolvedValue();
     Object.defineProperty(navigator, "clipboard", {
@@ -354,6 +368,38 @@ describe("Editor en el navegador", () => {
     expect(state()).toBe("ready");
     expect(get("snippet").value).not.toContain("compare_user");
   });
+  test("revalida 30 → 90 → 30 y separa el formato de los ajustes del enlace", async () => {
+    await bootstrap();
+    get("type-history").click();
+    for (const days of ["30", "90", "30"]) {
+      if (query('[name="days"]').value !== days) {
+        query(`#presets button[value="${days}"]`).click();
+      }
+      await advance(450);
+      const [path, options] = send.mock.calls.at(-1);
+      expect(options.cache).toBe("no-cache");
+      expect(path).toContain("&days=" + days);
+      expect(path).toContain("&v=1.7.0");
+      expect(get("snippet").value).toContain(location.origin + path);
+      get("share").click();
+      expect(write.mock.calls.at(-1)[0]).not.toContain("&v=");
+    }
+  });
+  test.each([svg, report.replace("reference-prs", "otro")])(
+    "no publica el historial anterior ni un informe incompleto %#",
+    async (xml) => {
+      await bootstrap();
+      send.mockResolvedValueOnce(image(xml));
+      get("type-history").click();
+      await advance(450);
+      expect(state()).toBe("error");
+      expect(get("downloadCard").hidden).toBe(true);
+      expect(get("copyCode").disabled).toBe(true);
+      get("retry").click();
+      await advance(450);
+      expect(state()).toBe("ready");
+    },
+  );
   test("explora periodos, una fecha cerrada y otra cuenta desde el informe", async () => {
     await bootstrap();
     get("type-history").click();

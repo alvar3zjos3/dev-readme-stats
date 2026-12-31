@@ -334,7 +334,7 @@ export const validation = (fields, values) => {
   return "";
 };
 
-export const links = (kind, values, origin) => {
+export const links = (kind, values, origin, version) => {
   const params = new URLSearchParams();
   for (const [name, value] of Object.entries(values)) {
     if (value && !(name === "locale" && value === "es")) {
@@ -342,6 +342,11 @@ export const links = (kind, values, origin) => {
     }
   }
   const route = kind === "stats" ? "/api" : `/api/${kind}`;
+  const edit = `${origin}/#card=${kind}&${params}`;
+  // La versión distingue formatos de SVG en la caché HTTP. No es un ajuste editable.
+  if (kind === "history" && version) {
+    params.set("v", version);
+  }
   const path = `${route}?${params}`;
   const url = origin + path;
   const label =
@@ -355,6 +360,6 @@ export const links = (kind, values, origin) => {
     label,
     markdown: `![${label}](${url})`,
     html: `<img src="${url.replaceAll("&", "&amp;")}" alt="${label}" />`,
-    edit: `${origin}/#card=${kind}&${params}`,
+    edit,
   };
 };
