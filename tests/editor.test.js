@@ -372,8 +372,9 @@ describe("Editor en el navegador", () => {
     await bootstrap();
     get("type-history").click();
     for (const days of ["30", "90", "30"]) {
-      if (query('[name="days"]').value !== days)
-        {query(`#presets button[value="${days}"]`).click();}
+      if (query('[name="days"]').value !== days) {
+        query(`#presets button[value="${days}"]`).click();
+      }
       await advance(450);
       const [path, options] = send.mock.calls.at(-1);
       expect(options.cache).toBe("no-cache");
