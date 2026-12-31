@@ -329,6 +329,31 @@ describe("Editor en el navegador", () => {
     await advance(5);
     expect(state()).toBe("ready");
   });
+  test("explica el acceso restringido y recupera la comparación por periodos", async () => {
+    const denied = image(
+      '<svg xmlns="http://www.w3.org/2000/svg" data-card-error="true"><text data-testid="message"><tspan>Este nombre de usuario no est&#225; en la lista blanca</tspan><tspan>Texto externo</tspan></text></svg>',
+    );
+    await bootstrap();
+    send.mockResolvedValueOnce(denied);
+    input(query('[name="username"]'), "octocat");
+    await advance(450);
+    expect(get("state").textContent).toContain("no está autorizada");
+    input(query('[name="username"]'), "alvar3zjos3");
+    get("type-history").click();
+    await advance(450);
+    send.mockResolvedValueOnce(denied);
+    input(query('[name="compare_user"]'), "octocat");
+    await advance(450);
+    expect(state()).toBe("error");
+    expect(get("state").textContent).toContain("Borra la segunda");
+    expect(get("state").textContent).not.toContain("Texto externo");
+    expect(get("copyCode").disabled).toBe(true);
+    expect(get("image").hidden).toBe(false);
+    input(query('[name="compare_user"]'), "");
+    await advance(450);
+    expect(state()).toBe("ready");
+    expect(get("snippet").value).not.toContain("compare_user");
+  });
   test("explora periodos, una fecha cerrada y otra cuenta desde el informe", async () => {
     await bootstrap();
     get("type-history").click();

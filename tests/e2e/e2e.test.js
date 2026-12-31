@@ -155,13 +155,17 @@ const designs = [
   layout,
   cases.find(([name]) => name === card)[1] + "&layout=" + layout,
 ]);
-const requestCard = async (base, route) => {
+const requestSvg = async (base, route) => {
   const response = await fetch(new URL(route, base), {
     redirect: "error",
     signal: AbortSignal.timeout(10000),
   });
   expect(response.status).toBe(200);
   expect(response.headers.get("content-type")).toMatch(/^image\/svg\+xml/);
+  return response;
+};
+const requestCard = async (base, route) => {
+  const response = await requestSvg(base, route);
   const svg = await response.text();
   expect(svg).toContain('data-testid="main-card-body"');
   expect(svg).not.toContain("data-card-error");
@@ -553,9 +557,7 @@ if (process.env.VERCEL_PREVIEW_URL) {
     "despliegue del informe %s",
     async (layout) => {
       const route =
-        "/api/history?username=alvar3zjos3&days=30&layout=" +
-        layout +
-        (layout === "barras" ? "&compare_user=octocat" : "");
+        "/api/history?username=alvar3zjos3&days=30&layout=" + layout;
       const svg = await requestCard(preview, route);
       validateSvg(svg);
       expect(svg).toContain('data-layout="' + layout + '"');
@@ -563,12 +565,35 @@ if (process.env.VERCEL_PREVIEW_URL) {
         expect(svg).toContain(`data-testid="current-${key}"`);
         expect(svg).toContain(`data-testid="reference-${key}"`);
       }
-      expect(svg).toContain(
-        layout === "barras" ? "@octocat" : "Periodo anterior",
-      );
+      expect(svg).toContain("Periodo anterior");
     },
     15000,
   );
+  test("la referencia respeta los mismos permisos que la cuenta principal", async () => {
+    const route =
+      "/api/history?username=alvar3zjos3&days=30&layout=barras&compare_user=octocat";
+    const peer = await requestSvg(
+      preview,
+      "/api/history?username=octocat&days=30",
+    );
+    const xml = await peer.text();
+    const denied = "Este nombre de usuario no est&#225; en la lista blanca";
+    if (xml.includes(denied)) {
+      for (const response of [peer, await requestSvg(preview, route)]) {
+        expect(response.headers.get("cache-control")).toContain("no-store");
+        const body = response === peer ? xml : await response.text();
+        expect(body).toContain('data-card-error="true"');
+        expect(body).toContain(denied);
+        expect(body).not.toContain('data-testid="main-card-body"');
+      }
+    } else {
+      validateSvg(xml);
+      const svg = await requestCard(preview, route);
+      validateSvg(svg);
+      expect(svg).toContain("@octocat");
+      expect(svg).toContain('data-testid="reference-reviews"');
+    }
+  }, 30000);
   test.each(designs)(
     "despliegue del diseño %s",
     async (layout, route) => {

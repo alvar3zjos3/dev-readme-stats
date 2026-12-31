@@ -135,7 +135,9 @@ Cada vista previa enlaza con la API. En la [galería de temas](themes/README.md)
 | `layout` | `tendencia` (líneas) o `barras`. |
 | `locale` | Español por defecto. Usa `en` para inglés. |
 
-[Comparar dos perfiles](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&compare_user=octocat&days=90&layout=barras&theme=nord) · [Consultar un periodo cerrado](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=31&end_date=2025-12-31&layout=tendencia&theme=github_dark)
+[Comparar dos periodos de 90 días](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=90&layout=barras&theme=nord) · [Consultar un periodo cerrado](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=31&end_date=2025-12-31&layout=tendencia&theme=github_dark)
+
+**Comparación entre cuentas.** El servidor público limita las cuentas que puede consultar. Para comparar dos perfiles, usa una instancia que autorice ambos nombres en `WHITELIST` o la Action con acceso a ambas cuentas. Deja vacío el segundo usuario para comparar periodos.
 
 **Evolución** (`tendencia`) divide A en un máximo de ocho tramos consecutivos y muestra la media diaria de cada tramo. Con un solo día aparece un punto. **Comparativa** (`barras`) representa los totales de A arriba y los de B debajo. Cada fila tiene su propia escala.
 
