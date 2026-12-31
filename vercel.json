@@ -5,10 +5,25 @@
       "maxDuration": 10
     }
   },
-  "redirects": [
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "headers": [
     {
-      "source": "/",
-      "destination": "https://github.com/alvar3zjos3/dev-readme-stats"
+      "source": "/(index.html)?",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
     }
   ]
 }

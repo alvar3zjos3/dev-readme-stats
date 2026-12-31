@@ -4,7 +4,8 @@
 .vscode
 benchmarks
 coverage
-scripts
+scripts/*
+!scripts/build-editor.js
 tests
 .env
 .env.*

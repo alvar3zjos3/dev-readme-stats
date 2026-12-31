@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Editor de tarjetas de GitHub · Dev Readme Stats</title>
+    <meta
+      name="description"
+      content="Crea tarjetas SVG con estadísticas de GitHub, lenguajes, repositorios, gists y WakaTime. Personaliza el diseño y copia el código para tu README."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath stroke='white' stroke-width='5' d='M8 25V15M16 25V6M24 25V11'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="preload" href="/catalog.json" as="fetch" crossorigin />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <symbol id="chart" viewBox="0 0 24 24">
+        <path d="M4 20V10m8 10V4m8 16v-6" stroke-width="3" />
+      </symbol>
+      <symbol id="code" viewBox="0 0 24 24">
+        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+      </symbol>
+      <symbol id="repo" viewBox="0 0 24 24">
+        <path
+          d="M5 19V6a3 3 0 0 1 3-3h12v13H8a3 3 0 0 0 0 6h2m10-6v6h-3M9 7h6"
+        />
+      </symbol>
+      <symbol id="file" viewBox="0 0 24 24">
+        <path d="M13 2H5v20h14V8zm0 0v6h6M9 12h6m-6 4h4" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+      <symbol id="up" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 6v15" />
+      </symbol>
+      <symbol id="adjust" viewBox="0 0 24 24">
+        <path d="M3 7h4m5 0h9M3 17h9m5 0h4" />
+        <circle cx="9.5" cy="7" r="2.5" />
+        <circle cx="14.5" cy="17" r="2.5" />
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24">
+        <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" />
+      </symbol>
+      <symbol id="eye" viewBox="0 0 24 24">
+        <path d="M2 12Q12 -4 22 12 12 28 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+      </symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M15 5V3H4a1 1 0 0 0-1 1v11h2" />
+      </symbol>
+      <symbol id="chain" viewBox="0 0 24 24">
+        <path
+          d="m9 15 6-6m-4-1 3-3a4.25 4.25 0 0 1 6 6l-3 3m-4 2-3 3a4.25 4.25 0 0 1-6-6l3-3"
+        />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </symbol>
+      <symbol id="tick" viewBox="0 0 24 24">
+        <path d="m5 12 5 5L20 6" stroke-width="3" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
+        />
+      </symbol>
+      <symbol id="user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21a8 7 0 0 1 16 0" />
+      </symbol>
+      <symbol id="palette" viewBox="0 0 24 24">
+        <path d="M12 22A10 10 0 1 1 22 12c0 6-9 0-8 6q.8 4-2 4Z" />
+        <path stroke-width="3" d="M7 10h0m5-4h0m5 4h0" />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="filter" viewBox="0 0 24 24">
+        <path d="M2 5h20l-8 9v5l-4 2v-7Z" />
+      </symbol>
+      <symbol id="tiles" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M3 10h18m-10 0v11" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="/"
+          ><svg aria-hidden="true" viewBox="0 0 32 32">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M1 27V12l8-5v20zm11 0V6l8-5v26zm11 0V15l8-5v17z"
+            /></svg
+          >Dev Readme Stats</a
+        >
+        <nav aria-label="Recursos">
+          <a
+            class="guide"
+            href="https://github.com/alvar3zjos3/dev-readme-stats#-inicio-rápido"
+            target="_blank"
+            rel="noopener"
+            ><svg><use href="#book" /></svg>Guía</a
+          >
+          <a
+            class="github"
+            href="https://github.com/alvar3zjos3/dev-readme-stats"
+            target="_blank"
+            rel="noopener"
+            >GitHub<svg><use href="#up" /></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero">
+        <h1>Editor de tarjetas</h1>
+        <p>Personaliza tus estadísticas de GitHub para tu README.</p>
+      </div>
+      <noscript
+        >Activa JavaScript para personalizar tu tarjeta o consulta la
+        guía.</noscript
+      >
+      <div id="types" role="group" aria-label="Tipo de tarjeta"></div>
+      <div class="workspace">
+        <section class="panel controls">
+          <div class="row heading">
+            <h2>
+              <svg><use href="#adjust" /></svg>Personalizar
+            </h2>
+            <button id="resetCard">
+              <svg><use href="#reset" /></svg>Restablecer
+            </button>
+          </div>
+          <form novalidate id="settings">
+            <div id="source"></div>
+            <fieldset>
+              <legend>Diseño</legend>
+              <div id="layouts"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Tema <span id="currentTheme"></span></legend>
+              <button type="button" class="all" id="browse">
+                Ver todos <svg><use href="#up" /></svg>
+              </button>
+              <div id="swatches"></div>
+            </fieldset>
+            <div id="options"></div>
+          </form>
+          <div class="shortcuts">
+            <button id="jump" class="primary">
+              <svg><use href="#eye" /></svg>Ver tarjeta</button
+            ><button id="toCode">
+              <svg><use href="#code" /></svg>Ver código
+            </button>
+          </div>
+        </section>
+        <section class="panel preview" id="preview">
+          <div class="row heading">
+            <h2>
+              <svg><use href="#eye" /></svg>Vista previa
+            </h2>
+            <div class="tools">
+              <button
+                id="light"
+                title="Fondo claro"
+                aria-label="Fondo claro"
+                aria-pressed="false"
+              >
+                <svg><use href="#sun" /></svg>
+              </button>
+              <button
+                id="expandCard"
+                title="Ampliar tarjeta"
+                aria-label="Ampliar tarjeta"
+                disabled
+              >
+                <svg><use href="#expand" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="corners"></div>
+            <img id="image" alt="" hidden />
+          </div>
+          <div class="row status">
+            <span id="state" role="status" data-state="loading"
+              >Cargando editor…</span
+            >
+            <button id="retry" hidden>Reintentar</button>
+            <a id="downloadCard" hidden
+              ><svg><use href="#download" /></svg>Descargar SVG</a
+            >
+          </div>
+        </section>
+        <section class="panel export">
+          <div class="row heading">
+            <h2>
+              <svg><use href="#code" /></svg>Añadir al README
+            </h2>
+            <div class="formats" role="group" aria-label="Formato">
+              <button data-format="markdown" aria-pressed="true">
+                Markdown
+              </button>
+              <button data-format="html" aria-pressed="false">HTML</button>
+              <button data-format="url" aria-pressed="false">URL</button>
+            </div>
+          </div>
+          <textarea
+            aria-label="Código para el README"
+            spellcheck="false"
+            id="snippet"
+            rows="3"
+            readonly
+            placeholder="El código aparecerá cuando la tarjeta esté lista."
+          ></textarea>
+          <div class="row actions">
+            <button id="share" disabled>
+              <svg><use href="#chain" /></svg>Copiar enlace editable
+            </button>
+            <button class="primary" id="copyCode" disabled>
+              <svg><use href="#copy" /></svg>Copiar código
+            </button>
+          </div>
+          <p role="status" id="notice"></p>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap row">
+      <span>Dev Readme Stats <a id="version"></a></span
+      ><a
+        href="https://github.com/alvar3zjos3/dev-readme-stats/issues/new/choose"
+        target="_blank"
+        rel="noopener"
+        >Informar de un problema<svg><use href="#up" /></svg
+      ></a>
+    </footer>
+    <dialog id="picker" aria-labelledby="pickTitle">
+      <div class="row">
+        <h2 id="pickTitle">Explorar temas</h2>
+        <button aria-label="Cerrar temas">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <input
+        type="search"
+        id="search"
+        placeholder="Buscar por nombre…"
+        aria-label="Buscar temas"
+        autocomplete="off"
+        autofocus
+      />
+      <p id="count" role="status"></p>
+      <div id="themes"></div>
+    </dialog>
+    <dialog id="large" aria-label="Tarjeta ampliada">
+      <button aria-label="Cerrar ampliación">
+        <svg><use href="#close" /></svg>
+      </button>
+      <div class="stage"><img id="zoom" alt="" /></div>
+    </dialog>
+  </body>
+</html>
