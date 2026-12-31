@@ -1,115 +1,107 @@
 // @ts-check
 import { canvas, fit } from "../cards/canvas.js";
 import { getCardColors } from "../common/color.js";
+import { metrics } from "./data.js";
 
-/** @typedef {Awaited<ReturnType<typeof import("./data.js").fetchHistory>>} History */
+/** @typedef {Awaited<ReturnType<typeof import("./data.js").fetchHistory>>} Report */
 /** @typedef {Partial<import("../cards/types.js").CommonOptions>&{layout?:"tendencia"|"barras"}} Style */
 
 /**
- * @param {number[]} counts Contribuciones diarias.
- * @param {number} size Días de cada grupo.
- * @returns {number[]} Media diaria de cada grupo.
+ * @param {number[]} values Medias diarias de cada tramo.
+ * @param {string} ink Color del tema.
+ * @returns {string} Serie con escala propia por métrica.
  */
-const buckets = (counts, size) => {
-  const averages = [];
-  for (let i = 0; i < counts.length; i += size) {
-    const chunk = counts.slice(i, i + size);
-    averages.push(chunk.reduce((a, b) => a + b, 0) / chunk.length);
-  }
-  return averages;
+const spark = (values, ink) => {
+  const max = Math.max(...values) || 1;
+  const points = values.map((n, i) => [
+    values.length === 1 ? 68 : (136 * i) / (values.length - 1),
+    24 - (22 * n) / max,
+  ]);
+  const line = points
+    .map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`)
+    .join("L");
+  const [x, y] = points[points.length - 1];
+  return `<path class="rule" d="M0 24h136"/><path d="M${line}" class="trace" pathLength="100" stroke-dasharray="100" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="3" fill="${ink}"/>`;
 };
 
 /**
- * @param {History} data Ambos calendarios validados.
+ * @param {Report} data Dos perfiles o dos intervalos del mismo perfil.
  * @param {Style} options Diseño y paleta.
- * @returns {string} Imagen SVG.
+ * @returns {string} Informe de desarrollo en SVG.
  */
 export const renderHistory = (data, options = {}) => {
-  const { login, peer, days, current, reference } = data;
+  const { login, peer, primary, baseline, current, reference, trend } = data;
   const { layout = "tendencia", locale = "es" } = options;
-  const en = locale === "en";
+  const en = locale === "en",
+    bars = layout === "barras";
   const colors = getCardColors(options);
-  const a = colors.titleColor,
-    b = colors.textColor;
-  const size = Math.ceil(days / 30);
-  const first = buckets(current.counts, size),
-    second = buckets(reference.counts, size);
-  const max = Math.max(1, ...first, ...second);
-  const step = 560 / first.length;
-  const diff = current.total - reference.total;
-  const sign = diff > 0 ? "+" : "";
-  const change = reference.total
-    ? `${sign}${((100 * diff) / reference.total).toLocaleString(locale, { maximumFractionDigits: 1 })}%`
-    : `${sign}${diff}`;
-  const title = en ? "Contribution history" : "Historial de contribuciones";
-  const interval =
-    size === 1
-      ? en
-        ? "Daily"
-        : "Por día"
+  const ink = colors.titleColor;
+  const title = en ? "Development report" : "Informe de desarrollo";
+  const names = en
+    ? ["Commits", "PRs opened", "PR reviews", "Issues opened"]
+    : ["Commits", "PR creados", "Revisiones de PR", "Incidencias creadas"];
+  const who =
+    current.start === reference.start
+      ? "@" + peer
       : en
-        ? `Daily mean / ${size}d`
-        : `Media diaria / ${size} d`;
-  const active = en ? "Active days" : "Días activos",
-    best = en ? "Daily peak" : "Máximo diario";
-  const labels = [current, reference].map((row, i) => {
-    const who =
-      i === 0
-        ? "@" + login
-        : current.start === reference.start
-          ? "@" + peer
-          : en
-            ? "Previous period"
-            : "Periodo anterior";
-    const dates = `${row.start} – ${row.end}`;
-    const peak = row.peak ? `${row.peak} · ${row.peakDate}` : "—";
-    const summary = `${who}, ${dates}, ${row.total}. ${active} ${row.active}/${days}. ${best} ${peak}.`;
-    const x = i === 0 ? 26 : 326;
+        ? "Previous period"
+        : "Periodo anterior";
+  const profiles = [current, reference].map(({ start, end }, i) => {
+    const name = i ? who : "@" + login;
     return {
-      summary,
-      svg: `<g transform="translate(${x} 0)">
-      <path d="M0 68h19" stroke="${i === 0 ? a : b}" stroke-width="3" ${i ? 'stroke-dasharray="5 3"' : ""}/>
-      <text x="27" y="72" font-size="14" font-weight="600">${fit(who, 14, 231)}</text>
-      <text x="0" y="92" class="mono quiet" font-size="12">${dates}</text>
-      <text x="0" y="128" class="${i ? "" : "heading"}" font-size="${row.total > 999999999 ? 24 : 32}" font-weight="700" data-testid="${i ? "reference" : "current"}-total">${row.total}</text>
-      <text y="284" font-size="13">${active} · ${row.active} / ${days}</text>
-      <text y="305" font-size="12" class="quiet">${best} · ${peak}</text>
-    </g>`,
+      text: `${name}, ${start} – ${end}`,
+      svg: `<g transform="translate(${i ? 351 : 24} 0)">
+ <rect x="0" y="52" width="21" height="21" rx="5" fill="${i ? colors.textColor : ink}" opacity=".17"/>
+ <text x="6" y="67" font-weight="700" font-size="12">${i ? "B" : "A"}</text>
+ <text x="30" y="67" font-weight="600" font-size="15">${fit(name, 15, 262)}</text>
+ <text x="0" y="93" class="mono quiet" font-size="13">${start} – ${end}</text></g>`,
     };
   });
-  const plots = [second, first].map((values, index) => {
-    const ink = index ? a : b;
-    const points = values.map((n, i) => ({
-      x: 30 + step * (i + 0.5),
-      y: 224 - (74 * n) / max,
-    }));
-    if (layout === "barras") {
-      const width = Math.min(24, step * 0.36);
-      return `<g class="reveal" fill="${ink}" opacity="${index ? 1 : 0.55}">${points.map(({ x, y }) => `<rect x="${x + (index ? -width - 1 : 1)}" y="${y}" width="${width}" height="${224 - y}" rx="2"/>`).join("")}</g>`;
-    }
-    const line = points
-      .map(({ x, y }) => `${x.toFixed(2)} ${y.toFixed(2)}`)
-      .join("L");
-    const last = points[points.length - 1];
-    return `<g stroke="${ink}" stroke-linejoin="round">
-      ${index ? `<path d="M${points[0].x} 224L${line}V224Z" stroke="none" fill="${ink}" opacity=".11"/>` : ""}
-      <path d="M${line}" stroke-width="${index ? 2.8 : 2}" ${index ? 'class="trace" pathLength="100" stroke-dasharray="100"' : 'stroke-dasharray="5 4" opacity=".72"'}/>
-      <circle cx="${last.x}" cy="${last.y}" r="${index ? 3 : 4}" fill="${ink}"/>
-    </g>`;
+  const rows = metrics.map((key, i) => {
+    const n = primary[key],
+      ref = baseline[key],
+      delta = n - ref;
+    const signed = delta > 0 ? "+" + delta : String(delta);
+    const max = Math.max(1, n, ref);
+    const visual = bars
+      ? `<g class="reveal"><rect width="${(136 * n) / max}" height="7" y="2" rx="3" fill="${ink}"/><rect width="${(136 * ref) / max}" height="7" y="15" rx="3" fill="${colors.textColor}" opacity=".68"/></g>`
+      : spark(
+          trend.map((t) => t[key]),
+          ink,
+        );
+    return {
+      text: `${names[i]} A ${n}, B ${ref}, Δ ${signed}`,
+      svg: `<g transform="translate(24 ${148 + 45 * i})">
+ <path class="rule" d="M0 0h624"/>
+ <text y="28" font-size="14">${names[i]}</text>
+ <g transform="translate(165 10)">${visual}</g>
+ <g text-anchor="end" class="mono" font-size="${max > 9999999 ? 12 : 16}">
+ <text x="406" y="28" class="heading" data-testid="current-${key}">${n}</text>
+ <text x="515" y="28" data-testid="reference-${key}">${ref}</text>
+ <text x="624" y="28" class="quiet">${signed}</text></g></g>`,
+    };
   });
-  const body = `<text class="heading" x="26" y="32" font-size="18">${title}</text>
-  <text x="594" y="32" text-anchor="end" font-weight="700" font-size="15">${change}</text>
-  <path class="rule" d="M26 48H594M306 60V130M26 150H594M26 187H594M26 224H594M26 260H594M306 272V306"/>
-  ${labels.map((item) => item.svg).join("")}${plots.join("")}
-  <g font-size="11" class="quiet mono"><text x="26" y="244">${current.start}</text><text x="310" text-anchor="middle" y="244">${interval} · UTC</text><text x="594" text-anchor="end" y="244">${current.end}</text></g>`;
-  const description = `${labels.map((item) => item.summary).join(" ")} ${en ? "Change" : "Cambio"} ${change}. ${interval} (UTC).`;
+  const header = bars
+    ? en
+      ? "A / B by metric"
+      : "A / B por métrica"
+    : en
+      ? "A · daily mean"
+      : "A · media diaria";
+  const body = `<text class="heading" x="24" y="32" font-size="19">${title}</text>
+ <text x="648" y="31" class="mono quiet" text-anchor="end" font-size="13">${data.days} d · UTC</text>
+ ${profiles.map((p) => p.svg).join("")}
+ <rect x="16" y="110" width="640" height="33" rx="6" fill="${ink}" opacity=".08"/>
+ <g font-size="13" font-weight="600"><text x="24" y="132">${en ? "Metric" : "Métrica"}</text><text x="189" y="132">${header}</text><g text-anchor="end"><text x="430" y="132">A</text><text x="539" y="132">B</text><text x="648" y="132">A − B</text></g></g>
+ ${rows.map((row) => row.svg).join("")}`;
+  const description = [...profiles, ...rows].map((row) => row.text).join(". ");
   return canvas({
     options,
     colors,
     title,
     description,
-    width: 620,
-    height: 324,
+    width: 672,
+    height: 338,
     layout,
     body,
   });
