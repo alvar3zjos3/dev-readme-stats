@@ -177,6 +177,22 @@ const requestCard = async (base, route) => {
   return svg;
 };
 
+const checkComposition = async (base, username) => {
+  const svg = await requestCard(
+    base,
+    "/api?username=" +
+      username +
+      "&layout=panel&font=serif&icon_style=line&columns=3&order=prs,commits&theme=github_dark&icon_color=ff7341",
+  );
+  validateSvg(svg);
+  expect(svg).toContain("font-family:Georgia,");
+  expect(svg).toContain('data-icon="line"');
+  expect(svg).toContain('stroke="#ff7341"');
+  expect(svg).toContain('data-testid="prs"');
+  expect(svg.indexOf('data-testid="prs"')).toBeLessThan(
+    svg.indexOf('data-testid="commits"'),
+  );
+};
 const checkEditor = async (base) => {
   const request = async (path) => {
     const response = await fetch(new URL(path, base), {
@@ -208,6 +224,7 @@ const checkEditor = async (base) => {
       "/app.js",
       "/src/history/period.js",
       "/model.js",
+      "/studio.js",
       "/style.css",
       "/ramas.svg",
     ].map(async (path) => {
@@ -352,6 +369,8 @@ describe("Express y motor SVG por HTTP", () => {
     await checkEditor(base);
     expect((await fetch(new URL("/package.json", base))).status).toBe(404);
   });
+  test("compone el panel por HTTP", () =>
+    checkComposition(base, STATS_CARD_USER));
   test("compara dos días a ambos lados de febrero bisiesto", async () => {
     const svg = await requestCard(
       base,
@@ -551,6 +570,11 @@ if (process.env.VERCEL_PREVIEW_URL) {
   test(
     "despliegue de las cabeceras de seguridad",
     () => checkErrorHeaders(preview),
+    15000,
+  );
+  test(
+    "compone el panel en el despliegue",
+    () => checkComposition(preview, "alvar3zjos3"),
     15000,
   );
   test.each(["tendencia", "barras"])(

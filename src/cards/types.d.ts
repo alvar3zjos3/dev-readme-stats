@@ -2,6 +2,7 @@ type ThemeNames = keyof typeof import("../../themes/index.js").themes;
 type RankIcon = "default" | "github" | "percentile";
 
 export type CommonOptions = {
+  font: "sans" | "serif" | "mono";
   title_color: string;
   icon_color: string;
   text_color: string;
@@ -30,6 +31,9 @@ export type StatCardOptions = CommonOptions & {
   ring_color: string;
   text_bold: boolean;
   rank_icon: RankIcon;
+  icon_style: "line" | "badge";
+  order: string[];
+  columns: number;
   show: string[];
 };
 

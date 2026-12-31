@@ -22,6 +22,7 @@
 <p align="center">
   <a href="#-inicio-rápido">Inicio rápido</a> ·
   <a href="#-tarjeta-de-estadísticas-de-github">Estadísticas</a> ·
+  <a href="#estudio">Crear un tema</a> ·
   <a href="#historial">Informe de desarrollo</a> ·
   <a href="#-tarjeta-de-lenguajes-principales">Lenguajes</a> ·
   <a href="#-tarjeta-wakatime">WakaTime</a> ·
@@ -114,16 +115,37 @@ Cada vista previa enlaza con la API. En la [galería de temas](themes/README.md)
 
 ---
 
+<a id="estudio"></a>
+
+## Crea tu estilo
+
+[![Panel de Jose Alvarez con tres columnas e insignias](https://dev-readme-stats.vercel.app/api?username=alvar3zjos3&layout=panel&font=mono&icon_style=badge&columns=3&order=commits,prs,stars&show=followers&bg_color=101820&title_color=85d2ff&icon_color=85d2ff&text_color=e4ebef&ring_color=85d2ff&border_color=30485b)](https://dev-readme-stats.vercel.app/#card=stats&username=alvar3zjos3&layout=panel&font=mono&icon_style=badge&columns=3&order=commits,prs,stars&show=followers&bg_color=101820&title_color=85d2ff&icon_color=85d2ff&text_color=e4ebef&ring_color=85d2ff&border_color=30485b)
+
+1. [Abre el panel en el editor](https://dev-readme-stats.vercel.app/#card=stats&username=alvar3zjos3&layout=panel&font=mono&icon_style=badge&columns=3&order=commits,prs,stars&show=followers&theme=github_dark) y elige una tipografía. El navegador usa las fuentes disponibles en el dispositivo.
+2. En **Crear y guardar temas**, elige un acento y crea una paleta oscura o clara. Puedes retocar cada color. El indicador calcula el contraste de texto y título sobre fondos sólidos opacos. El generador busca al menos 4,5 a 1.
+3. En **Composición e iconos**, usa las flechas para ordenar las métricas de Estadísticas. En Portada, la primera ocupa el lugar destacado. En Panel, elige cuántas columnas quieres.
+4. Guarda hasta 12 temas en este navegador. Se conservan el nombre, la paleta, el tema base y la tipografía. Usa **Copiar enlace editable** para llevar la composición completa a otro dispositivo. El nombre local del tema queda fuera del enlace.
+
+| Parámetro | Tarjetas | Valores |
+| --- | --- | --- |
+| `font` | Las seis | `sans`, `serif` o `mono`. Si lo omites, se conserva la tipografía original. |
+| `icon_style` | Estadísticas | `line` o `badge`. `show_icons=false` oculta los iconos. |
+| `columns` | Estadísticas con `layout=panel` | De 1 a 3. Por defecto se usan hasta dos columnas. |
+| `order` | Estadísticas | Identificadores separados por comas, sin duplicados. Solo se reordenan métricas visibles. Las restantes mantienen el orden habitual. |
+
+`order` admite `stars`, `commits`, `prs`, `issues`, `contribs` y las métricas opcionales que actives con `show`. [Probar Portada con los PR en primer plano](https://dev-readme-stats.vercel.app/#card=stats&username=alvar3zjos3&layout=portada&theme=gruvbox&font=serif&icon_style=line&order=prs,commits).
+
+
 <a id="historial"></a>
 
 ## Informe de desarrollo
 
 [Configura el informe en el editor](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia). Consulta cuántos commits, PR, revisiones de PR e incidencias registra GitHub en el periodo elegido. La tabla muestra los totales de cada métrica para el periodo principal (A), la referencia (B) y su diferencia (A − B).
 
-[![Informe de desarrollo de alvar3zjos3](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=30&layout=tendencia&theme=github_dark&v=1.7.0)](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia)
+[![Informe de desarrollo de alvar3zjos3](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=30&layout=tendencia&theme=github_dark&v=1.8.0)](https://dev-readme-stats.vercel.app/#card=history&username=alvar3zjos3&days=30&theme=github_dark&layout=tendencia)
 
 ```md
-![Mi informe de desarrollo](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=90&layout=barras&theme=nord&v=1.7.0)
+![Mi informe de desarrollo](https://dev-readme-stats.vercel.app/api/history?username=alvar3zjos3&days=90&layout=barras&theme=nord&v=1.8.0)
 ```
 
 | Parámetro | Uso |
@@ -524,6 +546,8 @@ Si el espacio es estrecho, la segunda imagen pasa a la línea siguiente. Cambia 
 ## 🚀 Desplegar tu propia instancia
 
 ### GitHub Actions
+
+La web y la API de Stats funcionan de forma independiente. La Action opcional del ejemplo usa un motor anterior. Los ajustes de tipografía, iconos, orden y columnas de la v1.8.0 se aplican en Stats.
 
 Si prefieres que el perfil muestre archivos guardados en Git, usa [Dev Readme Stats Action](https://github.com/alvar3zjos3/dev-readme-stats-action#readme). Este paso genera una tarjeta en un trabajo de Linux con `contents: read`.
 

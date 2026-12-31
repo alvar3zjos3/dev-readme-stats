@@ -88,6 +88,7 @@ export function canvas({
   body,
 }) {
   const card = new Card({
+    font: options.font,
     width,
     height,
     colors,

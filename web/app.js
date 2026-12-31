@@ -1,6 +1,17 @@
+import {
+  contrast,
+  generate,
+  readStyles,
+  saveStyle,
+  storeStyles,
+} from "./studio.js";
 import { periods } from "../src/history/period.js";
 import {
   cards,
+  fonts,
+  iconStyles,
+  metricLabels,
+  palette,
   defaults,
   fieldsFor,
   links,
@@ -66,9 +77,11 @@ const layouts = {
 };
 const sections = {
   content: ["layers", "Contenido"],
+  colors: ["palette", "Crear y guardar temas"],
+  composition: ["tiles", "Composición e iconos"],
   metrics: ["chart", "Métricas"],
   appearance: ["tiles", "Apariencia e idioma"],
-  colors: ["palette", "Colores"],
+
   filters: ["filter", "Filtros de repositorios"],
 };
 const favorites = [
@@ -256,8 +269,20 @@ const start = (catalog) => {
       request(target, pending);
     }, delay);
   };
+  let renderOrder, updateContrast, swatches;
   const setField = (name, value, delay = 0) => {
     values[name] = value;
+    if (kind === "stats" && (name === "show" || name === "hide")) {
+      renderOrder();
+    }
+    if (name === "show_icons") {
+      get("iconStyles").hidden = value === "false";
+    }
+    if (name === "layout" && kind === "stats") {
+      delete values.columns;
+      get("columnPicker").hidden = value !== "panel";
+      pressed(get("columns"), get("columns").firstElementChild);
+    }
     refresh(delay);
   };
   const inputFor = (field) => {
@@ -384,21 +409,250 @@ const start = (catalog) => {
     input.oninput = () => {
       setField(name, input.value.slice(1), 250);
       sync();
+      updateContrast();
     };
     clear.onclick = () => {
       setField(name, "");
       sync();
+      updateContrast();
     };
     field.prepend(input);
     wrap.append(field, clear);
     return wrap;
   };
-  const renderColors = () =>
-    get("colors").replaceChildren(...fields.colors.map(colorField));
+  const actions = (label, fn) => {
+    const el = node("button", label);
+    el.type = "button";
+    el.onclick = fn;
+    return el;
+  };
+  const choices = (name, list, group) => {
+    group.setAttribute("role", "group");
+    group.setAttribute(
+      "aria-label",
+      {
+        font: "Tipografía",
+        icon_style: "Iconos de las métricas",
+        columns: "Columnas del panel",
+      }[name],
+    );
+    group.className = "choices";
+    group.replaceChildren(
+      ...Object.entries(list).map(([key, label]) => {
+        const el = button(label, (values[name] || "") === key, () => {
+          pressed(group, el);
+          setField(name, key);
+        });
+        el.dataset.value = key;
+        if (name === "font") {
+          const sample = node("span", "Aa");
+          sample.setAttribute("aria-hidden", "true");
+          el.prepend(sample);
+        }
+        return el;
+      }),
+    );
+  };
+  renderOrder = () => {
+    const order = get("order");
+    const keys = [
+      ...new Set([
+        ...(values.order || "").split(","),
+        ...Object.keys(metricLabels),
+      ]),
+    ].filter(
+      (id) =>
+        id &&
+        (Object.hasOwn(fields.metrics[0].items, id)
+          ? !values.hide?.split(",").includes(id)
+          : values.show?.split(",").includes(id)),
+    );
+    order.replaceChildren(
+      ...keys.map((id, i) => {
+        const row = node("li");
+        row.append(node("span", metricLabels[id]));
+        for (const delta of [-1, 1]) {
+          const to = i + delta;
+          const el = actions(delta < 0 ? "↑" : "↓", () => {
+            [keys[i], keys[to]] = [keys[to], keys[i]];
+            setField("order", keys.join(","));
+            renderOrder();
+            get("order")
+              .children[to].querySelector("button:not(:disabled)")
+              .focus({ preventScroll: true });
+          });
+          el.setAttribute(
+            "aria-label",
+            (delta < 0 ? "Subir " : "Bajar ") + metricLabels[id],
+          );
+          el.disabled = to < 0 || to >= keys.length;
+          row.append(el);
+        }
+        return row;
+      }),
+    );
+  };
+  const compose = (body) => {
+    const icons = node("div");
+    icons.id = "iconStyles";
+    icons.hidden = values.show_icons === "false";
+    choices("icon_style", iconStyles, icons);
+    const columns = node("div");
+    columns.id = "columns";
+    choices("columns", { "": "Auto", 1: "1", 2: "2", 3: "3" }, columns);
+    columns.prepend(columns.querySelector('[data-value=""]'));
+    const grid = node("div");
+    grid.id = "columnPicker";
+    grid.hidden = values.layout !== "panel";
+    grid.append(node("span", "Columnas del panel"), columns);
+    const order = node("ol");
+    order.id = "order";
+    body.append(
+      inputFor(fields.content.find((field) => field.name === "show_icons")),
+      icons,
+      grid,
+      node("span", "Orden de lectura"),
+      order,
+    );
+    renderOrder();
+  };
+
+  const keys = Object.keys(palette);
+  let library = readStyles(catalog.themes, keys);
+  updateContrast = () => {
+    get("currentTheme").textContent = fields.colors.some(
+      (field) => values[field.name],
+    )
+      ? "Personalizado"
+      : nameOf(values.theme);
+    const hex = (key) =>
+      get("colors").querySelector(`[name="${key}"]`).value.slice(1);
+    const theme = catalog.themes[values.theme];
+    const solid = ["bg_color", "title_color", "text_color"].every((key) =>
+      /^(?:[\da-f]{3}|[\da-f]{6})$/i.test(values[key] || theme[key]),
+    );
+    const ratio = (key) => contrast(hex("bg_color"), hex(key));
+    get("contrast").textContent = solid
+      ? `Contraste · Texto ${ratio("text_color").toFixed(2)}:1 · Título ${ratio("title_color").toFixed(2)}:1. ${Math.min(ratio("text_color"), ratio("title_color")) < 4.5 ? "Se recomienda al menos 4,5:1." : ""}`
+      : "El cálculo de contraste requiere colores sólidos y opacos.";
+  };
+  const renderColors = () => {
+    const target = get("colors");
+    const tools = node("div");
+    tools.className = "paletteTools";
+    const label = node("label", "Acento");
+    const seed = node("input");
+    seed.type = "color";
+    seed.id = "accent";
+    seed.value = "#72bcff";
+    label.prepend(seed);
+    tools.append(label);
+    const chips = node("div");
+    chips.id = "chips";
+    const report = node("small");
+    report.id = "contrast";
+    const sync = () => {
+      chips.replaceChildren(...fields.colors.map(colorField));
+      updateContrast();
+    };
+    for (const light of [false, true]) {
+      tools.append(
+        actions(light ? "Crear claro" : "Crear oscuro", () => {
+          const colors = generate(seed.value.slice(1), light);
+          for (const { name } of fields.colors) {
+            values[name] = colors[name];
+          }
+          sync();
+          refresh();
+        }),
+      );
+    }
+    const saved = node("div");
+    saved.id = "savedStyles";
+    const form = node("div");
+    form.className = "saveTheme";
+    const title = node("input");
+    title.placeholder = "Nombre del tema";
+    title.setAttribute("aria-label", title.placeholder);
+    title.maxLength = 32;
+    const message = node("small");
+    message.setAttribute("role", "status");
+    let list;
+    const commit = (next, text) => {
+      if (!storeStyles(next)) {
+        message.textContent =
+          "El navegador no permite guardar temas en este dispositivo.";
+        return;
+      }
+      library = next;
+      title.value = "";
+      message.textContent = text;
+      list();
+    };
+    list = () =>
+      saved.replaceChildren(
+        ...library.map((style) => {
+          const row = node("div");
+          const apply = actions(style.name, () => {
+            values.theme = style.theme;
+            values.font = style.font;
+            for (const { name } of fields.colors) {
+              values[name] = style[name] || "";
+            }
+            choices("font", fonts, get("fontPicker"));
+            swatches();
+            sync();
+            refresh();
+            message.textContent = "Tema aplicado.";
+          });
+          const mark = node("span");
+          mark.className = "swatch";
+          const theme = catalog.themes[style.theme];
+          mark.style.background = `linear-gradient(135deg,${color(style.bg_color || theme.bg_color.split(",").at(-1))} 50%,${color(style.title_color || theme.title_color)} 50%)`;
+          apply.prepend(mark);
+          const remove = actions("Eliminar", () =>
+            commit(
+              library.filter((s) => s !== style),
+              "Tema eliminado.",
+            ),
+          );
+          remove.setAttribute("aria-label", "Eliminar " + style.name);
+          row.append(apply, remove);
+          return row;
+        }),
+      );
+    const save = actions("Guardar", () => {
+      const next = saveStyle(library, title.value.trim(), values, keys);
+      if (typeof next === "string") {
+        message.textContent = next;
+        return;
+      }
+      commit(next, "Tema guardado en este navegador.");
+    });
+    title.onkeydown = (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        save.click();
+      }
+    };
+    form.append(title, save);
+    target.replaceChildren(
+      tools,
+      chips,
+      report,
+      node("span", "Mis temas · En este navegador"),
+      form,
+      message,
+      saved,
+    );
+    sync();
+    list();
+  };
+
   const options = () => {
     get("options").replaceChildren();
     for (const [id, [symbol, label]] of Object.entries(sections)) {
-      if (!fields[id]?.length) {
+      if (id === "composition" ? kind !== "stats" : !fields[id]?.length) {
         continue;
       }
       const details = node("details");
@@ -410,17 +664,26 @@ const start = (catalog) => {
       get("options").append(details);
       if (id === "colors") {
         renderColors();
+      } else if (id === "composition") {
+        compose(body);
       } else {
-        body.append(...fields[id].map(id === "metrics" ? metrics : inputFor));
+        body.append(
+          ...fields[id]
+            .filter((field) => field.name !== "show_icons")
+            .map(id === "metrics" ? metrics : inputFor),
+        );
       }
     }
   };
-  let swatches;
+
   const themeButton = (key, full) => {
     const selected = key === values.theme;
     const label = nameOf(key);
     const el = button(full ? label : "", selected, () => {
       get("picker").close();
+      for (const field of fields.colors) {
+        delete values[field.name];
+      }
       setField("theme", key);
       renderColors();
       swatches();
@@ -449,7 +712,7 @@ const start = (catalog) => {
         ...favorites,
       ]),
     ].slice(0, 8);
-    get("currentTheme").textContent = nameOf(values.theme);
+
     get("swatches").replaceChildren(
       ...keys.map((key) => themeButton(key, false)),
     );
@@ -507,6 +770,9 @@ const start = (catalog) => {
       ...cards[kind].layouts.map((key) => {
         const [label, d] = layouts[key];
         const el = button(label, key === values.layout, () => {
+          if (key === values.layout) {
+            return;
+          }
           pressed(get("layouts"), el);
           setField("layout", key);
         });
@@ -519,6 +785,7 @@ const start = (catalog) => {
         return el;
       }),
     );
+    choices("font", fonts, get("fontPicker"));
     options();
     swatches();
     refresh();

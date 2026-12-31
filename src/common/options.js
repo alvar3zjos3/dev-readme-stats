@@ -1,4 +1,5 @@
 // @ts-check
+import { knownMetric } from "../cards/symbols.js";
 import { periods, userPattern } from "../history/period.js";
 import { themes } from "../../themes/index.js";
 import { parseArray, parseBoolean } from "./ops.js";
@@ -6,6 +7,7 @@ import { parseArray, parseBoolean } from "./ops.js";
 // El contrato estricto de la Action detecta también errores tipográficos.
 // La API web admite parámetros adicionales de caché de clientes externos.
 const common = [
+  "font",
   "layout",
   "disable_animations",
   "bg_color",
@@ -52,6 +54,9 @@ const fields = {
     "number_format",
     "number_precision",
     "rank_icon",
+    "icon_style",
+    "order",
+    "columns",
     "show",
   ],
   "top-langs": [
@@ -107,6 +112,7 @@ const flags = new Set([
 ]);
 /** @type {Record<string, [number, number]>} */
 const boundedNumbers = {
+  columns: [1, 3],
   days: [1, 365],
   min_stars: [0, 2147483647],
   card_width: [1, 10000],
@@ -121,6 +127,8 @@ const boundedNumbers = {
 };
 /** @type {Record<string, string[]>} */
 const choices = {
+  font: ["sans", "serif", "mono"],
+  icon_style: ["line", "badge"],
   rank_icon: ["default", "github", "percentile"],
   number_format: ["short", "long"],
   display_format: ["time", "percent"],
@@ -188,6 +196,15 @@ export function parseCardOptions(card, query, strict) {
         return null;
       }
       result[key] = Number(value);
+    } else if (key === "order") {
+      const keys = value.split(",");
+      if (
+        keys.some((key) => !knownMetric(key)) ||
+        keys.length !== new Set(keys).size
+      ) {
+        return null;
+      }
+      result[key] = keys;
     } else if (key === "cache_seconds") {
       if (!/^-?\d+$/.test(value) || !Number.isSafeInteger(Number(value))) {
         return null;
@@ -233,6 +250,9 @@ export function parseCardOptions(card, query, strict) {
       }
       result[key] = value;
     }
+  }
+  if (result.columns !== undefined && result.layout !== "panel") {
+    return null;
   }
   if (card === "history") {
     const { username, compare_user, days, end_date, locale } = result;

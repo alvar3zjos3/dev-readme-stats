@@ -28,18 +28,17 @@ Para probar el editor y las tarjetas en Express, ejecuta `npm start` con las var
 
 ## Rutas de tarjetas
 
-Las cinco rutas de tarjetas comparten [el controlador HTTP](src/common/card-handler.js). Para incorporar una opción añade su tipo en [las opciones del renderizador](src/cards/types.d.ts) o en [las entradas de la API](src/common/card-request.d.ts), según corresponda. Declara los valores permitidos y su conversión en [el analizador](src/common/options.js). Prueba el resultado por HTTP y mediante la Action.
+Las seis rutas de tarjetas comparten [el controlador HTTP](src/common/card-handler.js). Para incorporar una opción añade su tipo en [las opciones del renderizador](src/cards/types.d.ts) o en [las entradas de la API](src/common/card-request.d.ts), según corresponda. Declara los valores permitidos y su conversión en [el analizador](src/common/options.js). Prueba el resultado por HTTP y en el editor.
 
-## Integración con la Action
+## Compatibilidad del ejemplo de la Action
 
-1. Si cambias `src/`, `api/`, `themes/index.js` o las dependencias de ejecución, prueba primero el motor. Publica el commit en una rama y conserva su historial durante el merge.
-2. En [el productor](https://github.com/alvar3zjos3/dev-readme-stats-action), fija el commit revisado del motor en `package.json`, actualiza el enlace de su README y regenera `pnpm-lock.yaml` con `pnpm install --ignore-scripts`. Revisa la integridad del archivo y los resultados de CI.
-3. En Stats fija el SHA de 40 caracteres de la Action en el ejemplo YAML y el enlace de [la guía de uso](readme.md#github-actions). Usa una fusión que conserve el commit revisado.
-4. Si cambia un SHA al fusionar, vuelve a fijarlo y repite las pruebas. Comprueba también el despliegue de la API.
+Los PR y los cambios de `master` ejecutan las pruebas con Node.js 26. Cada lunes y al lanzar el flujo manualmente, se comprueban también Node.js 22 y 24. Antes de publicar, comprueba las tres versiones. El análisis de tipos, la auditoría, la documentación, el formato, el rendimiento y la subida de cobertura se ejecutan una sola vez con Node.js 26.
 
-Ejecuta `node scripts/check-action.js --ref` desde esta raíz. En una copia independiente de la Action situada en ese commit instala con `pnpm install --frozen-lockfile --prod --ignore-scripts`. Vuelve aquí y ejecuta `node scripts/check-action.js ../dev-readme-stats-action`. La prueba valida cada SVG de los cuatro lotes, el número de consultas y la tarjeta individual del README. Los archivos temporales se eliminan al terminar.
+La API y el editor se publican de forma independiente. La comprobación semanal y manual prueba el ejemplo del README con el motor y los temas del commit fijado de la Action. Para cambiar el ejemplo, comprueba sus entradas, la ruta de salida y la referencia de 40 caracteres.
 
-El [flujo de pruebas](.github/workflows/test.yml) compara el motor instalado con los archivos locales al revisar un PR, en la rama principal, en las ejecuciones manuales y cada lunes. La galería contiene enlaces a la API. No añadas imágenes generadas a `profile/themes/`.
+Ejecuta `node scripts/check-action.js --ref` desde esta raíz. En una copia independiente de la Action situada en ese commit instala con `pnpm install --frozen-lockfile --prod --ignore-scripts`. Vuelve aquí y ejecuta `node scripts/check-action.js ../dev-readme-stats-action`. La prueba valida cada SVG de los cinco lotes, el número de consultas y la tarjeta individual del README. Los archivos temporales se eliminan al terminar.
+
+La galería contiene enlaces a la API. No añadas imágenes generadas a `profile/themes/`.
 
 ## Temas y traducciones
 

@@ -19,7 +19,7 @@ import {
   validation,
 } from "../web/model.js";
 
-const catalog = { version: "1.7.0", locales: availableLocales, themes };
+const catalog = { version: "1.8.0", locales: availableLocales, themes };
 const origin = "https://dev-readme-stats.vercel.app";
 const restore = (url) => readLink(new URL(url).hash, catalog);
 const variants = Object.entries(cards).flatMap(([name, { layouts }]) =>
@@ -177,7 +177,7 @@ describe("Editor en el navegador", () => {
   test("carga tarjeta, enlace, código y descarga de la misma vista", async () => {
     await bootstrap();
     expect(state()).toBe("ready");
-    expect(get("version").textContent).toBe("v1.7.0");
+    expect(get("version").textContent).toBe("v1.8.0");
     expect(get("downloadCard").href).toBe(get("image").src);
     expect(get("snippet").value).toContain("![Estadísticas de alvar3zjos3]");
     get("copyCode").click();
@@ -379,7 +379,7 @@ describe("Editor en el navegador", () => {
       const [path, options] = send.mock.calls.at(-1);
       expect(options.cache).toBe("no-cache");
       expect(path).toContain("&days=" + days);
-      expect(path).toContain("&v=1.7.0");
+      expect(path).toContain("&v=1.8.0");
       expect(get("snippet").value).toContain(location.origin + path);
       get("share").click();
       expect(write.mock.calls.at(-1)[0]).not.toContain("&v=");
@@ -421,5 +421,77 @@ describe("Editor en el navegador", () => {
     input(query('[name="days"]'), "30");
     input(query('[name="end_date"]'), "2008-01-03");
     expect(state()).toBe("invalid");
+  });
+  test("edita, guarda, reutiliza y elimina colores y tipografía", async () => {
+    localStorage.clear();
+    await bootstrap();
+    query('#fontPicker [data-value="serif"]').click();
+    input(get("accent"), "#fa5c11");
+    query(".paletteTools button").click();
+    expect(get("currentTheme").textContent).toBe("Personalizado");
+    expect(get("contrast").textContent).toContain("Texto");
+    const color = query('[name="title_color"]').value;
+    input(query('[name="text_color"]'), query('[name="bg_color"]').value);
+    expect(get("contrast").textContent).toContain("Se recomienda");
+    query(".paletteTools button").click();
+    const name = query(".saveTheme input");
+    query(".saveTheme button").click();
+    expect(query('#colors [role="status"]').textContent).toContain("nombre");
+    input(name, "Tinta ✨");
+    name.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+    expect(get("savedStyles").textContent).toContain("Tinta");
+    query(".paletteTools button:last-child").click();
+    expect(query('[name="title_color"]').value).not.toBe(color);
+    get("resetCard").click();
+    query("#savedStyles button").click();
+    await advance();
+    expect(get("snippet").value).toContain("font=serif");
+    expect(get("snippet").value).toContain("title_color=" + color.slice(1));
+    expect(get("snippet").value).not.toContain("Tinta");
+    query("#savedStyles button:last-child").click();
+    expect(get("savedStyles").children).toHaveLength(0);
+    const block = jest
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw Error();
+      });
+    input(query(".saveTheme input"), "Tinta");
+    query(".saveTheme button").click();
+    expect(query('#colors [role="status"]').textContent).toContain(
+      "no permite",
+    );
+    block.mockRestore();
+    localStorage.clear();
+  });
+  test("reordena y comparte una composición y limpia las columnas al cambiar de diseño", async () => {
+    await bootstrap();
+    query('[name="show_icons"]').click();
+    expect(get("iconStyles").hidden).toBe(true);
+    query('[name="show_icons"]').click();
+    query('#iconStyles [data-value="badge"]').click();
+    query('#columns [data-value="3"]').click();
+    query("#layouts button").click();
+    query("#order li:first-child button:last-child").click();
+    expect(query("#order span").textContent).toBe("Commits");
+    await advance();
+    get("share").click();
+    const link = write.mock.calls.at(-1)[0];
+    const { values } = restore(link);
+    expect(values).toMatchObject({
+      columns: "3",
+      order: "commits,stars,prs,issues,contribs,followers",
+      icon_style: "badge",
+    });
+    query("#layouts button:nth-child(2)").click();
+    expect(get("columnPicker").hidden).toBe(true);
+    await advance();
+    expect(get("snippet").value).not.toContain("columns");
+    expect(
+      restore(origin + "/#card=stats&layout=normal&columns=1&order=prs,prs")
+        .values,
+    ).not.toHaveProperty("columns");
+    expect(
+      restore(origin + "/#card=stats&order=stars,constructor").values,
+    ).not.toHaveProperty("order");
   });
 });

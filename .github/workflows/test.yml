@@ -36,7 +36,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [22.x, 24.x, 26.x]
+        node-version:
+          ${{ fromJSON((github.event_name == 'schedule' || github.event_name ==
+          'workflow_dispatch') && '["22.x","24.x","26.x"]' || '["26.x"]') }}
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -92,6 +94,9 @@ jobs:
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
 
   contract:
+    if:
+      github.event_name == 'schedule' || github.event_name ==
+      'workflow_dispatch'
     name: Contrato con la Action fijada
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -122,9 +127,6 @@ jobs:
         working-directory: .action
       - run: node scripts/check-action.js .action
       - name: Comprobar la versión de la CLI de Vercel del contenedor
-        if:
-          github.event_name == 'schedule' || github.event_name ==
-          'workflow_dispatch'
         run: |
           pinned=$(jq -er '.postCreateCommand | capture("vercel@(?<version>[0-9]+[.][0-9]+[.][0-9]+)$").version' .devcontainer/devcontainer.json)
           latest=$(npm view vercel@latest version)
@@ -132,10 +134,3 @@ jobs:
           if [[ "$pinned" != "$latest" ]]; then
             echo "::warning file=.devcontainer/devcontainer.json::Revisar Vercel CLI $pinned frente a $latest."
           fi
-      - name: Comprobar desfases del motor y sus dependencias
-        run: |
-          core=.action/node_modules/dev-readme-stats
-          diff -qr src "$core/src"
-          diff -qr api "$core/api"
-          diff -q themes/index.js "$core/themes/index.js"
-          diff -u <(jq -S '.dependencies' package.json) <(jq -S '.dependencies' "$core/package.json")

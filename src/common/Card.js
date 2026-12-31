@@ -3,11 +3,18 @@
 import { encodeHTML } from "./html.js";
 import { flexLayout } from "./render.js";
 
+const fonts = {
+  sans: "Arial,Helvetica,sans-serif",
+  serif: "Georgia,'Times New Roman',serif",
+  mono: "'SFMono-Regular',Consolas,'Liberation Mono',monospace",
+};
+
 class Card {
   /**
    * Crea una nueva instancia de tarjeta.
    *
    * @param {object} args Argumentos de la tarjeta.
+   * @param {keyof typeof fonts} [args.font] Familia tipográfica del catálogo local.
    * @param {number=} args.width Ancho de la tarjeta.
    * @param {number=} args.height Alto de la tarjeta.
    * @param {number=} args.border_radius Radio del borde de la tarjeta.
@@ -22,6 +29,7 @@ class Card {
    * @param {string=} args.colors.borderColor Color del borde de la tarjeta.
    */
   constructor({
+    font,
     width = 100,
     height = 100,
     border_radius = 4.5,
@@ -46,6 +54,10 @@ class Card {
       customTitle === undefined ? this.defaultTitle : encodeHTML(customTitle);
 
     this.css = "";
+    this.typography =
+      font && Object.hasOwn(fonts, font)
+        ? `text,tspan {font-family:${fonts[font]} !important}${font === "mono" ? "text {letter-spacing:-.03em}" : ""}`
+        : "";
 
     this.paddingX = 25;
     this.paddingY = 35;
@@ -240,7 +252,7 @@ class Card {
               : ""
           }
         `
-        }</style>
+        }${this.typography}</style>
 
         ${this.renderGradient()}
 

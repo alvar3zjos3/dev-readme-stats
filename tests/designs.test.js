@@ -213,3 +213,98 @@ it("indica el periodo anual de WakaTime en el nuevo diseño", () => {
   );
   expect(svg).toContain("last 12 months");
 });
+
+it.each(examples)(
+  "personaliza tipografía en %s con %s",
+  (card, layout, render, data) => {
+    for (const font of ["sans", "serif", "mono"]) {
+      const svg = render(data, { font, layout });
+      expect(svg).toContain(" !important}");
+      expect(svg).toContain(
+        {
+          sans: "Arial,Helvetica",
+          serif: "Georgia,",
+          mono: "'Liberation Mono'",
+        }[font],
+      );
+      validateSvg(svg);
+    }
+    expect(validOptions(card, { font: "url(x)" })).toBe(false);
+  },
+);
+it.each([
+  { columns: 1 },
+  { layout: "panel", columns: 0 },
+  { layout: "panel", columns: 4 },
+  { layout: "panel", columns: 1.5 },
+  { layout: "normal", columns: 2 },
+  { order: "prs,prs" },
+  { order: "toString" },
+  { order: "prs," },
+  { icon_style: "<svg>" },
+  { font: "constructor" },
+])("rechaza opciones de estilo incompatibles %o", (input) => {
+  expect(parseCardOptions("stats", input, false)).toBeNull();
+});
+it.each(["panel", "normal", "portada"])(
+  "ordena las métricas visibles y conserva el valor de cada una en %s",
+  (layout) => {
+    const options = parseCardOptions(
+      "stats",
+      {
+        layout,
+        order: "followers,issues,prs",
+        show: "followers",
+        hide: "issues",
+        icon_style: "badge",
+        icon_color: "badeaa",
+        font: "mono",
+      },
+      true,
+    );
+    const svg = renderStatsCard(stats, options);
+    validateSvg(svg);
+    expect(svg.indexOf('data-testid="followers"')).toBeLessThan(
+      svg.indexOf('data-testid="prs"'),
+    );
+    expect(svg).toContain('data-testid="followers"');
+    expect(svg).not.toContain('data-testid="issues"');
+    expect(svg).toContain('data-icon="badge"');
+    expect(svg).toContain('stroke="#badeaa"');
+    expect(
+      renderStatsCard(stats, { ...options, show_icons: false }),
+    ).not.toContain("data-icon=");
+  },
+);
+it("adapta las dimensiones del panel y cubre los doce símbolos", () => {
+  const data = {
+    ...stats,
+    totalReviews: 3,
+    totalPRsMerged: 8,
+    mergedPRsPercentage: 50,
+    totalDiscussionsStarted: 1,
+    totalDiscussionsAnswered: 2,
+  };
+  const show = [
+    "reviews",
+    "followers",
+    "repositories",
+    "discussions_started",
+    "discussions_answered",
+    "prs_merged",
+    "prs_merged_percentage",
+  ];
+  const heights = [1, 2, 3].map((columns) => {
+    const svg = renderStatsCard(data, {
+      layout: "panel",
+      columns,
+      show,
+      icon_style: "line",
+    });
+    validateSvg(svg);
+    expect(svg.match(/data-icon="line"/g)).toHaveLength(12);
+    return Number(svg.match(/height="(\d+)"/)[1]);
+  });
+  expect(heights[0]).toBeGreaterThan(heights[1]);
+  expect(heights[1]).toBeGreaterThan(heights[2]);
+});

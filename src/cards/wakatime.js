@@ -405,6 +405,7 @@ const renderWakatimeCard = (stats = {}, options = { hide: [] }) => {
   }
 
   const card = new Card({
+    font: options.font,
     customTitle: custom_title,
     defaultTitle: titleText,
     width: normalizedWidth,

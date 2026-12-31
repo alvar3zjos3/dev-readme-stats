@@ -112,6 +112,7 @@ const renderGistCard = (gistData, options = {}) => {
   }).join("");
 
   const card = new Card({
+    font: options.font,
     defaultTitle:
       header.length > HEADER_MAX_LENGTH
         ? `${header.slice(0, HEADER_MAX_LENGTH)}...`
